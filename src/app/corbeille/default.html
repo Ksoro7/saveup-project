@@ -1,0 +1,617 @@
+<!-- INFOS DOSSIERS -->
+<div class="infos-dossier">
+  <ngb-accordion [closeOthers]="false">
+    <!-- Informations relatives au client -->
+    <ngb-panel id="tab-1" title="Informations relatives au client">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <!-- left -->
+          <div class="col-md-6">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Nom du client</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.nomClient"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Type de pièce</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.typePiece"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Numéro de la pièce</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.numeroPiece"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Type de client</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.typeClient"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Code client BSCS</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.codeClientBSCS"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Contact client</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.contactClient1"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Second contact client</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.contactClient2"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6" *ngIf="task.variables.typeClient !== 'B2C'">
+                <div class="form-group">
+                  <label class="control-label">Nom de correspondant</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.nomCorrespondant"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6" *ngIf="task.variables.typeClient !== 'B2C'">
+                <div class="form-group">
+                  <label class="control-label">Contact correspondant</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.contactCorrespondant"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- right -->
+          <div class="col-md-6">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Ville</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.ville"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Secteur</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.secteur"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Adresse géographique</label>
+                  <textarea
+                    class="form-control"
+                    [ngModel]="task.variables.adresseGeographique"
+                    readonly
+                    style="resize: none; height: 7.4rem"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Email</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [ngModel]="task.variables.email"
+                    readonly
+                  />
+                </div>
+              </div>              
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Coordonnées GPS</label>
+                  <div class="input-group mb-3">
+                    <input
+                      type="text"
+                      class="form-control"
+                      [ngModel]="task.variables.coordonneesGPS"
+                      readonly
+                    />
+                    <button
+                      class="btn btn-secondary"
+                      type="button"
+                      (click)="viewPositionGps(task.variables.coordonneesGPS)"
+                    >
+                      Visualiser
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+
+    <!-- Informations relatives à la demande et équipement  -->
+    <ngb-panel
+      id="tab-2"
+      title="Informations relatives à la demande et équipement"
+    >
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Type d'abonnement</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.typeAbonnement"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Formule</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.formule"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Débit</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.debit"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Date de signature du contrat</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.dateSignatureContrat"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">N° Contrat BSCS</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.contratBSCS"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">ND</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.nd"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">CUID référent commercial</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.loginCommercial"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Agence BTN</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.agenceBTN"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Commercial Door To Door</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.nomCommercialD2D"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Modèle de box</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.modelBox"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">GPON SN</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.sn"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">MAC</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.mac"
+                readonly
+              />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+
+    <!-- Informations relatives aux ressources réseaux  -->
+    <ngb-panel id="tab-3" title="Informations relatives aux ressources réseaux">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">IP</label>
+              <input type="text" class="form-control" [ngModel]="task.variables.ip" readonly />
+            </div>
+          </div>
+          <div class="col-md-12">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th scope="col">Plaque</th>
+                  <th scope="col">Port</th>
+                  <th scope="col">SRO</th>
+                  <th scope="col">PB</th>
+                  <th scope="col">PB Coupleur</th>
+                  <th scope="col">Sortie de coupleur</th>
+                  <th scope="col">Couleur</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let rsce of ressourcesClient; index as i">
+                  <!-- <th scope="row">{{ i + 1 }}</th> -->
+                  <td>{{ rsce.plaqueLibelle || "n/a" }}</td>
+                  <td>{{ rsce.ports }}</td>
+                  <td>{{ rsce.pdNom }}</td>
+                  <td>{{ rsce.pbNom }}</td>
+                  <td>{{ rsce.pbCoupleur }}</td>
+                  <td>{{ rsce.sortieCoupleur }}</td>
+                  <td>{{ rsce.pbBrinColor || "n/a"}}</td>
+                </tr>
+                <!-- loader -->
+                <tr class="text-center" *ngIf="isLoadingRessources">
+                  <td class="text-center" colspan="10">
+                    <div class="d-flex justify-content-center">
+                      <div class="spinner-border text-primary"></div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- empty msg -->
+                <tr
+                  *ngIf="!isLoadingRessources && ressourcesClient && ressourcesClient.length == 0"
+                >
+                  <td class="text-center" colspan="10">
+                    Aucune ressource attribuée
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+
+    <!-- Informations relatives à l'étude  -->
+    <ngb-panel id="tab-4" title="Informations relatives à l'étude">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <!--  -->
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Date de rendez-vous étude</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.dateRdvEtude"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Date de réalisation étude</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.dateRealisationEtude"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Technicien étude</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.technicienEtude"
+                readonly
+              />
+            </div>
+          </div>
+          <!--  -->
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label"
+                >PB primaire<span style="color: #f16e00; font-size: 12px"
+                  >&nbsp;(étude)</span
+                ></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.rscOptiquePB"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label"
+                >PB secondaire<span style="color: #f16e00; font-size: 12px"
+                  >&nbsp;(étude)</span
+                ></label
+              >
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.rscOptiquePB2"
+                readonly
+              />
+            </div>
+          </div>
+          <!--  -->
+        </div>
+      </ng-template>
+    </ngb-panel>
+
+    <!-- Informations relatives à l'installation  -->
+    <ngb-panel id="tab-5" title="Informations relatives à l'installation">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Prestataire</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.entreprisePrestataire"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Technicien installation</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.technicienInstallation"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Zone d'installation</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.zoneInstallation"
+                readonly
+              />
+            </div>
+          </div>
+          <!--  -->
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label"
+                >Date de rendez-vous installation</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.dateRdvInstallation"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Date du raccordement client</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.dateRaccordement"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="control-label">Date de l'installation client</label>
+              <input
+                type="text"
+                class="form-control"
+                [ngModel]="task.variables.dateInstallation"
+                readonly
+              />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+</div>
+
+<!-- FORMULAIRE TRAITEMENT -->
+<form name="corbeille" [formGroup]="corbeilleForm">
+  <fieldset class="mx-0 px-0">
+    <div class="form-body">
+      <!-- conditions -->
+      <div class="col-md-12">
+        <div class="form-group">
+          <label class="control-label"
+            >Condition de service&nbsp;<i
+              class="fas fa-asterisk required-icon"
+            ></i
+          ></label>
+          <select
+            id="cndPaiement"
+            name="cndPaiement"
+            formControlName="cndPaiement"
+            class="form-control custom-select"
+          >
+            <option [value]="''"></option>
+            <option [value]="'paiementok'">
+              Paiement OK, poursuivre les actions
+            </option>
+            <option [value]="'versBackoffice'">
+              Paiement NOK, envoyer au backoffice
+            </option>
+          </select>
+          <p
+            class="invalid-feedback d-block mb-0 mt-0"
+            *ngIf="corbeilleFormValidators && corbeilleForm.get('cndPaiement').hasError('required')"
+          >
+            champ requis
+          </p>
+        </div>
+      </div>
+      <!-- Commentaire -->
+      <div class="col-md-12">
+        <div class="form-group">
+          <label class="control-label"
+            >Commentaire&nbsp;<i
+              class="fas fa-asterisk required-icon"
+              *ngIf="comRequired"
+            ></i
+          ></label>
+          <textarea
+            id="commentaire"
+            name="commentaire"
+            class="form-control"
+            style="resize: none"
+            rows="3"
+            formControlName="commentaire"
+          ></textarea>
+          <p
+            class="invalid-feedback d-block mb-0 mt-0 small"
+            *ngIf="comRequired && corbeilleFormValidators && corbeilleForm.get('commentaire').hasError('required')"
+          >
+            champ requis
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="form-button" align="right">
+      <div class="col-md-12">
+        <button
+          type="button"
+          (click)="unlockTask(task)"
+          class="btn btn-dark mr-2 btn-md"
+        >
+          libérer la tâche
+        </button>
+        <button
+          type="button"
+          (click)="submit(task)"
+          class="btn btn-primary btn-md"
+        >
+          Valider la tâche
+        </button>
+      </div>
+    </div>
+  </fieldset>
+</form>

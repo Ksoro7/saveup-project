@@ -30,6 +30,14 @@
               "src/assets"
             ],
             "styles": [
+              "node_modules/@fortawesome/fontawesome-free/css/all.css",
+              "node_modules/ng-wizard/themes/ng_wizard.min.css",
+              "node_modules/ngx-toastr/toastr.css",
+              "node_modules/ng-wizard/themes/ng_wizard_theme_arrows.min.css",
+              "node_modules/ng-wizard/themes/ng_wizard_theme_circles.min.css",
+              "node_modules/ng-wizard/themes/ng_wizard_theme_dots.min.css",
+              "node_modules/@ng-select/ng-select/themes/default.theme.css",
+              "node_modules/bootstrap/scss/bootstrap.scss",
               "src/styles.scss"
             ],
             "scripts": []
@@ -100,5 +108,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "74ca68c5-8d46-4ffa-8b22-666f38bd36f4"
   }
 }

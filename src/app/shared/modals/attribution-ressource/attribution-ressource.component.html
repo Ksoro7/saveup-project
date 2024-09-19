@@ -1,0 +1,54 @@
+<div>
+  <!-- modal header -->
+  <div class="modal-header py-2">
+    <h4 class="modal-title" id="modal-basic-title">Attribuer des ressources fibre au client</h4>
+    <button type="button" class="modal-close-btn" (click)="_activeModal.dismiss('exit')"><span><i
+          class="fas fa-times"></i></span></button>
+  </div>
+  <!--  -->
+  <div class="modal-body">
+   
+      <div class="btn-group btn-group-toggle" ngbRadioGroup name="selectRscRef" [(ngModel)]="selectedPBRef">
+        <label ngbButtonLabel class="btn-outline-primary">
+          <input ngbButton type="radio" (change)="changeRscRef(rscOptiquePB)" [value]="rscOptiquePB">PB Primaire :
+          {{rscOptiquePB}}</label>
+        <label ngbButtonLabel class="btn-outline-primary" *ngIf="rscOptiquePB2 && rscOptiquePB2.length > 0">
+          <input ngbButton type="radio" (change)="changeRscRef(rscOptiquePB2)" [value]="rscOptiquePB2">PB Secondaire :
+          {{rscOptiquePB2}}</label>
+      </div>
+      <!--  -->
+      <table-component [tableDefinition]="ressourceTableDefinition" [dataSource]="ressourcesList"
+        (itemSelected)="selectRsce($event)"></table-component>
+      <!--  -->
+      <form name="mutationForm" [formGroup]="mutationForm">
+      <div class="form-group" *ngIf="isMutation">
+        <label class="control-label">Cas de mutation : mettre l'ancienne ressource à l'état&nbsp;<i
+            class="fas fa-asterisk required-icon"></i></label>
+        <select id="newStateOldRessource" name="newStateOldRessource" formControlName="newStateOldRessource"
+          class="form-control custom-select">
+          <option [value]="''"></option>
+          <option [value]="'1'">OCCUPE</option>
+          <option [value]="'2'">DISPONIBLE</option>
+          <!-- <option [value]="'3'">RESERVE</option> -->
+          <!-- <option [value]="'4'">NON UTILISABLE</option> -->
+          <!-- <option [value]="'5'">EN ATTENTE</option> -->
+          <!-- <option [value]="'6'">ATTRIBUEE ET NON ACTIF</option> -->
+          <!-- <option [value]="'7'">EVITER LA SATURATION</option> -->
+          <!-- <option [value]="'8'">RESILIER</option> -->
+          <option [value]="'9'">MAUVAIS</option>
+          <!-- <option [value]="'10'">EN ATTENTE DE VT</option> -->
+          <option [value]="'11'">OCCUPE SUR LE TERRAIN PAR UN AUTRE CLIENT</option>
+          <option [value]="'12'">DOUBLON</option>
+        </select>
+        <p class="invalid-feedback d-block mb-0 mt-0"
+          *ngIf="isMutation && formValidators && mutationForm.get('newStateOldRessource')?.hasError('required')">champ requis</p>
+      </div>
+    </form>
+  </div>
+
+  <!-- [disabled]="!rscSeleted"  -->
+  <div class="modal-footer py-2">
+    <button type="button" class="btn btn-dark btn-md" (click)="attribute()">Attribuer la ressource</button>
+  </div>
+
+</div>

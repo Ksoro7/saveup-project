@@ -1,0 +1,160 @@
+<div [ngClass]="{ 'corbeille-modal': !viewModeClassic }">
+  <!-- for modal view -->
+  <button type="button" *ngIf="!viewModeClassic" class="modal-close-btn" (click)="_activeModal.dismiss('exit')">
+    <span><i class="fas fa-times"></i></span>
+  </button>
+  <!--  -->
+  <div class="upper-content">
+    <div class="col-md-12 mt-3 mb-4">
+      <div class="row">
+        <div class="col-md-8 px-0">
+          <h6 style="padding: 0; margin: 0">Corbeille</h6>
+          <h3 style="padding: 0; margin: 0">{{ selectedTask.displayName }}</h3>
+        </div>
+        <div class="col-md-4 px-0" align="right">
+          <div style="
+              display: flex !important;
+              flex-direction: row;
+              align-items: center;
+              justify-content: flex-end;
+            ">
+            <div style="background: #e1e5ec">
+              <h6 class="id-label">ID Dossier</h6>
+              <h6 class="id-value">{{ selectedTask.idDossier }}</h6>
+            </div>
+            <div style="background: #e1e5ec">
+              <h6 class="id-label">ID Tâche</h6>
+              <h6 class="id-value">{{ selectedTask.idTache }}</h6>
+            </div>
+          </div>
+        </div>
+        <!-- 
+          <div class="col-md-12 px-0">
+            <p>Date création dossier : {{selectedTask.dateCreateWorkcase}}</p>
+            <p>Date création tâche : {{selectedTask.dateCreateTask}}</p>
+        </div> 
+        -->
+      </div>
+    </div>
+  </div>
+  <div class="lower-content">
+    <ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-tabs" [destroyOnHide]="false">
+      <!-- Détails -->
+      <li [ngbNavItem]="1">
+        <a ngbNavLink>Détails</a>
+        <ng-template ngbNavContent>
+          <div class="loader" *ngIf="isLoadingVariables">
+            <div class="spinner-border text-primary">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+          <router-outlet *ngIf="!isLoadingVariables"></router-outlet>
+        </ng-template>
+      </li>
+
+      <!-- ## Historique  -->
+      <li [ngbNavItem]="2">
+        <a ngbNavLink>Historique</a>
+        <ng-template ngbNavContent>
+          <div class="col-md-12 px-0">
+            <table-component [tableDefinition]="historiqueTableDefinition" [dataSource]="historique"></table-component>
+          </div>
+        </ng-template>
+      </li>
+
+      <!-- ## Commentaires  -->
+      <li [ngbNavItem]="3">
+        <a ngbNavLink>Commentaires</a>
+        <ng-template ngbNavContent>
+          <!-- loader -->
+          <div class="loader" *ngIf="isLoadingComment">
+            <div class="spinner-border text-primary">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+          <!--  -->
+          <div *ngIf="!isLoadingComment">
+            <!-- if not comments -->
+            <div class="col-sm-12 text-center" *ngIf="comments.length == 0">
+              <span class="call-to-action-txt mb-4">aucun commentaire</span>
+            </div>
+            <!-- if have comments -->
+            <div class="col-sm-12 mt-5 mb-5" *ngIf="comments.length > 0">
+              <ol class="timeline pl5 mt10" *ngFor="let comment of comments">
+                <li class="timeline-item">
+                  <div class="timeline-icon">
+                    <span class="far fa-dot-circle"></span>
+                  </div>
+                  <div class="card timeline-card timeline-card-dark">
+                    <p style="font-weight: 600; font-size: 14px">
+                      Etape : {{ comment.title }}
+                    </p>
+                    <p>{{ comment.content }}</p>
+                    <p style="
+                        text-align: right;
+                        margin-bottom: 0 !important;
+                        font-size: 12px;
+                        color: #626264;
+                      ">
+                      {{ comment.acteur }}&nbsp;•&nbsp;{{ comment.dateCreation }}
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <!--  -->
+          </div>
+        </ng-template>
+      </li>
+
+      <!-- ## Documents  -->
+      <li [ngbNavItem]="4">
+        <a ngbNavLink>Documents</a>
+        <ng-template ngbNavContent>
+          <!-- loader -->
+          <div class="loader" *ngIf="isLoadingDocument">
+            <div class="spinner-border text-primary">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+          <!--  -->
+          <div *ngIf="!isLoadingDocument">
+            <!-- if not document -->
+            <div class="col-sm-12 text-center" *ngIf="documents.length == 0">
+              <span class="call-to-action-txt mb-4">pas de document</span>
+              <button class="btn btn-primary btn-sm" (click)="uploadFile(selectedTask)">
+                <span class="fas fa-upload"></span>&nbsp;Ajouter des documents
+              </button>
+            </div>
+            <!-- if have document -->
+            <div *ngIf="documents.length > 0" style="padding-left: 6rem">
+              <div class="col-sm-12 text-right mb-3 mt-3">
+                <button class="btn btn-primary btn-sm" (click)="uploadFile(selectedTask)">
+                  <span class="fas fa-upload"></span>&nbsp;Ajouter des documents
+                </button>
+              </div>
+              <div class="col-sm-12">
+                <div class="card mb-1 doc-card" *ngFor="let doc of documents">
+                  <div class="card-text">
+                    <span class="card-icon"><i class="card-icon" class="far fa-file-alt"></i></span>
+                    <span class="">{{ doc.fileName }}</span>
+                  </div>
+                  <div class="card-action">
+                    <!-- cust-download-btn -->
+                    <button class="btn btn-outline-dark btn-sm" (click)="downloadFile(doc)">
+                      Télécharger&nbsp;<span class="fas fa-download"></span>
+                    </button>
+                    <!-- cust-delete-btn -->
+                    <!-- <button class="btn btn-outline-danger btn-sm ml-2 " (click)="deleteFile(doc)"><span
+                        class="fas fa-trash-alt"></span></button> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </li>
+    </ul>
+    <div [ngbNavOutlet]="nav" class="mt-2"></div>
+  </div>
+</div>

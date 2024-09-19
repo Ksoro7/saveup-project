@@ -1,0 +1,122 @@
+table {
+  font-family: "Avenir", Helvetica, Arial, sans-serif !important;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-content: center;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  align-items: center;
+  flex-direction: row;
+
+  div:only-child {
+    margin-left: auto;
+  }
+}
+
+table {
+  .spinner-border {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: currentcolor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: 0.75s linear infinite spinner-border;
+  }
+}
+
+.table .thead-dark th {
+  background-color: #303030 !important;
+}
+
+.table-striped tbody tr:nth-of-type(2n + 1) {
+  background-color: rgba(75, 76, 76, 0.03);
+}
+
+.input-btn {
+  display: flex;
+  flex-flow: nowrap;
+  position: relative;
+  input {
+    padding-right: 20px !important;
+  }
+  .icon {
+    border: none;
+    background: transparent;
+    position: absolute;
+    margin-top: 0.25rem;
+    right: 0;
+    font-size: inherit !important;
+  }
+
+  .icon-placeholder {
+    line-height: 1.8;
+    padding: 0.2rem 0.3rem;
+    font-size: 0.8rem;
+    margin-top: 0.1rem;
+    position: absolute;
+    right: 0;
+    color: #e0e3e6;
+  }
+}
+
+table thead th {
+  // font-weight: 600 !important;
+  // font-size: 13px !important;
+  vertical-align: middle;
+  font-weight: 400 !important;
+  font-size: 12px !important;
+}
+
+table tbody td {
+  vertical-align: middle;
+  font-weight: 300 !important;
+  font-size: 13px !important;
+}
+
+.table th,
+.table td {
+  padding: 6px !important;
+}
+
+table tbody td:hover {
+  font-weight: 300 !important;
+  font-size: 13px !important;
+}
+
+table .action-zone {
+  text-align: center;
+  display: flex;
+  position: absolute;
+  right: 15px;
+  padding: 0.5rem;
+
+  opacity: 1;
+  transition: 0.3s ease;
+  text-align: right;
+
+  button {
+    opacity: 0;
+    transition: 0.3s ease;
+    left: -35px;
+    display: initial;
+    font-size: 12px;
+  }
+}
+
+table tbody tr:hover {
+  .action-zone {
+    background-color: #ffffff;
+    // opacity: 0;
+  }
+
+  .action-zone button {
+    opacity: 1;
+  }
+}

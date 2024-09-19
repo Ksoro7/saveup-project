@@ -1,0 +1,48 @@
+.control-label {
+  margin-bottom: 0.15rem;
+  align-content: center;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.criteria-zone{
+    padding: 20px 20px;
+    // height: calc(100% - 60px);
+    // height:calc(100% - 36px);
+    background-color: #f6e8d9;
+
+    .form-control{
+      height: calc(1.5em + 0.65rem) !important;
+    }
+    
+    
+}
+
+
+.form-group.hidden {
+    width: 0;
+    margin: 0;
+    border: none;
+    padding: 0;
+  }
+  .custom-day {
+    text-align: center;
+    padding: 0.185rem 0.25rem;
+    display: inline-block;
+    height: 2rem;
+    width: 2rem;
+  }
+  .custom-day.focused {
+    background-color: #e6e6e6;
+  }
+  .custom-day.range, .custom-day:hover {
+    background-color: #ff7518;
+    color: white;
+  }
+  .custom-day.faded {
+    background-color: #ff741860;
+  }
+
+  

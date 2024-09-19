@@ -1,0 +1,16 @@
+<div class="detail-modal">
+    <!-- modal header -->
+    <div class="modal-header py-2">
+        <h4 class="modal-title" id="modal-basic-title">Liste de numéro : {{tableDefinition.count}} numéro(s)</h4>
+        <button type="button" class="modal-close-btn" (click)="_activeModal.dismiss('exit')"><span><i
+                    class="fas fa-times"></i></span></button>
+    </div>
+    <div class="modal-body" >
+        <div style="height: 70vh;overflow-y: auto; padding-right: 15px; margin-right: -15px;">
+            <table-component [tableDefinition]="tableDefinition" [dataSource]="numeroList">
+            </table-component>
+        </div>
+    </div>
+</div>
+
+

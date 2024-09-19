@@ -1,0 +1,23 @@
+<div>
+    <!-- modal header -->
+    <div class="modal-header py-2">
+        <h4 class="modal-title" id="modal-basic-title">{{title}}</h4>
+        <button type="button" class="modal-close-btn"
+            (click)="_activeModal.dismiss('exit')"><span><i class="fas fa-times"></i></span></button>
+    </div>
+    <div class="modal-body">
+
+        <span style="color: #42464c; " *ngIf="!onlyView">
+            <i class="far fa-question-circle"></i>&nbsp;Cliquer sur une position de la carte pour placer le marqueur
+        </span>
+        <div class="map" leaflet (leafletMapReady)="onMapReady($event)" [leafletOptions]="options" [leafletLayers]="markersLayer"
+            (leafletMouseOver)="refreshMap()" style="border: black solid 1px;">
+        </div>
+
+    </div>
+
+    <div class="modal-footer py-2">
+        <button type="button" class="btn btn-dark btn-md " (click)="submit()"  *ngIf="!onlyView">Enregister</button>
+    </div>
+
+</div>

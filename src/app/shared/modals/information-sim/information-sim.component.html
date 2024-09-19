@@ -1,0 +1,94 @@
+<div class="create-workcase-modal">
+  <!-- modal header -->
+  <div class="modal-header py-2">
+    <h5 class="modal-title fw-600" style="padding-top: .2rem;" id="modal-title">Carte SIM ‐ Information SIM</h5>
+    <button type="button" class="modal-close-btn" (click)="_activeModal.dismiss('exit')"><span><i
+          class="fas fa-times"></i></span></button>
+  </div>
+
+  <div class="modal-body">
+    <!-- search field -->
+    <fieldset>
+      <legend class="text-sm text-primary fw-600 w-auto px-1">Recherche</legend>
+      <div class="row">
+        <div class="col-md-8 mb-4 mt-3 offset-md-2">
+          <div class="row mb-3">
+            <label for="numValue" class="col-sm-2 col-form-label mr-0 pr-0"
+              style="font-size: 1.1rem;font-weight: 600;text-align: right !important;justify-content: end;">Numéro&nbsp;<i
+                class="fas fa-asterisk required-icon"></i></label>
+            <div class="col-sm-10 ml-0">
+              <div class="input-group">
+                <input type="text" class="form-control form-control-lg" [(ngModel)]="numValue" id="numValue"
+                  name="numValue" autocomplete="off" mask="0000000000" placeholder="07--------">
+                <span class="input-group-append">
+                  <button class="btn btn-primary btn-lg px-4" type="button"
+                    (click)="getInfoSIM(numValue)">Rechercher&nbsp;<i class="fas fa-search"></i></button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend class="text-sm text-primary fw-600 w-auto px-1">Resultat</legend>
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+          <h5 style="color: #808080; padding: 1px"></h5>
+          <table class="bg-dark tr-tb" style="border: 1px solid #808080" width="100%" id="tr-tb">
+            <thead>
+            </thead>
+            <tbody class="cust-body">
+              <tr>
+                <td class="label-td ">Compte client</td>
+                <td class="value-td">{{infoSIM.compteClient}}</td>
+                <td class="label-td">Contrat</td>
+                <td class="value-td">{{infoSIM.contrat}}</td>
+              </tr>
+              <tr>
+                <td class="label-td">Nom</td>
+                <td class="value-td">{{infoSIM.nom}}</td>
+                <td class="label-td">Date de création</td>
+                <td class="value-td">{{infoSIM.dateCreation}}</td>
+              </tr>
+              <tr>
+                <td class="label-td">Plan tarifaire</td>
+                <td class="value-td">{{infoSIM.ratePlan}}</td>
+                <td class="label-td">Formule</td>
+                <td class="value-td">{{infoSIM.formule}}</td>
+              </tr>
+              <tr>
+                <td class="label-td">SIM</td>
+                <td class="value-td">{{infoSIM.sim}}</td>
+                <td class="label-td">IMSI</td>
+                <td class="value-td">{{infoSIM.imsi}}</td>
+              </tr>
+              <tr>
+                <td class="label-td">PIN</td>
+                <td class="value-td">{{infoSIM.pin}}</td>
+                <td class="label-td">PUK</td>
+                <td class="value-td">{{infoSIM.puk}}</td>
+              </tr>
+              <tr>
+                <td class="label-td">Lot</td>
+                <td class="value-td">{{infoSIM.lot}}</td>
+                <td class="label-td">Statut</td>
+                <td class="value-td" [class.text-success]="infoSIM.statut === 'Actif'">{{infoSIM.statut}}</td>
+              </tr>
+            </tbody>
+          </table>
+          <br />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Globale loader for creation -->
+    <div class="global-loader-blur" [hidden]="!isHttpLoader">
+      <div class="global-loader-wrapper">
+        <span class="multiple-circle-loader"></span>
+        <p>Veuillez patientez..</p>
+      </div>
+    </div>
+  </div>
+</div>

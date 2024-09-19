@@ -1,1 +1,711 @@
 /* You can add global styles to this file, and also import other style files */
+
+// $primary: #ff7900;
+$primary: #f16e00;
+$dark: #2a2a2a;
+$info: #4bb4e6;
+
+/* Core colours */
+$oci-orange: #ff7900;
+$oci-black: #000000;
+$oci-white: #ffffff;
+$oci-gray: #eeeeee;
+$oci-gray-dk: #333333;
+
+/* Second colours */
+$oci-purple: #a885d8;
+$oci-purple-dk: #492191;
+$oci-purple-lg: #d9c2f0;
+$oci-green: #50be87;
+$oci-green-dk: #0a6e31;
+$oci-green-lg: #b8ebd6;
+$oci-blue: #4bb4e6;
+$oci-blue-dk: #085ebd;
+$oci-blue-lg: #b5e8f7;
+$oci-yellow: #ffd200;
+$oci-yellow-dk: #ffb400;
+$oci-yellow-lg: #fff6b6;
+$oci-pink: #ffb4e6;
+$oci-pink-dk: #ff8ad4;
+$oci-pink-lg: #ffe8f7;
+
+/* Importing Bootstrap SCSS file. */
+// @import "@fortawesome/fontawesome-free/scss/all.css";
+// @import "ng-wizard/themes/ng_wizard.min.css";
+// @import "~bootstrap/scss/bootstrap";
+@import "bootstrap/scss/bootstrap";
+// @import "ngx-toastr/toastr";
+// @import "ng-wizard/themes/ng_wizard_theme_arrows.min.css";
+// @import "ng-wizard/themes/ng_wizard_theme_circles.min.css";
+// @import "ng-wizard/themes/ng_wizard_theme_dots.min.css";
+// @import "@ng-select/ng-select/themes/default.theme.css";
+
+html,
+body,
+.app-content {
+  font-family: "Helvetica", "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  height: 100%;
+  // background-color: #f5f6fa;
+  // background-color: #ffffff;
+  background-color: #f9f9f9;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #333;
+}
+
+.pg-container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.pg-title {
+  font-size: 1.6rem !important;
+  padding: 1.4rem 0 0 0 !important;
+  color: #3b3f4f;
+  border-bottom: 1px solid #3b3f4f;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* *******************
+* Custom style bootstrap 
+** *****/
+
+.form-group.form-row .custom-control-inline,
+.form-group.row .custom-control-inline {
+  padding-top: calc(0.375rem + 1px) !important;
+  padding-bottom: calc(0.375rem + 1px) !important;
+
+  label {
+    padding-top: 0.1rem;
+  }
+}
+
+label > .sub-label {
+  font-style: italic;
+  display: block;
+  position: absolute;
+  // top: 1.7rem;
+  padding-top: 2rem;
+  font-size: 0.8rem;
+  color: #f16e00;
+}
+
+.col-form-label {
+  padding-top: calc(0.375rem + 1px);
+  padding-bottom: calc(0.375rem + 1px);
+  margin-bottom: 0;
+  font-size: inherit;
+  line-height: 1.5;
+  display: flex;
+  flex-flow: row;
+  align-content: center;
+  align-items: center;
+}
+
+.swal2-styled:focus {
+  box-shadow: none !important;
+}
+
+.btn:focus,
+.btn.focus {
+  box-shadow: none !important;
+}
+
+.btn,
+.swal2-confirm,
+.swal2-cancel {
+  border-radius: 0 !important;
+}
+
+.page-link:focus {
+  box-shadow: none !important;
+}
+
+.form-control {
+  border-radius: 0 !important;
+}
+.opacity-8 {
+  opacity: 8;
+}
+
+.text-sm {
+  font-size: 0.9rem;
+}
+
+.text-xs {
+  font-size: 0.8rem;
+}
+
+.txt-link {
+  color: #ff7518;
+  cursor: pointer;
+}
+
+.txt-link-dark {
+  color: #3b3f4f;
+  cursor: pointer;
+}
+
+.btn-form {
+  margin-top: calc(1rem + 0.35rem + 1px) !important;
+}
+
+.w-moz {
+  width: -moz-available !important;
+}
+
+.required-icon {
+  color: #dc3545;
+  font-size: 0.5rem;
+  margin-bottom: 2px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.form-control::placeholder {
+  color: #b8b8b8 !important;
+  opacity: 1 !important;
+}
+
+.form-control:focus-visible {
+  text-shadow: none !important;
+}
+.btn-outline-dark:not(:hover),
+.btn-outline-primary:not(:hover),
+.btn-outline-secondary:not(:hover),
+.btn-outline-danger:not(:hover),
+.btn-outline-info:not(:hover) {
+  background-color: #fff;
+}
+
+.form-control:focus {
+  color: #495057;
+  background-color: #fff;
+  border-color: #ffb272;
+  outline: 0;
+  box-shadow: none;
+}
+
+.custom-select:focus {
+  border-color: #ffb272;
+  outline: 0;
+  box-shadow: none;
+}
+
+.required-indicator {
+  color: #e9573f;
+  font-size: 0.5rem;
+  font-weight: 600;
+}
+
+fieldset {
+  margin: 1rem;
+  border: 1px solid #dfdfdf;
+  padding: 1rem;
+}
+
+.only-display-form {
+  margin-bottom: 0 !important;
+  line-height: 1.1;
+
+  label {
+    margin-bottom: 0 !important;
+  }
+
+  .form-control {
+    padding: 0 !important;
+    border: none !important;
+    background: none !important;
+    height: max-content !important;
+    margin: 0 0 0.2rem 0 !important;
+  }
+}
+
+.call-to-action-txt {
+  font-size: 24px;
+  color: #8f919c;
+  font-weight: 300;
+  text-align: center;
+  width: 100%;
+  display: block;
+  padding-top: 3rem;
+}
+
+.modal-lg,
+.modal-xl {
+  max-width: 960px !important;
+}
+
+.fw-600 {
+  font-weight: 600;
+}
+
+// CUSTOM ACCORDION STYLE
+.accordion {
+  .card {
+    border-radius: 0 !important;
+
+    .card-header {
+      padding: 0;
+
+      .btn-link {
+        width: 100%;
+        text-align: left;
+        color: #495057;
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        border: 0;
+        border-radius: 0;
+        overflow-anchor: none;
+        transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+          border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out,
+          border-radius 0.15s ease;
+      }
+
+      .btn-link:focus,
+      .btn-link.focus {
+        text-decoration: none !important;
+      }
+
+      .btn-link:hover {
+        color: #ff751a !important;
+        text-decoration: none !important;
+      }
+
+      .btn-link::after {
+        flex-shrink: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-left: auto;
+        content: "";
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529' %3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-size: 1.25rem;
+        transition: transform 0.2s ease-in-out;
+      }
+
+      .btn-link:not(.collapsed)::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ff751a' %3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        transform: rotate(180deg);
+      }
+
+      .btn-link:not(.collapsed) {
+        color: #ff751a !important;
+      }
+    }
+  }
+}
+
+/**********
+form custom style element
+*****/
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10rem;
+}
+
+ngx-dropzone-remove-badge {
+  background: #dc3545 !important;
+}
+
+/** */
+ng-wizard {
+  .ng-wizard-theme-arrows .ng-wizard-toolbar {
+    padding: 0 !important;
+  }
+
+  .ng-wizard-main {
+    min-height: 450px;
+  }
+}
+
+.leaflet-control-attribution {
+  font-size: 8px !important;
+}
+
+.control-label {
+  display: inline-flex;
+  margin-bottom: 0.15rem;
+  align-content: center;
+  align-items: center;
+  font-size: 0.85rem;
+  line-height: 1;
+
+  .required-icon {
+    color: #dc3545;
+    font-size: 0.5rem;
+    margin-bottom: 2px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .invalid-feedback {
+    font-size: 65% !important;
+  }
+}
+
+ngb-timepicker fieldset {
+  margin: 1rem;
+  border: none !important;
+  padding: 1rem 0;
+}
+
+/* Ilphryn - CUSTOM GLOBALE LOADER SPINNER ****************************************************************/
+/*Loader 1- Spinning */
+
+.global-loader-blur {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #d0d0d06b;
+  z-index: 90008;
+
+  .global-loader-wrapper {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 24rem;
+    height: 14rem;
+    z-index: 90009;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0px 3px -2px #000;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+  }
+
+  p {
+    padding: 0;
+    margin: 1rem 0 0 0;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #333;
+  }
+}
+
+.multiple-circle-loader {
+  position: relative;
+  // left: 50%;
+  // top: 50%;
+  height: 5vw;
+  width: 5vw;
+  // margin: -10vw 0 0 -10vw;
+  border: 5px solid transparent;
+  border-top-color: $oci-orange;
+  border-bottom-color: $oci-orange;
+  border-radius: 50%;
+  z-index: 2;
+  -webkit-animation: spin 2s linear infinite;
+  -moz-animation: spin 2s linear infinite;
+  -o-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 5%;
+    bottom: 5%;
+    left: 5%;
+    right: 5%;
+    border: 4px solid transparent;
+    z-index: 2;
+    border-top-color: $oci-blue;
+    border-radius: 50%;
+    -webkit-animation: spin 3s linear infinite;
+    -moz-animation: spin 3s linear infinite;
+    -o-animation: spin 3s linear infinite;
+    animation: spin 3s linear infinite;
+  }
+
+  &:after {
+    content: "";
+    position: absolute;
+    top: 15%;
+    bottom: 15%;
+    left: 15%;
+    right: 15%;
+    border: 4px solid transparent;
+    border-top-color: $oci-purple;
+    z-index: 2;
+    border-radius: 50%;
+    -webkit-animation: spin 1.5s linear infinite;
+    -moz-animation: spin 1.5s linear infinite;
+    -o-animation: spin 1.5s linear infinite;
+    animation: spin 1.5s linear infinite;
+  }
+
+  /*Keyframes for spin animation */
+  @-webkit-keyframes spin {
+    0% {
+      -webkit-transform: rotate(0deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(0deg); /* IE 9 */
+      transform: rotate(0deg); /* Firefox 16+, IE 10+, Opera */
+    }
+
+    50% {
+      -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(360deg); /* IE 9 */
+      transform: rotate(180deg); /* Firefox 16+, IE 10+, Opera */
+    }
+    100% {
+      -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(360deg); /* IE 9 */
+      transform: rotate(360deg); /* Firefox 16+, IE 10+, Opera */
+    }
+  }
+
+  @-moz-keyframes spin {
+    0% {
+      -webkit-transform: rotate(0deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(0deg); /* IE 9 */
+      transform: rotate(0deg); /* Firefox 16+, IE 10+, Opera */
+    }
+
+    50% {
+      -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(360deg); /* IE 9 */
+      transform: rotate(180deg); /* Firefox 16+, IE 10+, Opera */
+    }
+    100% {
+      -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(360deg); /* IE 9 */
+      transform: rotate(360deg); /* Firefox 16+, IE 10+, Opera */
+    }
+  }
+
+  @-o-keyframes spin {
+    0% {
+      -webkit-transform: rotate(0deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(0deg); /* IE 9 */
+      transform: rotate(0deg); /* Firefox 16+, IE 10+, Opera */
+    }
+
+    50% {
+      -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(360deg); /* IE 9 */
+      transform: rotate(180deg); /* Firefox 16+, IE 10+, Opera */
+    }
+    100% {
+      -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(360deg); /* IE 9 */
+      transform: rotate(360deg); /* Firefox 16+, IE 10+, Opera */
+    }
+  }
+
+  @keyframes spin {
+    0% {
+      -webkit-transform: rotate(0deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(0deg); /* IE 9 */
+      transform: rotate(0deg); /* Firefox 16+, IE 10+, Opera */
+    }
+
+    50% {
+      -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(360deg); /* IE 9 */
+      transform: rotate(180deg); /* Firefox 16+, IE 10+, Opera */
+    }
+    100% {
+      -webkit-transform: rotate(360deg); /* Chrome, Opera 15+, Safari 3.1+ */
+      -ms-transform: rotate(360deg); /* IE 9 */
+      transform: rotate(360deg); /* Firefox 16+, IE 10+, Opera */
+    }
+  }
+}
+
+/** Ilphryn - CUSTOM NG SELECT ******************************** */
+.input-group .ng-select {
+  width: 100% !important;
+}
+.ng-select-container {
+  width: 100% !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  color: #495057 !important;
+  border-radius: 0 !important;
+  height: calc(1.5em + 0.75rem + 2px) !important;
+  min-height: calc(1.5em + 0.75rem + 2px) !important;
+  padding: 0.375rem 1.75rem 0.375rem 0.75rem !important;
+  background-color: #fff !important;
+  background-clip: padding-box !important;
+  border: 1px solid #ced4da !important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+
+  .ng-value-container {
+    padding-left: 0px !important;
+  }
+
+  .ng-clear-wrapper {
+    font-size: 0.1rem !important;
+    text-align: center !important;
+  }
+
+  .ng-arrow-wrapper {
+    width: auto !important;
+    padding-right: 10px !important;
+    position: absolute !important;
+    float: right !important;
+    right: 0 !important;
+  }
+
+  &:focus {
+    border-color: #ffb272 !important;
+    outline: 0 !important;
+    box-shadow: 0 0 0 0.2rem rgba(241, 110, 0, 0.25) !important;
+  }
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected,
+.ng-dropdown-panel
+  .ng-dropdown-panel-items
+  .ng-option.ng-option-selected.ng-option-marked {
+  background-color: #ffe9d6 !important;
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+  background-color: #ffe9d6 !important;
+}
+
+/** Ilphryn - CUSTOM MODAL CLOSE BUTTON ******************************** */
+.modal-close-btn {
+  position: absolute;
+  right: -15px;
+  top: -15px;
+  padding: 0.5rem 0.8rem;
+  background-color: white;
+  border-radius: 3rem;
+  z-index: 9999 !important;
+  opacity: 1 !important;
+  box-shadow: 0px 1px 6px 0px #7c7c7c !important;
+  color: #212529 !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 0 #fff !important;
+  border: 0 !important;
+  line-height: 1;
+  outline: none !important;
+  display: flex;
+
+  &:hover {
+    color: #dc3545 !important;
+    span::before {
+      color: #dc3545 !important;
+      content: "Fermer " !important;
+      font-weight: 500;
+      font-size: 1rem !important;
+    }
+  }
+}
+
+/** Ilphryn - CUSTOM LOADER SPINNER FOR BUTTON ******************************** */
+.btn-spinner {
+  @keyframes spinner {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  opacity: 0.65;
+  position: relative;
+  pointer-events: none;
+
+  &:before {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-top: -10px;
+    margin-left: -10px;
+    border-radius: 50%;
+    border: 0.2rem solid #fff;
+    border-top-color: #000000;
+    animation: spinner 0.8s linear infinite;
+    pointer-events: none;
+    display: inline-block;
+  }
+}
+
+/** Ilphryn - CUSTOM LOADER SPINNER FOR COVER ALL ******************************** */
+.cover-spinner {
+  @-webkit-keyframes spin {
+    from {
+      -webkit-transform: rotate(0deg);
+    }
+    to {
+      -webkit-transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  position: absolute;
+  width: 100%;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.7);
+  z-index: 9999;
+
+  &::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 48%;
+    top: 40%;
+    width: 40px;
+    height: 40px;
+    border-style: solid;
+    border-color: $oci-gray-dk;
+    border-top-color: transparent;
+    border-width: 4px;
+    border-radius: 50%;
+    -webkit-animation: spin 0.8s linear infinite;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+/** Ilphryn - CUSTOM LOADER SPINNER FOR INPUT SELECT ******************************** */
+.input-spinner {
+  &::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: calc(100% - (1.2em + 0.4rem));
+    top: calc((100% - (1.2em + 0.35rem)) / 2);
+    width: calc(1.2em + 0.35rem);
+    height: calc(1.2em + 0.35rem);
+    border-style: solid;
+    border-color: $primary;
+    border-top-color: transparent;
+    border-width: 3px;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    background-color: #fff;
+  }
+}

@@ -1,0 +1,168 @@
+<div class="detail-modal">
+  <!-- modal header -->
+  <div class="modal-header py-2">
+    <h4 class="modal-title" id="modal-basic-title">Détails du dossier</h4>
+    <button type="button" class="modal-close-btn" (click)="_activeModal.dismiss('exit')"><span><i
+          class="fas fa-times"></i></span></button>
+  </div>
+  <div class="modal-body">
+    <!-- modal upper content -->
+    <div class="upper-content">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label class="control-label mb-0">ID dossier</label>
+            <input type="text" class="form-control" autocomplete="off" name="workcaseId" [value]="workcase.idDossier"
+              readonly />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label class="control-label mb-0">Initiateur</label>
+            <input type="text" class="form-control" autocomplete="off" name="initiateur" [value]="workcase.initiateur"
+              readonly />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label class="control-label mb-0">Date de création</label>
+            <input type="text" class="form-control" autocomplete="off" name="dateCreateDossier"
+              [value]="workcase.dateCreateDossier" readonly />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group">
+            <label class="control-label mb-0">Etat dossier</label>
+            <input type="text" class="form-control" autocomplete="off" name="etatWorkcase"
+              [value]="workcase.etatWorkcase" readonly />
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- modal lower content -->
+    <div class="lower-content">
+      <ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-tabs">
+        <!-- ## Historique  -->
+        <li [ngbNavItem]="1">
+          <a ngbNavLink>Historique</a>
+          <ng-template ngbNavContent>
+            <table-component [tableDefinition]="historiqueTableDefinition" [dataSource]="historique">
+            </table-component>
+          </ng-template>
+        </li>
+        <!-- ## Variables -->
+        <li [ngbNavItem]="2">
+          <a ngbNavLink>Données métier</a>
+          <ng-template ngbNavContent>
+            <table-component [tableDefinition]="variablesTableDefinition" [dataSource]="variablesWorkcase">
+            </table-component>
+          </ng-template>
+        </li>
+
+        <!-- ## Commentaires  -->
+        <li [ngbNavItem]="3">
+          <a ngbNavLink>Commentaires</a>
+          <ng-template ngbNavContent>
+            <!-- if not comments -->
+            <div class="col-sm-12 text-center" *ngIf="comments.length == 0">
+              <span class="call-to-action-txt mb-4 ">aucun commentaire</span>
+            </div>
+            <!-- if have comments -->
+            <div class="col-sm-12 mt-4 mb-3" *ngIf="comments.length > 0">
+              <ol class=" timeline pl5 mt10" *ngFor="let comment of comments">
+                <li class="timeline-item">
+                  <div class="timeline-icon">
+                    <span class="far fa-dot-circle"></span>
+                  </div>
+                  <div class="card timeline-card timeline-card-dark">
+                    <p style="font-weight: 600; font-size:14px;">Etape : {{comment.title}}</p>
+                    <p>{{comment.content}}</p>
+                    <p style="text-align:right; margin-bottom: 0;font-size:12px;font-weight: 600;color: #626264;">
+                      {{ comment.acteur }}&nbsp;•&nbsp;{{ comment.dateCreation }}
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <!--  -->
+          </ng-template>
+        </li>
+        <!-- ## Documents  -->
+        <li [ngbNavItem]="4">
+          <a ngbNavLink>Documents</a>
+          <ng-template ngbNavContent>
+            <!-- if not document -->
+            <div class="col-sm-12 text-center" *ngIf="documents.length == 0">
+              <span class="call-to-action-txt mb-4">pas de document</span>
+            </div>
+            <!-- if have document -->
+            <div *ngIf="documents.length > 0" style="padding-left:6rem;">
+              <div class="col-sm-12  mt-4">
+                <div class="card mb-1 doc-card" *ngFor="let doc of documents">
+                  <div class="card-text">
+                    <span class="card-icon"><i class="card-icon" class="far fa-file-alt"></i></span>
+                    <span class="">{{doc.fileName}}</span>
+                  </div>
+                  <div class="card-action">
+                    <!-- cust-download-btn -->
+                    <button class="btn btn-outline-dark btn-sm " (click)="downloadFile(doc)">Télécharger&nbsp;<span
+                        class="fas fa-download"></span></button>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </li>
+      </ul>
+      <div [ngbNavOutlet]="nav" class="nav-content"></div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ## Ressources réseaux
+<li [ngbNavItem]="3">
+    <a ngbNavLink>Ressources réseaux</a>
+    <ng-template ngbNavContent>
+    <div class="pt-4"> 
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Plaque</th>
+                    <th scope="col">Port</th>
+                    <th scope="col">SRO</th>
+                    <th scope="col">PB</th>
+                    <th scope="col">PB Coupleur</th>
+                    <th scope="col">Sortie de coupleur</th>
+                    <th scope="col">Couleur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let rsce of ressourcesClient; index as i">
+                    <td>{{ rsce.plaqueLibelle || "n/a" }}</td>
+                    <td>{{ rsce.ports }}</td>
+                    <td>{{ rsce.pdNom }}</td>
+                    <td>{{ rsce.pbNom }}</td>
+                    <td>{{ rsce.pbCoupleur }}</td>
+                    <td>{{ rsce.sortieCoupleur }}</td>
+                    <td>{{ rsce.sortieCoupleurLibelle }}</td>
+                    </tr>
+                <tr class="text-center" *ngIf="isLoadingRessources">
+                    <td class="text-center" colspan="10">
+                        <div class="d-flex justify-content-center">
+                            <div class="spinner-border text-primary"></div>
+                        </div>
+                    </td>
+                </tr>
+                <tr *ngIf="!isLoadingRessources && ressourcesClient && ressourcesClient.length == 0">
+                    <td class="text-center" colspan="10">Aucune ressource attribuée</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </ng-template>
+</li>
+ -->

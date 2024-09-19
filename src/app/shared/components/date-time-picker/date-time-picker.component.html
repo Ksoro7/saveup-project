@@ -1,0 +1,47 @@
+<input
+  [ngClass]="ngControl?.valid ? 'ng-valid' : 'ng-invalid'"
+  class="form-control ngbDropdown"
+  (blur)="inputBlur($event)"
+  [ngModel]="dateString | date: inputDatetimeFormat"
+  (change)="onInputChange($event)"
+  [disabled]="disabled"
+  [placeholder]="placeholder"
+  (keydown)="(allowInput)"
+  (drop)="(allowInput)"
+  (paste)="(allowInput)"
+  [ngbPopover]="calendarContent"
+  placement="bottom-left"
+/>
+
+<ng-template #calendarContent>
+  <div>
+    <div *ngIf="!showTimePickerToggle">
+      <ngb-datepicker
+        id="dp"
+        #datepicker
+        name="datepicker"
+        [ngModel]="datetime"
+        (ngModelChange)="onDateChange($event)"
+        (dateSelect)="onDateSelect($event)"
+        [minDate] = "minDate"
+        [maxDate] = "maxDate"
+      >
+      </ngb-datepicker>
+    </div>
+    <div *ngIf="showTimePickerToggle">
+      <div class="mt-auto">
+        <ngb-timepicker
+          #timepicker
+          name="timepicker"
+          [ngModel]="datetime"
+          (ngModelChange)="onTimeChange($event)"
+          [seconds]="showSeconds"
+          [hourStep]="hourStep"
+          [minuteStep]="minuteStep"
+          [secondStep]="secondStep"
+        >
+        </ngb-timepicker>
+      </div>
+    </div>
+  </div>
+</ng-template>

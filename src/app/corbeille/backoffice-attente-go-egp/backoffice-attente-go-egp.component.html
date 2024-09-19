@@ -1,0 +1,242 @@
+<!-- INFOS DOSSIERS -->
+<div class="infos-dossier">
+  <ngb-accordion [closeOthers]="false">
+    <!-- Informations relatives au client -->
+    <ngb-panel id="tab-1" title="Informations relatives au client">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label class="control-label">Raison sociale</label>
+              <input type="text" class="form-control" [ngModel]="task.variables?.nom" readonly />
+            </div>
+          </div>
+          <ng-container *ngIf="task.variables?.typeCommande != 'decouverte' ">
+            <div class="col-md-3">
+              <div class="form-group">
+                <label class="control-label">Type de client</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.typeClient" readonly />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label class="control-label">Compte client</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.compteClient" readonly />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="control-label">Email</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.email" readonly />
+              </div>
+            </div>
+          </ng-container>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="control-label">Nom et prénoms (du correspondant)</label>
+              <input type="text" class="form-control" [ngModel]="task.variables?.interlocuteur" readonly />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="control-label">Contact mobile (du correspondant)</label>
+              <input type="text" class="form-control" [ngModel]="task.variables?.mobileClient" readonly />
+            </div>
+          </div>
+
+          <ng-container *ngIf="task.variables?.typeCommande == 'decouverte' ">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="control-label">Secteur d'activité</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.secteurActivite" readonly />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="control-label">Effectif des employés</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.effectifEmployer" readonly />
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </ng-template>
+    </ngb-panel>
+    <!-- Informations relatives à la demande  -->
+    <ngb-panel id="tab-2" title="Informations relatives à la demande">
+      <ng-template ngbPanelContent>
+        <div class="row">
+
+          <ng-container *ngIf="task.variables?.typeCommande != 'decouverte' ">
+            <div class="col-md-3">
+              <div class="form-group">
+                <label class="control-label">Type de demande</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.typeCommande" readonly />
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label class="control-label">Priorité</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.priorite" readonly />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="control-label">Commercial en charge</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.commercial" readonly />
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container
+            *ngIf="task.variables?.typeCommande != 'courrier' && task.variables?.typeCommande != 'decouverte' ">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="control-label">Plan tarifaire</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.planTarifaire" readonly />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="control-label">Formule</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.formule" readonly />
+              </div>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="task.variables?.typeCommande == 'courrier'">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="control-label">Type de courrier</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.typeCourrier" readonly />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="control-label">Nombre de numéro</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.nbreNumeroPorter" readonly />
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group">
+                <label class="control-label">Objet du courrier</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.objetCourrier" readonly />
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngIf="task.variables?.typeCommande == 'decouverte'">
+            <div class="col-md-12">
+              <div class="form-group">
+                <label class="control-label">Type de demande</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.typeCommande" readonly />
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label class="control-label">Opérateur actuel</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.operateur" readonly />
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label class="control-label">Nombre numéros flotte existante</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.nbreNumeroFlotteExistente"
+                  readonly />
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label class="control-label">Nombre de numéro à porter</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.nbreNumeroPorter" readonly />
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="form-group">
+                <label class="control-label">Manager</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.managerMarche" readonly />
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label class="control-label">Contact du manager</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.contactManagerMarche" readonly />
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label class="control-label">Email du manager</label>
+                <input type="text" class="form-control" [ngModel]="task.variables?.emailManagerMarche" readonly />
+              </div>
+            </div>
+
+          </ng-container>
+
+        </div>
+      </ng-template>
+
+      <div class="col-md-12"
+        *ngIf="task.variables?.typeCommande != 'courrier' && task.variables?.typeCommande != 'decouverte' ">
+        <div class="form-group mt-3">
+          <button class="btn btn-secondary mr-3" type="button" (click)="viewNumero()"><i
+              class="fas fa-eye"></i>&nbsp;Voir liste des numéros</button>
+          <button class="btn btn-outline-dark" type="button" (click)="viewNumero()"><i
+              class="fas fa-download"></i>&nbsp;Télécharger liste des numéros</button>
+        </div>
+      </div>
+
+    </ngb-panel>
+
+  </ngb-accordion>
+</div>
+
+<!-- FORMULAIRE TRAITEMENT -->
+<form name="corbeille" [formGroup]="corbeilleForm">
+  <fieldset class="mx-0 px-0">
+    <div class="form-body">
+      <!-- conditions -->
+      <!-- <div class="col-md-12">
+        <div class="form-group">
+          <label class="control-label">Condition de service&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+          <select id="cndService" name="cndService" class="form-control custom-select" formControlName="cndService">
+            <option [value]="''"></option>
+            <option [value]="'commercial'">Retourner la demande au commercial</option>
+            <option [value]="'portabilite'" *ngIf="task.variables?.typeCommande === 'portabilite'">Envoyer en attente GO
+              EGP</option>
+            <option [value]="'cloturer'" class="text-danger">Clôturer la demande</option>
+          </select>
+          <p class="invalid-feedback d-block mb-0 mt-0"
+            *ngIf="corbeilleFormValidators && corbeilleForm.get('cndService').hasError('required')">
+            champ requis
+          </p>
+        </div>
+      </div> -->
+      <!-- Commentaire -->
+      <div class="col-md-12">
+        <div class="form-group">
+          <label class="control-label">Commentaire&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+          <textarea id="commentaire" name="commentaire" class="form-control" style="resize: none" rows="3"
+            formControlName="commentaire"></textarea>
+          <p class="invalid-feedback d-block mb-0 mt-0 small"
+            *ngIf="corbeilleFormValidators && corbeilleForm.get('commentaire').hasError('required')">
+            champ requis
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="form-button" align="right">
+      <div class="col-md-12">
+        <button type="button" (click)="unlockTask(task)" class="btn btn-outline-dark mr-2 btn-md"
+          [class.btn-spinner]="isUnlock">
+          libérer la tâche
+        </button>
+        <button type="button" (click)="saveTask(task)" class="btn btn-dark mr-2 btn-md" [class.btn-spinner]="isSaving">
+          Sauvegarder la tâche
+        </button>
+        <button type="button" (click)="submitTask(task)" class="btn btn-primary btn-md" [class.btn-spinner]="isSubmit">
+          Valider la tâche
+        </button>
+      </div>
+    </div>
+  </fieldset>
+</form>

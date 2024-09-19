@@ -1,0 +1,346 @@
+<div class="create-workcase-modal">
+  <!-- modal header -->
+  <div class="modal-header py-2">
+    <h5 class="modal-title fw-600" style="padding-top: .2rem;" id="modal-title">{{title}} : id dossier
+      {{idDossier}}</h5>
+    <!-- <button type="button" class="modal-close-btn" (click)="_activeModal.dismiss('exit')"><span><i
+              class="fas fa-times"></i></span></button> -->
+  </div>
+
+  <div class="modal-body">
+    <!-- # STEP 1 - GENRALITE -->
+    <ng-container #step_1 class="step_pg" *ngIf="currentStep === 1">
+      <h6 class="step-title dark">Etape {{currentStep}} • Généralités</h6>
+      <form name="step1Form" [formGroup]="step1Form">
+        <div class="col-md-7 offset-md-2">
+          <div class="form-group form-row">
+            <label class="col-sm-4 col-form-label mr-0 pr-0">Statut client&nbsp;<i
+                class="fas fa-asterisk required-icon"></i></label>
+            <div class="col-sm-8">
+              <div class="custom-control custom-radio custom-control-inline">
+                <input id="oldState" class="custom-control-input radio-inline" type="radio" type="radio" value="ancien"
+                  formControlName="statutClient" (change)="onChangeTypeClient('ancien')">
+                <label class="custom-control-label" for="oldState">
+                  Ancien
+                </label>
+              </div>
+              <div class="custom-control custom-radio custom-control-inline">
+                <input id="newState" class="custom-control-input radio-inline" type="radio" type="radio" value="nouveau"
+                  formControlName="statutClient" (change)="onChangeTypeClient('nouveau')">
+                <label class="custom-control-label" for="newState">
+                  Nouveau
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group form-row">
+            <label for="compteClient" class="col-sm-4 col-form-label mr-0 pr-0">Compte client&nbsp;<i
+                class="fas fa-asterisk required-icon"></i></label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" formControlName="compteClient" id="compteClient" autofocus
+                name="compteClient" autocomplete="off" (blur)="getClient()"
+                [readonly]="step1Form.value.statutClient == 'nouveau'">
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('compteClient').hasError('required')"> champ requis</p>
+            </div>
+          </div>
+
+          <div class="form-group form-row">
+            <label for="raisonSociale" class="col-sm-4 col-form-label mr-0 pr-0">Raison sociale&nbsp;<i
+                class="fas fa-asterisk required-icon"></i></label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" formControlName="raisonSociale" id="raisonSociale"
+                name="raisonSociale" autocomplete="off">
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('raisonSociale').hasError('required')"> champ requis</p>
+            </div>
+          </div>
+
+          <div class="form-group form-row">
+            <label for="nomCorrespondant" class="col-sm-4 col-form-label mr-0 pr-0">Nom et prénoms&nbsp;<i
+                class="fas fa-asterisk required-icon"></i><span class="sub-label">(du correspondant)</span></label>
+
+            <div class="col-sm-8">
+              <input type="text" class="form-control" formControlName="nomCorrespondant" id="nomCorrespondant"
+                name="nomCorrespondant" autocomplete="off">
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('nomCorrespondant').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+
+          <div class="form-group form-row">
+            <label for="contact" class="col-sm-4 col-form-label mr-0 pr-0">Contact mobile&nbsp;<i
+                class="fas fa-asterisk required-icon"></i><span class="sub-label">(du correspondant)</span></label>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" formControlName="contact" id="contact" name="contact"
+                autocomplete="off" mask="0000000000" placeholder="xxxxxxxxxx">
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('contact').hasError('minlength')">
+                contact non valide</p>
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('contact').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+
+          <div class="form-group form-row">
+            <label for="email" class="col-sm-4 col-form-label mr-0 pr-0">Email&nbsp;<i
+                class="fas fa-asterisk required-icon"></i>
+            </label>
+
+            <div class="col-sm-8">
+              <input type="text" class="form-control" formControlName="email" id="email" name="contact"
+                autocomplete="off">
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('email').hasError('required')">champ requis</p>
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('email').hasError('pattern')">email non valide</p>
+            </div>
+          </div>
+          <div class="form-group form-row">
+            <label for="commercial" class="col-sm-4 col-form-label mr-0 pr-0">Commercial&nbsp;<i
+                class="fas fa-asterisk required-icon"></i></label>
+            <div class="col-sm-8">
+              <ng-select id="commercial" name="commercial" formControlName="commercial" [clearable]="false"
+                [items]="commercialList" bindLabel="nom">
+                <!-- <ng-option *ngFor="let commercial of commercialList" [value]="commercial.id">{{commercial.nom}}
+                    </ng-option> -->
+              </ng-select>
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('commercial').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+          <div class="form-group form-row">
+            <label for="priorite" class="col-sm-4 col-form-label mr-0 pr-0">Priorité&nbsp;<i
+                class="fas fa-asterisk required-icon"></i></label>
+            <div class="col-sm-8">
+              <ng-select id="priorite" name="priorite" formControlName="priorite" [clearable]="false"
+                [items]="prioriteList" bindLabel="libelle" bindValue="libelle">
+              </ng-select>
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('priorite').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+
+        </div>
+      </form>
+
+    </ng-container>
+
+    <!-- # STEP 2 - SIMCARD -->
+    <ng-container #step_2 class="step_pg" *ngIf="currentStep === 2">
+      <h6 class="step-title dark">Etape {{currentStep}} • Configuration des SIMs</h6>
+      <div class="col-md-12 px-0">
+        <fieldset class="pt-4  mx-0">
+          <!-- type insertion -->
+          <div class="col-md-12 mb-4">
+            <div class="form-group">
+              <!-- <label class="col-sm-4 col-form-label mr-0 pr-0">Type de saisie IMSI&nbsp;<i
+                class="fas fa-asterisk required-icon"></i></label> -->
+              <div class="custom-control custom-radio custom-control-inline">
+                <input id="unitaire" class="custom-control-input radio-inline" type="radio" type="radio"
+                  value="unitaire" [(ngModel)]="typeSaisie">
+                <label class="custom-control-label" for="unitaire">
+                  Insertion unitaire
+                </label>
+              </div>
+              <div class="custom-control custom-radio custom-control-inline">
+                <input id="fichier" class="custom-control-input radio-inline" type="radio" type="radio" value="fichier"
+                  [(ngModel)]="typeSaisie">
+                <label class="custom-control-label" for="fichier">
+                  Insertion par fichier
+                </label>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- select rateplan, formule form-->
+          <div class="col-md-10 offset-md-1">
+            <form name="step2Form" [formGroup]="step2Form">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="control-label">Plan tarifaire&nbsp;<i
+                        class="fas fa-asterisk required-icon"></i></label>
+
+                    <ng-select id="ratePlan" name="ratePlan" formControlName="ratePlan" [clearable]="false"
+                      [items]="ratePlanList" bindLabel="planTarifaire" (change)="getFormuleByRatePlan()">
+                    </ng-select>
+
+                    <p class="invalid-feedback d-block mb-0 mt-0 small"
+                      *ngIf="step2FormValidators && step2Form.get('ratePlan')?.hasError('required')">
+                      champ requis
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="control-label">Formule&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                    <div class="input-group">
+                      <ng-select id="formule" name="formule" formControlName="formule" [clearable]="false"
+                        [items]="formuleList" bindLabel="formule">
+                      </ng-select>
+                      <div class="input-group-append append-spinner">
+                        <span [class.input-spinner]="isLoadFormule"></span>
+                      </div>
+                      <p class="invalid-feedback d-block mb-0 mt-0 small"
+                        *ngIf="step2FormValidators && step2Form.get('formule')?.hasError('required')">
+                        champ requis
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <!-- insertion par fichier -->
+            <ng-container *ngIf="typeSaisie !== 'unitaire'">
+              <div class="col-md-12 px-0">
+                <div class="form-group">
+                  <label class="control-label">Selectionnez le fichier</label>
+                  <input type="file"
+                    accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    class="form-control" [(ngModel)]="fileImport" id="fileImport" name="fileImport">
+                </div>
+              </div>
+            </ng-container>
+
+            <!-- insertion unitaire -->
+            <ng-container *ngIf="typeSaisie == 'unitaire'">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="control-label">Numéro</label>
+                    <input type="text" class="form-control" [(ngModel)]="numValue" id="numValue" name="numValue"
+                      autocomplete="off" mask="0000000000">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="control-label">SIM</label>
+                    <div class="input-group">
+                      <input type="text" class="form-control" [(ngModel)]="simValue" id="simValue" name="simValue"
+                        autocomplete="off">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            <div class="col-md-12 px-0 text-right">
+              <button class="btn btn-dark px-4" type="button" (click)="insertSIMCARD(numValue, simValue)">Ajouter numéro&nbsp;<i  class="far fa-plus-square"></i></button>
+            </div>
+          </div>
+
+        </fieldset>
+      </div>
+      <!-- table SIMCARD -->
+      <div class="col-md-12">
+        <h6 class="fw-600">{{simCardList.length}} carte(s) SIM</h6>
+        <div style="max-height: 30vh; /* height: 25rem; */ overflow-y: auto; margin-right: -15px; padding-right: 15px;">
+          <table class="table custom-table-sim">
+            <thead>
+              <tr>
+                <th class="text-uppercase text-secondary text-xs text-center opacity-8">#</th>
+                <th class="text-uppercase text-secondary text-xs text-center opacity-8">Numéro</th>
+                <th class="text-uppercase text-secondary text-xs text-center opacity-8">SIM</th>
+                <th class="text-uppercase text-secondary text-xs text-center opacity-8">Plan tarifaire / Formule</th>
+                <th class="text-uppercase text-secondary text-xs text-center opacity-8"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let simCard of simCardList; let i = index">
+                <td class="text-center text-xs">{{i+1}}</td>
+                <td class="text-center text-xs">{{simCard.msisdn}}</td>
+                <td class="text-center text-xs">{{simCard.sim}}</td>
+                <td class="text-center text-xs">{{simCard.libelleNewFormule}}</td>
+                <td class="text-center text-xs text-danger action-btn" (click)="removeNumero(i, simCard)"><i
+                    class="far fa-trash"></i></td>
+              </tr>
+              <tr *ngIf="simCardList.length === 0">
+                <td colspan="15" class="text-center text-sm text-secondary">Aucune donnée, veuillez ajouter les SIMs.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+    </ng-container>
+
+    <!-- # STEP 3 - DOCUMENTS -->
+    <ng-container #step_3 class="step_pg" *ngIf="currentStep === 3">
+      <h6 class="step-title dark">Etape {{currentStep}} • Joindre les documents</h6>
+      <form name="step3Form" [formGroup]="step3Form">
+        <div class="col-md-12">
+          <div class="form-group">
+            <label class="control-label">Joindre les documents&nbsp;<i
+                class="fas fa-asterisk required-icon"></i></label>
+            <!-- <span placement="right"  [ngbTooltip]="docTips"><i class="far fa-question-circle"></i></span> -->
+            <!-- infos tooltip -->
+            <ng-template #docTips>
+              Taile maximum : 5Mb par fichier<br>
+              Types autorisés : Excel, Word, PDF, PNG, JPEG
+            </ng-template>
+            <!-- dropzone component -->
+            <app-dropzone [maxSizePerFile]="5" [maxFileNumber]="10" [nameRestriction]="true"
+              [acceptFileTypeLabel]="'Excel, Word, PDF, PNG, JPEG'"
+              [acceptFileTypes]="'text/csv, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document, image/jpeg, image/png, application/pdf, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'"
+              [callToActionText]="'Glissez-deposez ou cliquer pour joindre un fichier'"
+              (docAdded)="addDocument($event)">
+            </app-dropzone>
+          </div>
+        </div>
+        <!--  -->
+        <div class="col-md-12">
+          <div class="form-group">
+            <label class="control-label">Commentaire&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+            <textarea id="commentaire" name="commentaire" class="form-control" formControlName="commentaire"
+              style="resize:none;" rows=3></textarea>
+            <p class="invalid-feedback d-block mb-0 mt-0 small"
+              *ngIf="step3FormValidators && step3Form.get('commentaire').hasError('required')">
+              champ requis</p>
+          </div>
+        </div>
+      </form>
+    </ng-container>
+
+    <!-- Globale loader for creation -->
+    <div class="global-loader-blur" [hidden]="!isSubmit && !isCheckClient && !isHttpLoader">
+      <div class="global-loader-wrapper">
+        <span class="multiple-circle-loader"></span>
+        <p>Veuillez patientez..</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer py-2">
+    <button type="button" (click)="cancel()" class="btn btn-danger btn-md mr-auto"><i
+        class="far fa-window-close"></i>&nbsp;Annuler</button>
+    <!--  -->
+    <button type="button" (click)="previousStep()" class="btn btn-secondary btn-md" *ngIf="currentStep > 1"><i
+        class="fas fa-arrow-left"></i>&nbsp;Précédent</button>
+    <button type="button" (click)="nextStep()" class="btn btn-primary btn-md"
+      *ngIf="currentStep < lastStep">Suivant&nbsp;<i class="fas fa-arrow-right"></i></button>
+    <button type="button" (click)="submit()" class="btn btn-primary btn-md" *ngIf="currentStep == lastStep">Valider la
+      création</button>
+  </div>
+</div>
+
+
+
+
+<!-- # MODAL VIEW AVANTAGES -->
+<ng-template #popTitle>Avantages liés</ng-template>
+<ng-template #popContent>
+  <ul style="width: max-content; margin: 1rem; padding: 0;">
+    <li class="text-sm" *ngFor="let service of servicesList">{{service.service}}</li>
+    <li class="text-secondary text-sm" *ngIf="servicesList.length === 0">aucune donnée</li>
+  </ul>
+</ng-template>
+
+
+<!-- # MODAL VIEW AVANTAGES -->

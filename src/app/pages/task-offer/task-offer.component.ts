@@ -1,0 +1,321 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { CORBEILLE_DISPLAY_NAME } from 'src/app/shared/app-corbeille-routers';
+import { TaskItem } from 'src/app/shared/app-models';
+import { TableDefinition } from 'src/app/shared/components/table/table.component';
+import { ApiEngineServices, ApiMFlowService } from 'src/app/shared/services/rest-api.service';
+import { HeaderCounterService } from 'src/app/shared/services/header-counter.service';
+import { Utilities } from 'src/app/shared/services/utilities.service';
+
+@Component({
+  selector: 'app-task-offer',
+  templateUrl: './task-offer.component.html',
+  styleUrls: ['./task-offer.component.scss'],
+})
+export class TaskOfferComponent implements OnInit {
+  tasksList: TaskItem[] = [] as any;
+  isLoading: boolean = false;
+  myObject:  { [key: string] : any} = CORBEILLE_DISPLAY_NAME;
+  constructor(
+    private _apiEngine: ApiEngineServices,
+    public _apiMFlow: ApiMFlowService,
+    private _toastr: ToastrService,
+    public _headerCounter: HeaderCounterService,
+    public _util: Utilities,
+    public _router: Router
+  ) {}
+
+  /** Definition table tâches offres */
+  taskTableDefinition: TableDefinition = {
+    hideId: false,
+    actionZone: false,
+    showFilterRow: true,
+    actionZoneLibelle: '',
+    actionZoneIcon: '',
+    actionZoneFloat: false,
+    callToActionText: '',
+    tableSize: 'sm',
+    refreshButton: true,
+    activePagination: false,
+    selectedItem: false,
+    itemsPerPage: 10,
+    startIndex: 0,
+    lastIndex: 10,
+    count: 0,
+    loading: false,
+    takeAll: true,
+    data: [] as any,
+    columnsDef: [
+      {
+        libelle: 'Type demande',
+        key: 'variables.typeCommande',
+        type: 'object',
+        displayFormat: 'pill',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center text-uppercase'
+      },
+      {
+        libelle: 'ID dossier',
+        key: 'idDossier',
+        type: 'text',
+        isHref: false,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'ID tâche',
+        key: 'idTache',
+        type: 'text',
+        depth: 0,
+        isHref: true,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'Etape',
+        key: 'displayName',
+        type: 'text',
+        depth: 0,
+        isHref: true,
+      },
+      {
+        libelle: 'Date création tâche',
+        key: 'dateCreateTask',
+        type: 'date',
+        depth: 0,
+        isHref: false,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'Compte client',
+        key: 'variables.compteClient',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'Type courrier',
+        key: 'variables.typeCourrier',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'Mobile',
+        key: 'variables.mobileClient',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'Client',
+        key: 'variables.nom',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+      },
+      {
+        libelle: 'Commercial',
+        key: 'variables.commercial',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+      }
+    ],
+    itemPerPageParam: [
+      { libelle: '10 tâches par page', value: 10 },
+      { libelle: '20 tâches par page', value: 20 },
+      { libelle: '40 tâches par page', value: 40 },
+    ],
+    loadItem: () => {
+      const params = {
+        startIndex: this.taskTableDefinition.startIndex,
+        lastIndex: this.taskTableDefinition.lastIndex,
+        takeAll: true,
+        orderBy: 'ASC',
+      };
+      // call service
+      this.taskTableDefinition.loading = true;
+      this._apiEngine.getMyTaskOffer(params).subscribe(
+        (res) => {
+          this.isLoading = false;
+          if (res && !res.hasError && !res.hasCustomError) {
+            if (res.listTaskItem && res.listTaskItem.length > 0) {
+              this.tasksList = res.listTaskItem.map((_task : any) => {
+                _task.displayName = this.myObject[_task.etape]
+                  ? this.myObject[_task.etape]
+                  : '';
+                return _task;
+              });
+            }
+            this.taskTableDefinition.count = this.tasksList.length;
+            this._headerCounter.setCountTaskOffer(this.taskTableDefinition.count);
+          } else {
+            this._toastr.error(
+              res.status ? res.status.message : '',
+              "Erreur, veuillez contacter l'administrateur"
+            );
+          }
+          this.taskTableDefinition.loading = false;
+        },
+        (err) => {
+          this.taskTableDefinition.loading = false;
+          this._toastr.error('Problême de communication', 'Erreur');
+        }
+      );
+    },
+    onShowDetails: (_item: TaskItem) => {
+      this.checkTaskAvailable(_item)
+        .then((locked) => {
+          if (locked) {
+            // this._router.navigate(['mytasks', _item.idTache]);
+            this._router.navigate(['mytasks', { taskFromTaskOffer: JSON.stringify(_item) }]);
+          } else {
+            this._toastr.info(
+              'Oops, tâche déjà prise par un autre utilisateur',
+              "Echec d'assignation !"
+            );
+          }
+        })
+        .catch((_err) => {});
+    },
+  };
+
+  ngOnInit() {
+    this.taskTableDefinition.loadItem();
+    this.getCountMyTaskLock();
+    this.countNumeroDisponible();
+  }
+
+  /** get le count des tâches de l'utilisateur */
+  getCountMyTaskLock() {
+    // call service
+    this.isLoading = true;
+
+    this._apiEngine.getCountMyTaskLock({}).subscribe(
+      (res) => {
+        if (res && !res.hasError && !res.hasCustomError) {
+          // send task count
+          this._headerCounter.setCountMyTask(res.count);
+        } else {
+          this._toastr.error((res.status) ? res.status.message : "",
+            "Erreur, veuillez contacter l'administrateur"
+          );
+        }
+      },
+      (err) => {
+        this.isLoading = false;
+        this._toastr.error('Problême de communication', 'Erreur');
+      }
+    );
+  }
+
+  /** Get nombre de numero disponible */
+  countNumeroDisponible(): void {
+    const params = {
+      user: '1',
+      isSimpleLoading: true,
+      data: {
+        status: '1',
+      },
+    };
+
+    this._apiMFlow.countNumero(params).subscribe(
+      (response) => {
+        if (response && !response.hasError && !response.hasCustomError) {
+          this._headerCounter.setCountNumeroDisponible(response.count);
+        } else {
+          this._toastr.error(
+            response.message ? response.message : '',
+            'Erreur de récupération de la disponibilité des numéros !'
+          );
+        }
+      },
+      (error) => {
+        this._toastr.error(error + 'Problême de communication');
+      }
+    );
+  }
+
+  /** check if task is already assign and lock */
+  checkTaskAvailable(_taskItem: TaskItem) {
+    return new Promise((resolve, reject) => {
+      const params = {
+        startIndex: 0,
+        lastIndex: 10,
+        takeAll: true,
+        orderBy: 'ASC',
+        taskItem: _taskItem,
+      };
+
+      this._apiEngine.checkTaskStatus(params).subscribe(
+        (res) => {
+          this.isLoading = false;
+          if (res && !res.hasError && !res.hasCustomError) {
+            resolve(res.locked);
+          } else {
+            this._toastr.error(
+              res.status ? res.status.message : '',
+              "Erreur, veuillez contacter l'administrateur"
+            );
+            reject('error');
+          }
+          this.taskTableDefinition.loading = false;
+        },
+        (err) => {
+          this.taskTableDefinition.loading = false;
+          this._toastr.error('Problême de communication', 'Erreur');
+          reject(err);
+        }
+      );
+    });
+  }
+
+  /** Load task variable and workcase task list for historique */
+  getWorkcaseVariable(_taskItem: TaskItem) {
+    return new Promise((result, reject) => {
+      const params = {
+        startIndex: 0,
+        lastIndex: 10,
+        takeAll: true,
+        orderBy: 'ASC',
+        taskItem: _taskItem,
+      };
+
+      this._apiEngine.getWorkcaseDetails(params).subscribe(
+        (res) => {
+          this.isLoading = false;
+          if (res && !res.hasError && !res.hasCustomError) {
+            const task = res.listTaskItem.find(
+              (task : any) => task.idTache === _taskItem.idTache
+            );
+
+            // define displayName name for historique
+            const workcaseTaskList = res.listTaskItem.map((_task : any) => {
+              _task.displayName = this.myObject[_task.etape]
+                ?this.myObject[_task.etape]
+                : '';
+              return _task;
+            });
+            result({ task, workcaseTaskList });
+          } else {
+            reject('error');
+            this._toastr.error(
+              res.status ? res.status.message : '',
+              "Erreur, veuillez contacter l'administrateur"
+            );
+          }
+          this.taskTableDefinition.loading = false;
+        },
+        (err) => {
+          this.taskTableDefinition.loading = false;
+          this._toastr.error('Problême de communication', 'Erreur');
+          reject(err);
+        }
+      );
+    });
+  }
+}

@@ -1,0 +1,15 @@
+<ngx-dropzone (change)="onInsertFile($event)" [maxFileSize]="maxSizePerFileInByte" accept="{{acceptFileTypes}}">
+    <ngx-dropzone-label>{{callToActionText}}<br><br>
+        <p style="font-size:11px !important; margin-bottom: 0 !important;line-height: 1;">{{maxFileNumber}} fichier(s)
+            au maximum</p>
+        <p style="font-size:11px !important; margin-bottom: 0 !important;line-height: 1;">taile maximum de
+            {{maxSizePerFile}}Mo par fichier</p>
+        <p style="font-size:11px !important; margin-bottom: 0 !important;line-height: 1;">type(s) de fichier autorisé(s)
+            : {{acceptFileTypeLabel}}</p>
+    </ngx-dropzone-label>
+    <ngx-dropzone-preview *ngFor="let doc of documents" [removable]="true" (removed)="onRemoveFile(doc)">
+        <ngx-dropzone-label><span
+                style="font-size: 14px; max-width: 150px !important; display: block !important">{{doc.fileName}}</span>
+        </ngx-dropzone-label>
+    </ngx-dropzone-preview>
+</ngx-dropzone>

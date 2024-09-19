@@ -1,0 +1,182 @@
+<div class="create-workcase-modal">
+  <!-- modal header -->
+  <div class="modal-header py-2">
+    <h5 class="modal-title fw-600" style="padding-top: .2rem;" id="modal-title">Nouvelle prise d'intérêt portabilité
+    </h5>
+    <button type="button" class="modal-close-btn" (click)="_activeModal.dismiss('exit')"><span><i
+          class="fas fa-times"></i></span></button>
+  </div>
+
+  <div class="modal-body">
+    <form name="createForm" [formGroup]="createForm">
+      <!-- Informations relatives au clients -->
+      <fieldset>
+        <legend class="text-sm text-primary fw-600 w-auto px-1">Informations relatives au clients</legend>
+        <div class="row">
+
+          <div class="col-md-12">
+            <div class="form-group">
+              <label class="control-label">Raison sociale&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+              <input type="text" class="form-control" formControlName="raisonSociale" id="raisonSociale"
+                name="raisonSociale" autocomplete="off">
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="createFormValidators && createForm.get('raisonSociale').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="control-label">Nom & prenom(s) de l'interlocuteur&nbsp;<i
+                  class="fas fa-asterisk required-icon"></i></label>
+              <input type="text" class="form-control" formControlName="nomCorrespondant" id="nomCorrespondant"
+                name="nomCorrespondant" autocomplete="off">
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="createFormValidators && createForm.get('nomCorrespondant').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="control-label">Contact mobile de l'interlocuteur&nbsp;<i
+                  class="fas fa-asterisk required-icon"></i></label>
+              <input type="text" class="form-control" formControlName="contactCorrespondant" id="contactCorrespondant"
+                name="contactCorrespondant" autocomplete="off" mask="0000000000">
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="createFormValidators && createForm.get('contactCorrespondant').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="control-label">Secteur d'activité&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+              <ng-select id="secteurActivite" name="secteurActivite" formControlName="secteurActivite"
+                [clearable]="false" [items]="secteurActiviteList" bindLabel="libelle" bindValue="libelle"></ng-select>
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="createFormValidators && createForm.get('secteurActivite').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="control-label">Effectif des employés&nbsp;<i
+                  class="fas fa-asterisk required-icon"></i></label>
+              <ng-select id="effectifEmploye" name="effectifEmploye" formControlName="effectifEmploye"
+                [clearable]="false" [items]="effectifList" bindLabel="libelle" bindValue="libelle"></ng-select>
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="createFormValidators && createForm.get('effectifEmploye').hasError('required')">
+                champ requis</p>
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <div class="row px-0 mx-0">
+        <!-- Informations relatives à la portabilité -->
+        <div class="col-md-6 px-0">
+          <fieldset>
+            <legend class="text-sm text-primary fw-600 w-auto px-1">Informations relatives à la portabilité</legend>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Opérateur actuel&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <select id="operateurActuel" name="operateurActuel" formControlName="operateurActuel"
+                    class="form-control custom-select">
+                    <option [value]="''"></option>
+                    <option *ngFor="let operator of operateurList" [ngValue]="operator.libelle">{{operator.libelle}}
+                    </option>
+                  </select>
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="createFormValidators && createForm.get('operateurActuel').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Nombre numéros flotte existante&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <input type="number" class="form-control" formControlName="nbreNumFlotte" id="nbreNumFlotte" [min]="0"
+                    name="nbreNumFlotte" autocomplete="off">
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="createFormValidators && createForm.get('nbreNumFlotte').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Nombre numéros à porter&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <input type="number" class="form-control" formControlName="nbreNumPorter" id="nbreNumPorter" [min]="0"
+                    name="nbreNumPorter" autocomplete="off">
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="createFormValidators && createForm.get('nbreNumPorter').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Informations relatives Manager ventes Entreprises -->
+        <div class="col-md-6 px-0">
+          <fieldset>
+            <legend class="text-sm text-primary fw-600 w-auto px-1">Informations du manager vente
+            </legend>
+            <div class="row">
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Manager&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                  <ng-select id="managerVente" name="managerVente" formControlName="managerVente" [clearable]="false"
+                    [items]="managerVenteList" bindLabel="nom" (change)="onSelectManager()"></ng-select>
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="createFormValidators && createForm.get('managerVente').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Contact du manager&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <input type="text" class="form-control" formControlName="contactManagerVente"
+                    id="contactManagerVente" [min]="0" name="contactManagerVente" autocomplete="off" mask="0000000000">
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="createFormValidators && createForm.get('contactManagerVente').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Email du manager&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <input type="email" class="form-control" formControlName="emailManagerVente" id="emailManagerVente"
+                    [min]="0" name="emailManagerVente" autocomplete="off">
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="createFormValidators && createForm.get('emailManagerVente').hasError('required')">
+                    champ requis</p>
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="createFormValidators && createForm.get('emailManagerVente').hasError('pattern')">
+                    email non valide</p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </form>
+        <!-- Globale loader for creation -->
+        <div class="global-loader-blur" [hidden]="!isSubmit && !isHttpLoader">
+            <div class="global-loader-wrapper">
+              <span class="multiple-circle-loader"></span>
+              <p>Veuillez patientez..</p>
+            </div>
+          </div>
+  </div>
+  <div class="modal-footer py-2">
+    <button type="button" (click)="createWorkcase()" class="btn btn-primary btn-md">Enregistrer la prise
+      d'intérêt</button>
+  </div>
+</div>

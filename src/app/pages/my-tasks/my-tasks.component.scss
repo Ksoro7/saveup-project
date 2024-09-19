@@ -1,0 +1,180 @@
+.call-to-action-txt {
+  font-size: 24px;
+  color: #8f919c;
+  font-weight: 300;
+  text-align: center;
+  width: 100%;
+  display: block;
+  padding-top: 3rem;
+}
+
+.task-list-zone {
+  padding: 0;
+  // background: #f6e8d9;
+  border-right: 1px solid #e3e3e7;
+  min-height: 600px;
+
+  .task-list {
+    // height: calc(100vh - 260px);
+    height: calc(100vh - 16.4rem);
+    overflow: auto;
+  }
+
+  .task {
+    background: #f6e8d9;
+    margin-bottom: 5px;
+    // padding: 10px;
+    padding: 10px 10px 5px;
+    // box-shadow: 0px 1px 2px 0px rgba(54, 74, 99, 0.46);
+    // border: 0 solid rgba(0, 0, 0, 0.125);
+    border: 0.1px solid #bbbbbb3d;
+    border-radius: 2px;
+    word-wrap: break-word;
+    cursor: pointer;
+  }
+
+  .selected-task {
+    // background: #e1e5ec;
+    background: #ffffff;
+    box-shadow: 0px 0px 2px 0px #364a6375;
+    border: 1px solid #b5b5b5;
+  }
+  .stepLabel {
+    padding-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: #ae3e2c !important;
+    font-weight: 500;
+  }
+
+  .variableLabel {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: #2b3643;
+  }
+  .variableValue {
+    color: #0e0e0e;
+    font-size: 1rem !important;
+    font-weight: 300;
+    margin-bottom: 0.3rem !important;
+  }
+}
+
+.corbeille-zone {
+  min-height: 600px;
+  overflow-y: scroll;
+  max-height: calc(100vh - 175px);
+  // background-color: #ffffff;
+}
+
+.corbeille-zone-active {
+  background-color: #ffffff;
+}
+
+.custom-inputGroup {
+  display: flex !important;
+  border-radius: 0 !important;
+  background: white !important;
+  width: -moz-available;
+  width: 100%;
+
+  .input-group-addon {
+    color: #4b4e5d;
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+    font-size: 12px;
+    border: 1px solid #ced4da;
+    border-right: none !important;
+  }
+  .form-control:focus {
+    border-color: #ced4da !important;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .form-control {
+    color: #6b6b6b !important;
+    border-left: none !important;
+  }
+
+  .btn {
+    width: 200px;
+  }
+}
+
+.parentTaskDetails {
+  background-color: #fff !important;
+  padding: 2px 10px 1px 15px;
+  margin: 3px -5px 3px -5px;
+  box-shadow: 0px 0px 4px 1px #909494 !important;
+  border: none !important;
+  border-radius: 20px !important;
+}
+
+.custom-btn:hover {
+  background-color: #6b6c6f !important;
+}
+
+.unlock-btn {
+  position: absolute;
+  right: 1px;
+  top: 0;
+  padding: 0.5rem;
+  opacity: 1 !important;
+  color: #4d4d4d !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  text-shadow: none;
+  border: 0 !important;
+  z-index: 1;
+  line-height: 1;
+  outline: none !important;
+  display: flex;
+  background: transparent;
+  justify-content: flex-end;
+}
+
+.unlock-btn:hover {
+  color: #dc3545 !important;
+  /*
+  span::before {
+    color: #dc3545 !important;
+    content: "Libérer " !important;
+    font-weight: 400;
+    font-size: 1rem !important;
+  }*/
+}
+
+.type-pill {
+  border: 1.4px solid #ffffff;
+  border-radius: 0.6rem;
+  background-color: #333333;
+  color: #ffffff;
+  padding: 0.4rem 0.5rem;
+  font-weight: 300;
+  font-size: .9rem;
+  text-align: center;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-flow: row;
+
+  &.green {
+    background-color: #50be87;
+    // border-color: #b8ebd6;
+  }
+  &.blue {
+    background-color: #4bb4e6;
+    // border-color: #b5e8f7;
+  }
+  &.purple {
+    background-color: #a885d8;
+    // border-color: #d9c2f0;
+  }
+  &.orange {
+    background-color: #ff7900;
+    // border-color: #ee9246;
+  }
+}

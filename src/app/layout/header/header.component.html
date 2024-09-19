@@ -1,0 +1,181 @@
+<div class="header">
+  <!-- # Page header -->
+  <div class="pg-header">
+    <!-- # logo zone -->
+    <a href="#" class="logo-zone" style="text-decoration: none">
+      <img src="assets/img/orange-logo.jpg" alt="" class="header-logo" />
+      <h3 class="app-name">{{ appname }}</h3>
+    </a>
+
+    <span class="num-indicator" [class.red]="nbreNumero == 0" [class.green]="nbreNumero > 0">NOMBRE NUMEROS DISPONIBLE : {{nbreNumero}}</span>
+
+    <!-- # userinfo zone -->
+    <div class="user-zone">
+      <div ngbDropdown class="pr-2">
+        <div id="dropdownBasic1" class="user-zone" ngbDropdownToggle>
+          <!-- <i class="fa fa-user-circle"></i> -->
+          <p class="user-name">{{ username }}</p>
+        </div>
+        <div ngbDropdownMenu>
+          <button ngbDropdownItem (click)="logout()">Se deconnecter<i class="fas fa-sign-out-alt"
+              style="font-size: 1.3rem !important;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!--  -->
+  </div>
+
+  <!-- # Page toolbar -->
+  <div class="pg-toolbar">
+    <!-- #M enu zone -->
+    <div class="menu-zone">
+      <ul ngbNav #nav="ngbNav" class="nav-tabs">
+        <li *ngIf="isInitiator">
+          <!-- # simple button with style -->
+          <!-- <button class="btn" style="height: 100%;" (click)="openCreateModal()"><i class="fas fa-plus"></i>&nbsp;Nouveau</button> -->
+
+          <!-- # Mega menu -->
+          <div ngbDropdown class="mega-menu h-100">
+
+            <div ngbDropdownToggle class="mega-btn h-100"><button class="btn h-100"><i
+                  class="fas fa-plus"></i>&nbsp;Nouveau</button></div>
+            <div ngbDropdownMenu class="mega-menu-dropdown">
+
+              <div class="row">
+                <div class="col-md-3"> <!-- <i class="fas fa-mobile-alt"></i> -->
+                  <h6 class="sub-title text-uppercase font-weight-bold"><i class="fas fa-plus-square"></i>&nbsp;Activation</h6>
+                  <ul class="list-unstyled">
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcaseActivation()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Nouvelle Activation
+                      </a>
+                    </li>
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcaseMnemonique()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Numéro Mnémonique
+                      </a>
+                    </li>
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcaseIntegration()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Nouvelle Intégration Flotte
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="col-md-3">
+                  <h6 class="sub-title text-uppercase font-weight-bold"><i class="fas fa-project-diagram"></i>&nbsp;Portabilité Flotte</h6>
+                  <ul class="list-unstyled">
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcasePortabiliteB2B()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Portabilité Flotte B2B
+                      </a>
+                    </li>
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcasePriseInteret()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Prise d'Interêt
+                      </a>
+                    </li>
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcasePortabiliteB2C()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Nouvelle Demande B2C
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="col-md-3">
+                  <h6 class="sub-title text-uppercase font-weight-bold"><!--<i class="fas fa-tag"></i>--><i class="fas fa-retweet"></i>&nbsp;Changement Formule</h6>
+                  <ul class="list-unstyled">
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcaseChangeFormule()"><i class="fas fa-caret-right"></i>&nbsp;Nouveau Changement
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="col-md-3">
+                  <h6 class="sub-title text-uppercase font-weight-bold">
+                    <i class="far fa-envelope"></i>&nbsp;Courrier</h6>
+                  <ul class="list-unstyled">
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcaseCourrier()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Nouveau courrier
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="col-md-3">
+                  <h6 class="sub-title text-uppercase font-weight-bold"><i class="far fa-star"></i>&nbsp;MFC ZEBRA</h6>
+                  <ul class="list-unstyled">
+                    <li>
+                      <a class="menu-item pl-0" (click)="createWorkcaseMFCZebra()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Nouvelle demande MFC
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="col-md-3">
+                  <h6 class="sub-title text-uppercase font-weight-bold"><i class="fas fa-sim-card"></i>&nbsp;Carte SIM</h6>
+                  <ul class="list-unstyled">
+                    <li>
+                      <a class="menu-item pl-0" (click)="openInformationSIM()">
+                        <i class="fas fa-caret-right"></i>&nbsp;Information SIM
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+
+
+            </div>
+          </div>
+
+
+        </li>
+        <li [ngbNavItem]="'mytasks'">
+          <a ngbNavLink routerLink="mytasks"><i class="far fa-user"></i>&nbsp;Mes tâches
+            <span class="badge badge-default pull-right" style="background:#ff7518;color:#fff;">{{countMyTask}}</span>
+          </a>
+        </li>
+        <li [ngbNavItem]="'tasks-offers'">
+          <a ngbNavLink routerLink="tasks-offers"><i class="fas fa-inbox"></i>&nbsp;Tâches offertes
+            <span class="badge badge-default pull-right"
+              style="background:#ff7518;color:#fff;">{{countTaskOffer}}</span>
+          </a>
+        </li>
+        <li [ngbNavItem]="'search'">
+          <a ngbNavLink routerLink="search"><i class="fas fa-search"></i>&nbsp;Rechercher dossier
+          </a>
+        </li>
+
+        <li [ngbNavItem]="'supervision'">
+          <a ngbNavLink routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Supervision</a>
+        </li>
+        <!-- <li class="nav-item"  ngbDropdown >
+          <a class="nav-link"  ngbDropdownToggle id="navbarDropdown2" role="button">Plus</a>
+          <div ngbDropdownMenu class="dropdown-menu dropdown-menu-right">
+            <a ngbDropdownItem  href="#" routerLink="group-tasks">Tâches de mon groupe</a>
+            <a ngbDropdownItem  href="#" routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Supervision</a>
+          </div>
+        </li> -->
+      </ul>
+    </div>
+    <!-- button actions -->
+    <div class="pull-right tooltips btn btn-sm" (click)="goToPortal()">
+      <i class="fas fa-arrow-left"></i>&nbsp;<i class="fas fa-th-large show-xs"></i><span class="uppercase hidden-xs">Retourner sur le portail</span>
+    </div>
+  </div>
+</div>
+
+  <!-- Globale loader for creation -->
+  <div class="global-loader-blur" [hidden]="!isCreatingWorkcase" >
+    <div class="global-loader-wrapper">
+      <span class="multiple-circle-loader"></span>
+      <p>Veuillez patientez..</p>
+    </div>
+  </div>

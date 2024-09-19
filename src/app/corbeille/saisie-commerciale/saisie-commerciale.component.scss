@@ -1,0 +1,37 @@
+.progress-indicator-wrapper {
+  padding: 1rem;
+  background-color: #f7f7f7;
+  border: 1px solid #333;
+
+  &.ongoing {
+    background-color: #ffe6d5;
+    border: 1px solid #f16e00;
+  }
+
+  &.finished {
+    background-color: #dcf0e8;
+    border: 1px solid #50be87;
+  }
+
+  .text-wrapper {
+    display: flex;
+    align-content: baseline;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+
+    p {
+      align-self: flex-start;
+      font-size: 1.1rem;
+    //   font-weight: 500;
+      font-weight: 600;
+      line-height: 1;
+      margin: 0;
+    }
+  }
+
+  .progress-bar.bg-success {
+    background-color: #50be87 !important;
+  }
+
+}

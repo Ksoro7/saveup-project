@@ -1,0 +1,120 @@
+<div class="pg-container">
+  <!-- title -->
+
+
+  <!-- main -->
+  <div class="row">
+    <!-- search-variable -->
+    <div id="search-variable" class="col-md-3">
+      <div class="row">
+        <div class="col-md-12">
+          <h3 class="pg-title">
+            <span><i class="fas fa-search"></i>&nbsp;Critères de recherche</span>
+          </h3>
+        </div>
+      </div>
+      <div class="criteria-zone">
+        <form name="searchCriteriaForm">
+          <div class="form-body">
+            <!-- ## Workcase element -->
+            <div class="form-group">
+              <label class="control-label">ID dossier</label>
+              <input type="text" class="form-control" autocomplete="off" name="idDossier"
+                [(ngModel)]="idDossier" (change)="onInsertIdDossier()"/>
+            </div>
+            <!--  -->
+            <div class="form-group">
+              <label class="control-label">Compte client</label>
+              <input type="text" class="form-control" autocomplete="off" name="compteClient" [disabled]="idDossier !== ''"
+                [(ngModel)]="variablesCriteria.compteClient" />
+            </div>
+            <!--  -->
+            <div class="form-group">
+              <label class="control-label">Raison sociale</label>
+              <input type="text" class="form-control" autocomplete="off" name="nom" [disabled]="idDossier !== ''"
+                [(ngModel)]="variablesCriteria.nom" />
+            </div>
+            <!--  -->
+            <div class="form-group">
+              <label for="commercial" class="control-label">Commercial</label>
+              <ng-select id="commercial" name="commercial" [(ngModel)]="variablesCriteria.commercial" [disabled]="idDossier !== ''"
+                [items]="commercialList" bindLabel="nom" bindValue="nom">
+              </ng-select>
+            </div>
+            <!--  -->
+            <div class="form-group">
+                <label for="typeCourrier" class="control-label">Type courrier</label>
+                <ng-select id="typeCourrier" name="typeCourrier" [(ngModel)]="variablesCriteria.typeCourrier" [disabled]="idDossier !== ''"
+                  [items]="typeCourrierList" bindLabel="libelle" bindValue="libelle">
+                </ng-select>
+              </div>
+            <!-- ## Default element -->
+            <div class="form-group">
+              <label class="control-label">Nombre d'éléments à afficher</label>
+              <select class="form-control custom-select" name="lastIndex" [(ngModel)]="resultTableDefinition.lastIndex" [disabled]="idDossier !== ''">
+                <option value="1">01</option>
+                <option value="5">05</option>
+                <option value="15">15</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="control-label">Etat du dossier</label>
+              <select class="form-control custom-select" name="etatWorkcase" [(ngModel)]="etatWorkcase" [disabled]="idDossier !== ''">
+                <option *ngFor="let state of stateWorkcaseList" [ngValue]="state.value">{{state.libelle}}</option>
+                <option [ngValue]="''">Tous les états</option>
+              </select>
+            </div>
+            <!--  -->
+            <div class="form-group">
+              <label class="control-label">Période</label>
+              <div class="input-group">
+                <input name="periode" type="text" class="form-control border-right-0"
+                  placeholder="cliquer pour selectionner une période" #myRangeInput ngbDatepicker [dayTemplate]="t"
+                  [autoClose]="'outside'" [displayMonths]="2" [maxDate]="maxDate" [minDate]="minDate"
+                  #dpicker="ngbDatepicker" (click)="dpicker.toggle()" (keypress)="false" (drop)="false" (paste)="false">
+                <div class="input-group-prepend ">
+                  <span class="input-group-text border-left-0 bg-white" id="inputGroup"><i
+                      class="far fa-calendar-alt"></i></span>
+                </div>
+                <ng-template #t let-date="date" let-focused="focused">
+                  <span class="custom-day" [class.range]="isRange(date)"
+                    [class.faded]="isHovered(date) || isInside(date)" (click)="onDateSelection(date)"
+                    (mouseenter)="hoveredDate = date" (mouseleave)="hoveredDate = null">
+                    {{ date.day }}
+                  </span>
+                </ng-template>
+              </div>
+            </div>
+            <!--  -->
+          </div>
+          <div class="form-actions text-right mt-4">
+            <button type="button" class="btn btn-dark mr-2" (click)="resetSearch()">Réinitialiser</button>
+            <button type="submit" class="btn btn-primary" (click)="search()">Rechercher</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- search-results -->
+    <div id="search-results" class="col-md-3" class="col-md-9">
+      <div class="row">
+        <div class="col-md-12">
+          <h3 class="pg-title">
+            <span><i class="far fa-list-alt"></i>&nbsp;Résultat</span>
+          </h3>
+        </div>
+      </div>
+      <!-- table resultats table-component -->
+      <div class="row">
+        <div class="col-md-12">
+          <table-component [tableDefinition]="resultTableDefinition" [dataSource]="searchResult"></table-component>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

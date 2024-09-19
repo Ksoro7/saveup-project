@@ -1,0 +1,63 @@
+<div class="login">
+  <div class="content">
+    <div class="login-header" align="center">
+        <img src="assets/img/orange-logo.jpg" alt="logo" class="l-logo" />
+        <span class="l-title">{{ appname }}</span>
+    </div>
+    <!-- form connexion -->
+    <form [formGroup]="authForm" name="authForm" (ngSubmit)="connexion(authForm.value)">
+      <div class="form-group form-md-line-input has-success">
+        <!--  -->
+        <div class="form-group input-group has-success">
+          <!-- <label class="control-label">login</label> -->
+          <input
+            type="text"
+            class="form-control"
+            autocomplete="off"
+            placeholder="Login"
+            name="login"
+            formControlName="login"
+            autofocus
+            required
+            style="font-weight: 600;"
+          />
+          <span class="input-group-addon">
+            <i class="icon-user"></i>
+          </span>
+          <div class="form-control-focus"></div>
+          <p class="invalid-feedback  d-block m-0"
+          *ngIf="formValidators && authForm.get('login').hasError('required')">champs
+          requis</p>
+        </div>
+        <!--  -->
+        <div class="form-group input-group has-success">
+          <!-- <label class="control-label">Mot de passe</label> -->
+          <input
+            type="password"
+            class="form-control"
+            autocomplete="off"
+            placeholder="Mot de passe"
+            name="password"
+            formControlName="password"
+            style="font-weight: 600;"
+            required
+          />
+          <span class="input-group-addon">
+            <i class="icon-lock"></i>
+          </span>
+          <div class="form-control-focus"></div>
+          <p class="invalid-feedback  d-block m-0"
+          *ngIf="formValidators && authForm.get('password').hasError('required')">champs
+          requis</p>
+        </div>
+        <!--  -->
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-dark " style="font-weight: 600;" [class.btn-spinner]="isLoading">
+          Se connecter
+        </button>
+      </div>
+    </form>
+    <div class="login-copyright" align="center">{{ year }}&nbsp;&copy;&nbsp;{{ copyright }}</div>
+  </div>
+</div>

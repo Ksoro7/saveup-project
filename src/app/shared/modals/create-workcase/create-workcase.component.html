@@ -1,0 +1,389 @@
+<div class="create-workcase-modal">
+  <!-- modal header -->
+  <div class="modal-header py-2">
+    <h4 class="modal-title" id="modal-basic-title">Création d'un nouveau dossier</h4>
+    <button type="button" class="modal-close-btn" (click)="_activeModal.dismiss('exit')"><span><i
+          class="fas fa-times"></i></span></button>
+  </div>
+  <!-- isValidFunctionReturnsBoolean.bind(this) -->
+  <div class="modal-body">
+    <wiz-wizard config="config" (stepChanged)="stepChanged($event)">
+      <!-- INFORMATIONS CLIENT -->
+      <wiz-wizard title="'INFORMATIONS CLIENT'" description="'Renseignez les informations sur le client'"
+        state="stepStates.normal" canExit="true">
+        <form name="infosClientForm" [formGroup]="infosClientForm">
+          <div class="col-md-12 mt-4 mb-3 px-2">
+            <div class="row">
+              <!-- left -->
+              <div class="col-md-6">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="control-label">Type de client&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                      <select id="typeClient" name="typeClient" formControlName="typeClient" class="form-control custom-select">
+                        <option [value]="''"></option>
+                        <option [value]="'B2C'">B2C</option>
+                        <option [value]="'PRO'">PRO</option>
+                      </select>
+                      <p class="invalid-feedback d-block mb-0 mt-0" *ngIf="infosClientFormValidators && infosClientForm.get('typeClient').hasError('required')">champ requis</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="control-label">Type de pièce&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                      <select id="typePiece" name="typePiece" formControlName="typePiece"  class="form-control custom-select">
+                        <option [value]="''"></option>
+                        <!-- <option *ngFor="let typePiece of TYPE_PIECESList" [value]="typePiece.libelle">{{typePiece.libelle}}</option> -->
+                      </select>
+                      <p class="invalid-feedback d-block mb-0 mt-0" *ngIf="infosClientFormValidators && infosClientForm.get('typePiece').hasError('required')">champ requis</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label class="control-label">Nom client&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                      <input type="text" class="form-control" formControlName="nomClient" id="nomClient"
+                        name="nomClient" autocomplete="off">
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('nomClient').hasError('required')">
+                        champ requis</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label class="control-label">Email</label>
+                      <input type="text" class="form-control" formControlName="email" id="email" name="email"
+                        [class.is-invalid]="infosClientFormValidators && infosClientForm.get('email').hasError('required')"
+                        autocomplete="off">
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('email').hasError('required')">
+                        champ requis</p>
+
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('email').hasError('pattern')">
+                        email non valide</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6" *ngIf="infosClientForm.controls.typeClient.value == 'PRO'">
+                    <div class="form-group">
+                      <label class="control-label">Nom du correspondant
+                        <!--&nbsp;<i class="fas fa-asterisk required-icon"></i> -->
+                      </label>
+                      <input type="text" class="form-control" formControlName="nomCorrespondant" id="nomCorrespondant"
+                        name="nomCorrespondant" autocomplete="off">
+                      <!-- <p class="invalid-feedback d-block mb-0 mt-0"
+                                                *ngIf="infosClientFormValidators && infosClientForm.get('nomCorrespondant').hasError('required')">
+                                                champ requis</p> -->
+                    </div>
+                  </div>
+                  <div class="col-md-6" *ngIf="infosClientForm.controls.typeClient.value == 'PRO'">
+                    <div class="form-group">
+                      <label class="control-label">Contact du correspondant
+                        <!--&nbsp;<i class="fas fa-asterisk required-icon"></i>-->
+                      </label>
+                      <input type="text" class="form-control" formControlName="contactCorrespondant"
+                        mask="00000000000" placeholder="ex: 22665047804" id="contactCorrespondant"
+                        name="contactCorrespondant" autocomplete="off">
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('contactCorrespondant').hasError('minlength')">
+                        contact non valide</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="control-label">Ville d'installation&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                      <ng-select id="ville" name="ville" formControlName="ville">
+                        <ng-option *ngFor="let ville of villes" [value]="ville.libelle">
+                          {{ville.libelle}}</ng-option>
+                      </ng-select>
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('ville').hasError('required')">
+                        champ requis</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="control-label">Secteur d'installation&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                      <input type="text" class="form-control" formControlName="secteur" id="secteur" name="secteur"
+                        autocomplete="off">
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('secteur').hasError('required')">
+                        champ requis</p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- right -->
+              <div class="col-md-6">
+                <div class="row">
+
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="control-label">Numéro de la pièce&nbsp;<i
+                          class="fas fa-asterisk required-icon"></i></label>
+                      <input type="text" class="form-control" formControlName="numeroPiece" id="numeroPiece"
+                        name="numeroPiece" autocomplete="off" *ngIf="infosClientForm.controls.typePiece.value !== 'CNIB'">
+                      <input type="text" class="form-control" formControlName="numeroPiece" id="numeroPiece" prefix="B"
+                        dropSpecialCharacters =false mask="9{99}" placeHolderCharacter="" name="numeroPiece"
+                        autocomplete="off" *ngIf="infosClientForm.controls.typePiece.value == 'CNIB'">
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('numeroPiece').hasError('required')">
+                        champ requis</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="control-label">Code client BSCS&nbsp;<i
+                          class="fas fa-asterisk required-icon"></i></label>
+                      <input type="text" class="form-control" formControlName="codeClientBSCS" id="codeClientBSCS"
+                        name="codeClientBSCS" autocomplete="off">
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('codeClientBSCS').hasError('required')">
+                        champ requis</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="control-label">Contact client&nbsp;<i
+                          class="fas fa-asterisk required-icon"></i></label>
+                      <input type="text" class="form-control" formControlName="contactClient1"
+                        mask="00000000000" placeholder="ex: 22665047804" id="contactClient1" name="contactClient1"
+                        autocomplete="off">
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                        *ngIf="infosClientFormValidators && infosClientForm.get('contactClient1').hasError('required')">
+                        champ requis</p>
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                      *ngIf="infosClientFormValidators && infosClientForm.get('contactClient1').hasError('minlength')">
+                      contact non valide</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="control-label">Second contact client</label>
+                      <input type="text" class="form-control" formControlName="contactClient2" id="contactClient2"
+                        name="contactClient2" mask="00000000000" placeholder="ex: 22665047804" autocomplete="off">
+                        <!-- [specialCharacters ]="[ ' ' ]" -->
+                      <p class="invalid-feedback d-block mb-0 mt-0"
+                      *ngIf="infosClientFormValidators && infosClientForm.get('contactClient2').hasError('minlength')">
+                      contact non valide</p>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label class="control-label">Adresse géographique</label>
+                      <textarea class="form-control" formControlName="adresseGeographique" id="adresseGeographique"
+                        name="adresseGeographique" autocomplete="off" style="resize: none; height: 7.4rem;"></textarea>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label class="control-label">Coordonnées GPS</label>
+                      <div class=" input-group mb-3">
+                        <input type="text" class="form-control" formControlName="coordonneesGPS" id="coordonneesGPS"
+                          name="coordonneesGPS" autocomplete="off" placeholder="cliquer sur le bouton localiser"
+                          (keydown)="false" (drop)="false" (paste)="false">
+                        <button class="btn btn-secondary" type="button" (click)="addPositionGps()">Localiser le
+                          client</button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+        <!--  -->
+      </wiz-wizard>
+      <!-- INFORMATIONS DEMANDE -->
+      <wiz-wizard [title]="'INFORMATIONS DEMANDE'" description="'Renseignez les informations sur la demande'"
+        state="stepStates.normal" canEnter="isValidFunctionReturnsObservable.bind(this)"
+        canExit="isValidFunctionReturnsBoolean.bind(this)">
+        <form name="infosDemandeForm" [formGroup]="infosDemandeForm">
+          <div class="col-md-12 mt-5 mb-3 px-2">
+            <div class="row">
+              <!--  -->
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">Type d'abonnement&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <select id="typeAbonnement" name="typeAbonnement" formControlName="typeAbonnement"
+                    class="form-control custom-select">
+                    <option [value]="''"></option>
+                    <option [value]="'PREPAID'">PREPAID</option>
+                    <option [value]="'POSTPAID'">POSTPAID</option>
+                  </select>
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('typeAbonnement').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">Formule&nbsp;{{segment}}&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <ng-select id="formule" name="formule" formControlName="formule">
+                    <ng-option *ngFor="let offer of offers" [value]="offer">{{offer.libelle}}
+                    </ng-option>
+                  </ng-select>
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('formule').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+              <div class="col-md-2">
+                <div class="form-group">
+                  <label class="control-label">Code offre&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                  <input type="text" class="form-control" formControlName="codeOffre" id="codeOffre" name="codeOffre"
+                    autocomplete="off" readonly>
+                    <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('codeOffre').hasError('required')">
+                    champ requis</p> 
+                </div>
+              </div>
+              <div class="col-md-2">
+                <div class="form-group">
+                  <label class="control-label">Débit&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                  <input type="text" class="form-control" formControlName="debit" id="debit" name="debit"
+                    autocomplete="off" readonly>
+                <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('debit').hasError('required')">
+                    champ requis</p> 
+                </div>
+              </div>
+              <!--  -->
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">N° Contrat BSCS</label>
+                  <input type="text" class="form-control" formControlName="contratBSCS" id="contratBSCS"
+                    name="contratBSCS" autocomplete="off">
+                  <!-- <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('contratBSCS').hasError('required')">
+                    champ requis</p> -->
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">ND&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                  <input type="text" class="form-control" formControlName="nd" id="nd" mask="00000000000" placeholder="ex: 22623405590" name="nd" autocomplete="off">
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('nd').hasError('required')">
+                    champ requis</p>
+                    <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('nd').hasError('minlength')">
+                    nd non valide (doit contenir 11 chiffres)</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">Date de signature du contrat&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <input ngbDatepicker #d="ngbDatepicker" class="form-control" name="dateSignatureContrat"
+                    formControlName="dateSignatureContrat" (keydown)="false" (drop)="false" (paste)="false"
+                    placeholder="cliquer pour selectionner une date" (click)="d.toggle()" [maxDate]="dateMax">
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('dateSignatureContrat').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">CUID référent commercial&nbsp;<i
+                      class="fas fa-asterisk required-icon"></i></label>
+                  <input type="text" class="form-control" formControlName="loginCommercial" id="loginCommercial"
+                    name="loginCommercial" autocomplete="off">
+                  <p class="invalid-feedback d-block mb-0 mt-0"
+                    *ngIf="infosDemandeFormValidators && infosDemandeForm.get('loginCommercial').hasError('required')">
+                    champ requis</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">Agence BTN</label>
+                  <input type="text" class="form-control" formControlName="agenceBTN" id="agenceBTN" name="agenceBTN" autocomplete="off">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">Nom commercial D2D</label>
+                  <input type="text" class="form-control" formControlName="nomCommercialD2D" id="nomCommercialD2D" name="nomCommercialD2D" autocomplete="off">
+                </div>
+              </div>
+              <!--
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">GPON SN</label>
+                  <input type="text" class="form-control" formControlName="sn" id="sn" name="sn" autocomplete="off">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">MAC</label>
+                  <input type="text" class="form-control" formControlName="mac" id="mac" name="mac" autocomplete="off">
+                </div>
+              </div>
+              -->
+            </div>
+          </div>
+        </form>
+        <!--  -->
+      </wiz-wizard>
+      <!-- VALIDATION -->
+      <wiz-wizard [title]="'DOCUMENTS ET COMMENTAIRE'" description="'Joindre les documents et un commentaire'">
+
+        <form name="docCommentForm" [formGroup]="docCommentForm" class="mt-4 mb-3 px-2">
+          <div class="row">
+            <!--  -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label class="control-label">Joindre les documents&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                  <!-- <span placement="right"  [ngbTooltip]="docTips"><i class="far fa-question-circle"></i></span> -->
+                <!-- infos tooltip -->
+                <ng-template #docTips>
+                  Taile maximum : 5Mb par fichier<br>
+                  Types autorisés : Excel, Word, PDF, PNG, JPEG
+                </ng-template>
+                <!-- dropzone component -->
+                <app-dropzone [maxSizePerFile]="5" [maxFileNumber]="10" [nameRestriction]="true"
+                  [acceptFileTypeLabel]="'Excel, Word, PDF, PNG, JPEG'"
+                  [acceptFileTypes]="'text/csv, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document, image/jpeg, image/png, application/pdf, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'"
+                  [callToActionText]="'Glissez-deposez ou cliquer pour joindre un fichier'"
+                  (docAdded)="addDocument($event)">
+                </app-dropzone>
+                <!--  -->
+              </div>
+            </div>
+            <!--  -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label class="control-label">Commentaire&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
+                <textarea id="commentaire" name="commentaire" class="form-control" formControlName="commentaire"
+                  style="resize:none;" rows=3></textarea>
+                <p class="invalid-feedback d-block mb-0 mt-0 small"
+                  *ngIf="docCommentFormValidators && docCommentForm.get('commentaire').hasError('required')">
+                  champ requis</p>
+              </div>
+            </div>
+            <!--  -->
+          </div>
+        </form>
+      </wiz-wizard>
+    </wiz-wizard>
+  </div>
+  <div class="modal-footer py-2">
+    <button type="button" (click)="showPreviousStep()" class="btn btn-dark btn-md" *ngIf="wizardIndex > 0 "><i
+        class="fas fa-arrow-left"></i>&nbsp;Précédent</button>
+    <button type="button" (click)="showNextStep()" class="btn btn-dark btn-md" *ngIf="wizardIndex < 2">Suivant&nbsp;<i
+        class="fas fa-arrow-right"></i></button>
+    <button type="button" (click)="createWorkcase()" class="btn btn-primary btn-md" *ngIf="wizardIndex == 2">Valider la création</button>
+  </div>
+</div>

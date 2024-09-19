@@ -1,0 +1,158 @@
+.lower-content {
+  .nav-tabs .nav-link {
+    border-radius: 0;
+    color: #333333 !important;
+  }
+  .nav-tabs .nav-link.active {
+    color: #ff7518 !important;
+  }
+}
+
+/* Custom Timeline style **/
+.timeline {
+  padding-left: 6rem;
+  .timeline-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+  .timeline-icon {
+    // background: #f5f6fa;
+    background: #fff;
+    color: #2b3643;
+    border-radius: 10rem;
+    font-size: 20px;
+    text-align: center;
+    z-index: 99;
+    position: initial;
+    display: flex;
+
+    span {
+      margin: 0.2rem auto;
+    }
+  }
+  .timeline-card {
+    line-height: 1;
+    margin-left: 0.5rem;
+    font-size: 12px;
+    padding: 0.8rem;
+    background: #ebebeb;
+    width: -moz-available;
+    border-radius: 10px;
+    color: #333;
+    font-size: 13px;
+    width: -webkit-fill-available;
+    width: 100%;
+
+    p {
+      margin-bottom: 0.5rem !important;
+    }
+  }
+  .timeline-card-white {
+    background: #ffffff;
+  }
+
+  .timeline-card-dark {
+    background: #f1f2f4;
+  }
+}
+.timeline:before {
+  content: "";
+  position: absolute;
+  display: block;
+  width: 4px;
+  background: #2b3643;
+
+  top: 0px;
+  bottom: 0px;
+  margin-left: 8px;
+  z-index: 90;
+}
+/* Custom Card for display document **/
+.doc-card {
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  font-size: 1rem;
+  background: #f1f2f4;
+
+  .card-text {
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    align-items: center;
+
+    .card-icon {
+      padding: 0.5rem;
+      font-size: 1.6rem;
+    }
+  }
+}
+.id-label {
+  margin: 0;
+  text-align: center;
+  padding: 0.3rem 0.6rem 0.2rem 0.6rem;
+  line-height: 1;
+  min-width: 88px;
+  background: #2b3643;
+  color: #fff;
+  font-size: 13px;
+}
+.id-value {
+  margin: 0;
+  text-align: center;
+  padding: 0.2rem 0.6rem 0.1rem 0.6rem;
+  font-weight: 500;
+  font-size: 14px;
+  min-width: 88px;
+  border: 1.5px solid #2b3643;
+  background: #fff;
+}
+.cust-download-btn,
+.cust-delete-btn {
+  -webkit-transition: all 0.2s;
+  -moz-transition: all 0.2s;
+  -o-transition: all 0.2s;
+  transition: all 0.2s;
+}
+.cust-download-btn:hover::before {
+  color: #ffffff !important;
+  content: "Télécharger " !important;
+}
+.cust-delete-btn:hover::before {
+  color: #ffffff !important;
+  content: "Supprimer " !important;
+}
+.btn-outline-danger {
+  color: #dc3545;
+  border-color: #dc3545;
+  background-color: #ffffff;
+}
+.btn-outline-danger:hover {
+  color: #fff;
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+.corbeille-modal {
+  min-height: 48rem !important;
+  max-height: 48rem !important;
+  overflow: auto;
+  padding: 1rem;
+
+  .upper-content {
+    padding: 0 15px;
+  }
+
+  .lower-content {
+    padding: 0 15px;
+
+    .tab-content {
+      overflow-y: scroll;
+      max-height: 37rem; // calc(modal-max-height - 11rem);
+      overflow: auto;
+    }
+  }
+}

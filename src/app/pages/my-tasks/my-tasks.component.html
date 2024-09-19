@@ -1,0 +1,105 @@
+<div class="pg-container">
+  <!-- ## TITLE -->
+  <div class="row">
+    <div class="col-md-12">
+      <h3 class="pg-title">
+        <span><i class="far fa-user"></i>&nbsp;Mes tâches</span>
+        <div class="viewmode" style="font-size:14px;">
+          <span class="txt-link-dark" *ngIf="viewModeClassic" (click)="changeView(false)"><i
+              class="fas fa-list-ul"></i>&nbsp;Liste</span>
+          <span class="txt-link-dark" *ngIf="!viewModeClassic" (click)="changeView(true)"><i
+              class="fas fa-th"></i>&nbsp;Classic</span>
+        </div>
+      </h3>
+    </div>
+  </div>
+  <!-- ## VUE LISTE -->
+  <div class="row" *ngIf="!viewModeClassic">
+    <div class="col-md-12">
+      <table-component [tableDefinition]="taskTableDefinition" [dataSource]="tasksList"></table-component>
+    </div>
+  </div>
+  <!-- ## VUE CLASSIC -->
+  <div class="col-md-12 pl-0">
+    <div class="row" *ngIf="viewModeClassic">
+      <div id="task-list-z" class="task-list-zone col-md-4">
+        <div class="search-zone px-3">
+          <div class="form-group form-md-line-input has-warning form-md-floating-label" ng-show="!getHideSearcItem()">
+            <div class="input-group input-group-sm">
+              <div class="input-group-control custom-inputGroup">
+                <span class="input-group-addon">
+                  <i class="fa fa-filter"></i>
+                </span>
+                <input placeholder="Filtrer par id dossier.." [(ngModel)]="idDossierFilter"
+                  class="form-control cust-form-control input-sm" type="text"
+                  (input)="filterData(idDossierFilter)" />
+                <button class="btn btn-dark" type="button" (click)="taskTableDefinition.loadItem()"><i class="fas fa-redo-alt"></i>&nbsp;Actualiser</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="task-list px-3">
+          <!-- Loader -->
+          <span class="loader-wrapper mt-4" id="loader-1" style="display: flex; justify-content: center" *ngIf="isLoading">
+            <span class="multiple-circle-loader"></span>
+          </span>
+          <!-- if not task -->
+          <div class="call-to-action-txt" style="font-size: 1.4rem !important;" *ngIf="!isLoading && tasksList.length === 0">aucune tâche</div>
+          <!-- task card -->
+          <div *ngFor='let task of tasksList' class="col-sm-12  task" (click)="showDetailsTask(task)"
+            [ngClass]="{'selected-task' : selectedTask?.idTache == task.idTache}">
+            <div class="row mx-0 px-0">
+              <!-- unloack button -->
+              <button type="button" class="unlock-btn" stop-event (click)="unlockTask($event, task)"><i
+                  class="fas fa-times"></i></button>
+              <!--  -->
+              <div class="col-sm-12 pl-0">
+                <h6 style="padding-top: 0; margin-top: 5px; font-size:12px; color: #0e0e0e; font-weight: 500">
+                  ID Dossier:&nbsp;{{task.idDossier}}&nbsp;
+                  <i class="fa fa-circle"
+                    style="font-size: 6px; margin-top: -5px; margin: 0 2px; position: relative; top: -2px"></i>&nbsp;
+                  ID Tâche:&nbsp;{{task.idTache}}&nbsp;
+                </h6>
+                <h5 class="stepLabel">{{task.displayName}}</h5>
+              </div>
+              <!-- begin dynamic data -->
+              <div class="col-sm-9 pb-2 pl-0">
+                <div class="row ">
+                  <div *ngFor="let param of variablesDef" align="{{param['align']}}" class="{{param['class']}}">
+                    <div class="form-group only-display-form form-md-line-input">
+                      <label class="variableLabel">{{param['label']}}</label>
+                      <div class="form-control variableValue ">
+                        <span *ngIf="task.variables && task.variables[param['key']]">{{task.variables[param['key']]}}</span>
+                        <span *ngIf="!task.variables || !task.variables[param['key']]">-</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-3 pb-2 px-0 text-right">
+                <span class="type-pill" [ngClass]="{'blue': task.variables.typeCommande === 'portabilite', 'green' : task.variables.typeCommande === 'decouverte', 'purple' : (task.variables.typeCommande === 'activation' || task.variables.typeCommande === 'integration') }">{{task.variables.typeCommande}}</span>
+              </div>
+              <!-- end dynamic data -->
+              <div class="col-sm-8 pl-0" align="left">
+                <h6 style="color: #4d4d4d; font-weight: 400; font-size: 12px"><i
+                    class="far fa-calendar"></i>&nbsp;{{task.dateCreateTask}}</h6>
+              </div>
+              <div class="col-sm-4 pr-0" align="right">
+                <h6 style="color: #4d4d4d; font-weight: 600; font-size: 12px">
+                  <!-- <i class="fa fa-lock" *ngIf="task.etat == 'En cours' || task.etat == 'Sauvegardé'"></i> -->
+                  &nbsp;{{task.etat | titlecase}}
+                </h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="corbeille-z" class="corbeille-zone  col-md-8" [ngClass]="{'corbeille-zone-active': selectedTask}">
+        <div class="call-to-action-txt" *ngIf="!selectedTask">Selectionner une tâche pour la traiter</div>
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>
+
+
