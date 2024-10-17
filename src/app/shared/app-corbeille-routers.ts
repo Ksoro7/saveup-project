@@ -3,19 +3,34 @@
  * // "stepName" : "corbeille router"
  **********************************************/
 export const CORBEILLE_ROUTER = {
-  'Saisie Commerciale': 'saisie-commerciale',
-  'Commercial : prise en charge portabilite B2C': 'priseencharge-portabilite-b2c',
-  'Commercial : correction' : 'commercial-correction',
-  'ASCOM : correction' : 'ascom-correction',
-  'Manager Segment' : 'manager-segment',
-  'ASCOM : traitement prise interet' : 'traitement-prise-interet',
-  'Telemarketing' : 'telemarketing',
-  'BO Homologation : Saisie BSCS' : 'backoffice-saisie-bscs',
-  'BO Homologation : Attente Go EGP' : 'backoffice-attente-go-egp',
-  'BO Homologation : Traitement' : 'backoffice-traitement',
-  'Check Prerequis et Validation' : 'check-prerequis-validation',
-  'Traitement ROBOT' : 'traitement-robot',
-  'BO: Verification Traitement Robot' : 'verification-traitement-robot',
+  'BO Homologation': 'bo-homologation',
+  'BO Recouvrement' : 'bo-recouvrement',
+  'BO Facturation' : 'bo-facturation',
+  'BO Reclamation B2B' : 'bo-reclamation-b2b',
+  'BO Reclamation B2C' : 'bo-reclamation-b2c',
+  'Service Consommateur' : 'service-consommateur',
+  'Responsable de zone' : 'responsable-de-zone',
+  'Technicien' : 'technicien',
+  'CEA' : 'cea',
+  'Equipe OSS':'equipe-oss',
+  'Assistance technique Niveau 2' : 'assistance-technique-niveau-2',
+  'Reception Ma box Orange' : 'reception-ma-box-orange',
+  'Conduite Activite : Production inachevee' : 'conduite-activite-production-inachevee',
+  'SMC Fixe Niveau 2' : 'smc-fixe-niveau-2',
+  'Technicien BL Fibre' : 'technicien-bl-fibre',
+  'Maintenance BL ADSL' : 'maintenance-bl-adsl',
+  'Exploitation service IP' : 'exploitation-service-ip',
+  'Maintenance BL Fibre' : 'maintenance-bl-fibre',
+  'Attente Maintenance Reseau' : 'attente-maintenance-reseau',
+  'Exploitation Radius/TV' : 'exploitation-radius-tv',
+  'SMC : Intervention Plateforme' : 'smc-intervention-plateforme',
+  'Provisionning et Production' : 'provisionning-et-production',
+  'TMC Application' : 'tmc-application',
+  'TMC Facturation' : 'tmc-facturation',
+  'SIS' : 'sis',
+  
+
+
 };
 
 /**********************************************
