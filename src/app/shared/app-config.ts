@@ -6,9 +6,9 @@ const _util = new Utilities();
  * *******************************************************************************************/
 
 export const PROCESS_CONFIG = {
-  processName: 'OCI_Mobile_Entreprise_2022',
-  appname: 'WORKFLOW MOBILE',
-  projectYear: _util.getCopyrightYear('2022'),
+  processName: 'OCI_SAV_ADSL_FTTH_LTE_2018',
+  appname: 'Sav',
+  projectYear: _util.getCopyrightYear('2024'),
   copyright: 'Orange CI'
 };
 

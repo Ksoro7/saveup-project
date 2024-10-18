@@ -48,8 +48,8 @@ export class TaskOfferComponent implements OnInit {
     data: [] as any,
     columnsDef: [
       {
-        libelle: 'Type demande',
-        key: 'variables.typeCommande',
+        libelle: 'Technologie',
+        key: 'variables.technologie',
         type: 'object',
         displayFormat: 'pill',
         depth: 1,
@@ -73,11 +73,21 @@ export class TaskOfferComponent implements OnInit {
       },
       {
         libelle: 'Etape',
-        key: 'displayName',
+        key: 'etape',
         type: 'text',
         depth: 0,
         isHref: true,
       },
+
+      {
+        libelle: 'Date création dossier',
+        key: 'dateCreateDossier',
+        type: 'date',
+        depth: 0,
+        isHref: false,
+        customClass : 'text-center'
+      },
+
       {
         libelle: 'Date création tâche',
         key: 'dateCreateTask',
@@ -87,43 +97,45 @@ export class TaskOfferComponent implements OnInit {
         customClass : 'text-center'
       },
       {
-        libelle: 'Compte client',
-        key: 'variables.compteClient',
+        libelle: 'Qualificatif N1',
+        key: 'variables.qualificationN1',
         type: 'object',
         depth: 1,
         isHref: false,
         customClass : 'text-center'
       },
       {
-        libelle: 'Type courrier',
-        key: 'variables.typeCourrier',
+        libelle: 'Qualificatif N2',
+        key: 'variables.qualificationN2',
         type: 'object',
         depth: 1,
         isHref: false,
         customClass : 'text-center'
       },
       {
-        libelle: 'Mobile',
-        key: 'variables.mobileClient',
+        libelle: 'ND',
+        key: 'variables.nd',
         type: 'object',
         depth: 1,
         isHref: false,
         customClass : 'text-center'
       },
+     
       {
-        libelle: 'Client',
-        key: 'variables.nom',
+        libelle: 'Nom Client',
+        key: 'variables.nomClient',
         type: 'object',
         depth: 1,
         isHref: false,
       },
       {
-        libelle: 'Commercial',
-        key: 'variables.commercial',
+        libelle: 'Delai',
+        key: 'variables.delai',
         type: 'object',
         depth: 1,
         isHref: false,
-      }
+      },
+      
     ],
     itemPerPageParam: [
       { libelle: '10 tâches par page', value: 10 },
