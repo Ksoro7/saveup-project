@@ -71,7 +71,9 @@ export class SearchWorkcaseComponent implements OnInit {
     compteClient: '',
     nom: '',
     commercial: '',
+    loginClient:'',
     typeCourrier: '',
+    nd:'',
   };
 
   /** Definition table resultats */
@@ -99,65 +101,68 @@ export class SearchWorkcaseComponent implements OnInit {
         libelle: 'ID dossier',
         key: 'idDossier',
         type: 'text',
-        isHref: true,
-        customClass : 'text-center'
-      },
-      {
-        libelle: 'Date création',
-        key: 'dateCreateDossier',
-        type: 'date',
-        depth: 0,
         isHref: false,
         customClass : 'text-center'
       },
       {
-        libelle: 'Etat',
-        key: 'etatWorkcase',
+        libelle: 'Technologie',
+        key: 'variables.technologie',
+        type: 'object',
+        displayFormat: 'pill',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center text-uppercase'
+      },
+
+      {
+        libelle: 'Initiateur',
+        key: 'initiateur',
         type: 'text',
         depth: 0,
         isHref: false,
         customClass : 'text-center'
       },
       {
-        libelle: 'Compte client',
-        key: 'variables.compteClient',
+        libelle: 'Date création dossier',
+        key: 'dateCreateDossier',
+        type: 'date',
+        depth: 0,
+        isHref: false,
+        customClass : 'text-center'
+      },
+
+      {
+        libelle: 'Etat',
+        key: 'etatWorkcase',
+        type: 'text',
+        depth: 0,
+        isHref: true,
+      },
+
+      {
+        libelle: 'Login',
+        key: 'variables.loginClient',
         type: 'object',
         depth: 1,
         isHref: false,
         customClass : 'text-center'
       },
       {
-        libelle: 'Client',
-        key: 'variables.nom',
+        libelle: 'ND',
+        key: 'variables.nd',
         type: 'object',
         depth: 1,
         isHref: false,
         customClass : 'text-center'
       },
       {
-        libelle: 'Mobile',
-        key: 'variables.mobileClient',
+        libelle: 'Nom Client',
+        key: 'variables.nomClient',
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
       },
-      {
-        libelle: 'Commercial',
-        key: 'variables.commercial',
-        type: 'object',
-        depth: 1,
-        isHref: false,
-        customClass : 'text-center'
-      },
-      {
-        libelle: 'Type courrier',
-        key: 'variables.typeCourrier',
-        type: 'object',
-        depth: 1,
-        isHref: false,
-        customClass : 'text-center'
-      }
+      
     ],
     itemPerPageParam: [
       { libelle: '10 dossiers par page', value: 10 },
