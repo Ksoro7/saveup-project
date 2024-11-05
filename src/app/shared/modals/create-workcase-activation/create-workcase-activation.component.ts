@@ -11,6 +11,8 @@ import {
 import { Utilities } from '../../services/utilities.service';
 import { StorageService } from '../../services/storage.service';
 import { DocumentW4 } from '../../app-models';
+import { CommonUtilitiesService } from '../../services/common-utilities.service';
+import { CreateReclamationComponent } from '../create-reclamation/create-reclamation.component';
 
 @Component({
   selector: 'app-create-workcase-activation',
@@ -22,6 +24,25 @@ export class CreateWorkcaseActivationComponent implements OnInit {
   @Input() idDossier!: any;
   @Input() idTache!: any;
 
+  isLoading = false;
+  showHistory = false;
+  modalService : any;
+  dlg : any;
+  qt: any;
+  qt1: any;
+  qtKeys: any;
+  qualif1: any;
+  $historyData = new Object();
+  $item = {
+    nd: '',
+    loginClient: ''
+  };
+
+  listDercoEnCours: any[] = [];
+  listEquipementImp: any[] = [];
+  respOne: any[] = [];
+  resp2: any[] = [];
+  resp3: any[] = [];
   currentStep: number = 1;
   lastStep: number = 3;
   typeSaisie: string = 'unitaire';
@@ -64,13 +85,15 @@ export class CreateWorkcaseActivationComponent implements OnInit {
   // wf variables
   documents: DocumentW4[] = [];
 
+
   constructor(
     public _activeModal: NgbActiveModal,
     public _util: Utilities,
     private _toastr: ToastrService,
     private _apiEngine: ApiEngineServices,
     private _storageService: StorageService,
-    private _apiMflow: ApiMFlowService
+    private _apiMflow: ApiMFlowService,
+    private _commonUtilities: CommonUtilitiesService
   ) {
     this.currentActorLogin =
       this._storageService.getCurrentActor()?.actor.login;
@@ -79,6 +102,7 @@ export class CreateWorkcaseActivationComponent implements OnInit {
       compteClient: new FormControl('', [Validators.required]),
       raisonSociale: new FormControl('', [Validators.required]),
       nomCorrespondant: new FormControl(''),
+      nd: new FormControl(''),
       contact: new FormControl('', [
         Validators.minLength(10),
         Validators.maxLength(10),
@@ -148,154 +172,120 @@ export class CreateWorkcaseActivationComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getCommercial();
-    this.getRatePlan();
   }
 
-  /** submit form */
-  submit(): void {
-    // check if step 3 is valid otherwise return
-    if (this.step3Form.invalid) {
-      this.step3FormValidators = true;
-      return;
-    } else if (this.documents.length == 0) {
-      Swal.fire({
-        title: 'Aucun document !',
-        text: 'Veuillez joindre les documents relatives à la demande.',
-        icon: 'warning',
-        confirmButtonText: 'OK',
-      });
-      return;
-    }
-    // otherwise begin submit step
-    Swal.fire({
-      title: 'Confirmation',
-      text: 'Voulez-vous soumettre la création ?',
-      icon: 'info',
-      showCancelButton: true,
-      confirmButtonColor: '#f16e00',
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non',
-    }).then((choice) => {
-      if (choice.value) {
-        if (this.typeSaisie == 'unitaire') {
-          // if single imsi input -> submit task
-          this.submitTask(this.typeOperation).then((res: any) => {
-            Swal.fire({
-              title: 'ID Dossier crée',
-              html: `<div style="font-size: 1.5rem;color: #dc3545;font-weight: 600;">${this.idDossier}</div>`,
-              icon: 'info',
-              showCancelButton: false,
-              confirmButtonColor: '#f16e00',
-              confirmButtonText: 'OK',
-            }).then(() => {
-              this._activeModal.close();
-            });
-          });
-        } else {
-          // if single imsi input -> save task
-          this.insertIMSIPlage().then((res: any) => {
-            this.saveTask().then((res: any) => {
-              Swal.fire({
-                title: 'ID Dossier crée',
-                html: `<div style="font-size: 1.5rem;color: #dc3545;font-weight: 600;">${this.idDossier}</div><br><div>Attribution des SIM en cours, veuillez plus tard vérifier l'état d’avancement avant de soumettre la tâche !</div>`,
-                icon: 'info',
-                showCancelButton: false,
-                confirmButtonColor: '#f16e00',
-                confirmButtonText: 'OK',
-              }).then(() => {
-                this._activeModal.close();
-              });
-            });
-          });
-        }
-      }
-    });
-  }
 
   /** cancel form */
   cancel(): void {
-    Swal.fire({
-      title: 'Confirmation',
-      text: 'Voulez-vous annuler la création ?',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#f16e00',
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non',
-    }).then((choice) => {
-      if (choice.value) {
-        this.removeAssignedNumber().then((res: any) => {
-          this.submitTask('annuler').then((res: any) => {
-            this._toastr.success('Dossier annulé avec succès !', 'Cancel');
-            this._activeModal.dismiss();
-          });
-        });
-      }
-    });
+    // Swal.fire({
+    //   title: 'Confirmation',
+    //   text: 'Voulez-vous annuler la création ?',
+    //   icon: 'warning',
+    //   showCancelButton: true,
+    //   confirmButtonColor: '#f16e00',
+    //   confirmButtonText: 'Oui',
+    //   cancelButtonText: 'Non',
+    // }).then((choice) => {
+    //   if (choice.value) {
+    //     this.removeAssignedNumber().then((res: any) => {
+    //       this.submitTask('annuler').then((res: any) => {
+    //         this._toastr.success('Dossier annulé avec succès !', 'Cancel');
+           
+    //       });
+    //     });
+    //   }
+    // });
+    this._activeModal.close();
   }
 
-  /** load formule by rate plan */
-  getRatePlan(): void {
-    this.isLoadRatePlan = true;
-    const params = { data: {} };
-    //
-    this._apiMflow.getListPlanTarifaire(params).subscribe(
-      (response) => {
-        if (response && !response.hasError && response.items) {
-          this.ratePlanList = response.items;
-        } else {
-          this._toastr.error(
-            response.status ? response.status.message : '',
-            "Erreur, veuillez contacter l'administrateur"
-          );
-        }
-        this.isLoadRatePlan = false;
-      },
-      (error) => {
-        this._toastr.error('Problême de communication', 'Erreur');
-        this.isLoadRatePlan = false;
-      }
-    );
-  }
 
-  /** load formule by rate plan */
-  getFormuleByRatePlan(): void {
-    this.isLoadFormule = true;
-    this.formuleList = [];
-    //
-    this.step2Form.controls.formule.setValue('');
-    this.step2Form.get('formule').updateValueAndValidity();
-    //
-    const codeRateplan = this.step2Form.value.ratePlan?.codeRateplan;
-    if (this._util.isNullOrEmpty(codeRateplan)) {
-      return;
+//rechercher
+  loadInfoClient() {
+    this.showHistory = false;
+    // const params = this._commonUtilities.RequestSw(0, 0, false, null, null, false, null, null, true);
+    let params : any = {};
+    params.token = "vlXIODPQRtiHN1MOM8OR/eMdSrSJ4nm7+vkU2QNhjd/g2fn17GovGlxwT0kcWkawKn4D5M93J/QMAVY8v9sSG31FGsKkhhjk9bZDM3oKWCk=";
+    params.tag = "generic";
+    params.operation = "searchBscs";
+    
+    if (this._commonUtilities.isNullOrEmptyValue(this.$item.nd)) {
+      params.nd = this.$item.nd ;
+      console.log('Submit 2',this.$item)
+    } else {
+      params.nd = this.$item.loginClient ;
     }
-    //
-    const params = {
-      data: {
-        codeRateplan: codeRateplan,
-      },
-    };
-    //
-    this._apiMflow.getListFormuleByPlanTarifaireCode(params).subscribe(
-      (response) => {
-        if (response && !response.hasError && response.items) {
-          this.formuleList = response.items;
-        } else {
-          this._toastr.error(
-            response.status ? response.status.message : '',
-            "Erreur, veuillez contacter l'administrateur"
-          );
-        }
+    params.nd = this.step1Form.controls['nd'].value;
+    console.log('Submit 3 ',params.nd)
+    this._apiMflow.getInfoClient({ request: params }).subscribe(
+      (response: any) => {
+        if (response.hasError && response.status.code === "800" && response.status.message === "") {
+          this.isLoading = false;
+        } else if (!response.hasError) {
+          if (this._commonUtilities.arrayContainItems(response.parameters.parameter)) {
+            this.qt = this._commonUtilities.convertArrayToObject(response.parameters.parameter);
+            
+            if (this.qt.technologie === "FTTH") {
+              this.qtKeys = Object.keys(this.qt);
+              
+              if (this.qt.technologie === "WiMax") {
+                this.qt.technologie = "LTE";
+              }
+              
+              this.getInfoClientInBDRessource(this.qt.nd).then(() => {
+                this.isLoading = false;
+                this.qt1 = this.qt;
+                this.loadHistoriqueSignalisation(this.qt.nd);
+              });
+            } else {
+              setTimeout(() => {
+                this.isLoading = false;
+                Swal.fire({
+                  title: 'Information',
+                  text: "Le ND ou le Login saisie est incorrect!",
+                  icon: 'info',
+                  allowOutsideClick: false
+                });
 
-        this.isLoadFormule = false;
+                // Init dom
+                this.qt1 = null;
+                this.qualif1 = null;
+                this.qtKeys = null;
+              }, 100);
+            }
+          } else {
+            this.isLoading = false;
+            Swal.fire({
+              title: 'Information',
+              text: "Echec récupération Info Client!",
+              icon: 'info',
+              allowOutsideClick: false
+            });
+          }
+        }
       },
-      (error) => {
-        this._toastr.error('Problême de communication', 'Erreur');
-        this.isLoadFormule = false;
+      (error: any) => {
+        console.error(error);
       }
     );
+  }
+
+  async getInfoClientInBDRessource(nd: string): Promise<void> {
+    return;
+  }
+
+//fonction submit
+
+submit(): void {
+  // Initialiser les valeurs avant de faire la recherche
+  this.isLoading = true;
+  this.qt = null; 
+  this.listDercoEnCours = [];
+  this.listEquipementImp = [];
+  this.respOne = [];
+  this.resp2 = [];
+  this.resp3 = [];
+  console.log('Submit 1')
+  this.loadInfoClient();
   }
 
   /** load formule by rate plan */
@@ -875,4 +865,213 @@ export class CreateWorkcaseActivationComponent implements OnInit {
       );
     });
   }
+  loadHistoriqueSignalisation(value: any): void {
+    let lastIndex = 5;
+    let startIndex = 1;
+    let takeAll = false;
+  
+    // Création de l'objet params avec les propriétés spécifiées
+    const params: any = this._commonUtilities.RequestSw(startIndex, lastIndex, takeAll, '', '', false, '', '', true);
+    params.taskItem = {};
+    params.taskItem.variables = {};
+  
+    params.showLoader = false;
+    params.taskItem.etatWorkcase = '';
+    params.taskItem.nombreItem = 10;
+  
+    // Calcul des dates de début et de fin
+    const beginDate = new Date();
+    const endDate = new Date(beginDate.getFullYear() + 1, beginDate.getMonth() - 11, beginDate.getDate());
+    
+    // Utilisation de la méthode `toLocaleDateString` pour formater la date en 'DD/MM/YYYY'
+    params.taskItem.dateDebut = beginDate.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    params.taskItem.dateFin = endDate.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  
+    params.taskItem.variables.nd = value;
+  
+    // Appel du service pour récupérer les données
+    this._apiEngine.searchWorkcase(params).subscribe(
+      (response: any) => {
+        if (!response.hasError && !response.hasCustomError) {
+          // Utilisation de la méthode `structuredClone` pour cloner les données
+          this.$historyData = structuredClone(response.listTaskItem);
+          
+          if (!this._commonUtilities.isNullOrEmptyValue(this.$historyData)) {
+            this.showHistory = true;
+          }
+  
+          // Chargement des informations qualificatives
+          this.loadInfoQualificatif();
+        }
+      },
+      () => {
+      }
+    );
+  }
+  loadInfoQualificatif(): void {
+    const params = null;
+    this._apiMflow.getparamQualificatif({ request: params }).subscribe(
+      (response) => {
+        if (response) {
+          if (this._commonUtilities.transResponse(response)) {
+            response.forEach((o: any) => {
+              if (o.libelle !== "Reclamations commerciales") {
+                this.qualif1.push(JSON.parse(JSON.stringify(o)));
+              }
+            });
+            switch (this.qt.technologie) {
+              case "ADSL":
+                this.loadInfoTechniqueAdsl();
+                break;
+              case "FTTH":
+                this.loadInfoTechniqueFtth(this.qt.nd);
+                break;
+              default:
+            }
+          } else {
+            Swal.fire({
+              title: 'Information',
+              text: "Echec récupération Qualificatif!",
+              icon: 'info',
+              allowOutsideClick: false
+            });
+          }
+        }
+      },
+      (error) => {
+        console.error(error);
+      }
+    );
+  }
+  
+  // Méthode pour récupérer les informations techniques FTTH
+  loadInfoTechniqueFtth(value: string) {
+    const params: any = {
+      data: {
+        nd: value
+      },
+      takeAll: true
+    };
+
+    this._apiMflow.getInfoTechniqueFTTH({ request: params }).subscribe(
+      (response: any) => {
+        if (!response.hasError && this._commonUtilities.transResponse(response)) {
+          if (response.status.code === '800') {
+            this.qt = { ...this.qt, ...response }; 
+          }
+        } else {
+          Swal.fire({
+            title: 'Information',
+            text: 'Échec information technique FTTH!',
+            icon: 'info',
+            allowOutsideClick: false
+          });
+        }
+      },
+      (error: any) => {
+        console.error('Erreur lors de la récupération des informations techniques FTTH', error);
+      }
+    );
+  }
+
+
+// Get info Technique ADSL
+loadInfoTechniqueAdsl(): void {
+  const gaiaParams: any = {};
+  gaiaParams.nd = this.$item.nd; 
+
+  this._apiMflow.getInfoTechniqueGAIA({ request: gaiaParams })
+    .subscribe(
+      (response: any) => {
+        if (response) {
+          if (this._commonUtilities.transResponse(response)) {
+            this.qt = { ...response, ...this.qt }; 
+          } else {
+            Swal.fire({
+              title: 'Information',
+              text: "Echec information technique ADSL!",
+              icon: 'info',
+              allowOutsideClick: false
+            });
+          }
+        }
+      },
+      (error: any) => {
+      }
+    );
+}
+doClick(value: any) {
+  // Save QualificatifN1
+  this.qt.qualificatifN1 = value.libelle;
+
+  // Load qualificatif niveau 2
+  if (value) {
+    this.loadInfoQualificatif2(value.id);
+  }
+}
+
+loadInfoQualificatif2(value: any) {
+  const infoQualifParams2: any = {};
+  infoQualifParams2.q1 = value;
+
+  // Sélection du workflow selon la technologie
+  switch (this.qt?.technologie) {
+    case 'ADSL':
+      infoQualifParams2.workflow = 'sav-adsl';
+      break;
+    case 'FTTH':
+      infoQualifParams2.workflow = 'sav-ftth';
+      break;
+    case 'LTE':
+      infoQualifParams2.workflow = 'sav-wimax';
+      break;
+    default:
+      break;
+  }
+
+  this._apiMflow.getlistQualificatif2ByTechno({ request: infoQualifParams2 }).subscribe(
+    (response: any) => {
+      if (response && this._commonUtilities.transResponse(response)) {
+        // Récupération du qualificatif
+        this.qt.qualifications2 = JSON.parse(JSON.stringify(response));
+
+        // Ouverture de la modal de création de réclamation
+        this.CreateReclamation();
+      } else {
+        Swal.fire({
+          title: 'Information',
+          text: 'Échec de la récupération du Qualificatif N2',
+          icon: 'info',
+          allowOutsideClick: false,
+        });
+      }
+    },
+    (error: any) => {
+      console.error('Erreur lors de la récupération du qualificatif N2', error);
+    }
+  );
+}
+
+// Méthode pour ouvrir la modal de création de réclamation
+CreateReclamation(): void {
+  const modalRef = this.modalService.open(CreateReclamationComponent, {
+    centered: true,
+    backdrop: 'static',
+    size: 'lg',
+    scrollable: false,
+  });
+
+  modalRef.componentInstance.qt = this.qt;
+
+  modalRef.result.then(
+    () => {
+      // Marquer comme lue
+      modalRef.close();
+    },
+    () => {
+      // Ne rien faire en cas de fermeture sans action
+    }
+  );
+}
+
 }

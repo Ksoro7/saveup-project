@@ -38,12 +38,12 @@
           <!-- # Mega menu -->
           <div ngbDropdown class="mega-menu h-100">
 
-            <div ngbDropdownToggle class="mega-btn h-100"><button class="btn h-100"><i
+            <div class="mega-btn h-100"><button (click)="createWorkcaseActivation()" class="btn h-100"><i
                   class="fas fa-plus"></i>&nbsp;Nouveau</button></div>
             <div ngbDropdownMenu class="mega-menu-dropdown">
 
-              <div class="row">
-                <div class="col-md-3"> <!-- <i class="fas fa-mobile-alt"></i> -->
+              <!-- <div class="row">
+                <div class="col-md-3">
                   <h6 class="sub-title text-uppercase font-weight-bold"><i class="fas fa-plus-square"></i>&nbsp;Activation</h6>
                   <ul class="list-unstyled">
                     <li>
@@ -86,7 +86,7 @@
                 </div>
 
                 <div class="col-md-3">
-                  <h6 class="sub-title text-uppercase font-weight-bold"><!--<i class="fas fa-tag"></i>--><i class="fas fa-retweet"></i>&nbsp;Changement Formule</h6>
+                  <h6 class="sub-title text-uppercase font-weight-bold">><i class="fas fa-retweet"></i>&nbsp;Changement Formule</h6>
                   <ul class="list-unstyled">
                     <li>
                       <a class="menu-item pl-0" (click)="createWorkcaseChangeFormule()"><i class="fas fa-caret-right"></i>&nbsp;Nouveau Changement
@@ -128,7 +128,7 @@
                     </li>
                   </ul>
                 </div>
-              </div>
+              </div> -->
 
 
 
@@ -154,7 +154,7 @@
         </li>
 
         <li [ngbNavItem]="'supervision'">
-          <a ngbNavLink routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Supervision</a>
+          <a ngbNavLink routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Plus</a>
         </li>
         <!-- <li class="nav-item"  ngbDropdown >
           <a class="nav-link"  ngbDropdownToggle id="navbarDropdown2" role="button">Plus</a>

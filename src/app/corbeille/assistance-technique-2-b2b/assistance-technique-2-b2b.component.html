@@ -1,0 +1,202 @@
+<form [formGroup]="uiForm" (ngSubmit)="$submit(uiForm.value)">
+    <div class="form-body">
+      <!-- BEGIN ACCORDION PORTLET-->
+      <div class="portlet-body">
+        <div class="panel-group accordion scrollable" id="accordion3">
+          
+          <!-- Informations du client -->
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h4 class="panel-title">
+                <a class="accordion-toggle accordion-toggle-styled collapsed" data-bs-toggle="collapse" data-bs-parent="#accordion3" href="#collapse_3_1">
+                  Informations du client 
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_1" class="panel-collapse collapse">
+              <div class="panel-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label"><b>Nom & Prénom(s)</b></label>
+                      <input type="text" formControlName="nomClient" class="form-control input-sm" readonly>
+                    </div>
+                    <div class="form-group">
+                      <label class="control-label"><b>Contact du client</b></label>
+                      <input type="text" formControlName="telephone1" class="form-control input-sm" readonly>
+                    </div>
+                    <div class="form-group">
+                      <label class="control-label">Categorie</label>
+                      <input type="text" formControlName="categorie" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label"><b>Adresse / Ville</b></label>
+                      <textarea formControlName="ville" rows="8" class="form-control input-sm" readonly></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Informations du compte du client -->
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h4 class="panel-title">
+                <a class="accordion-toggle accordion-toggle-styled collapsed" data-bs-toggle="collapse" data-bs-parent="#accordion3" href="#collapse_3_2">
+                  Informations du compte du client 
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_2" class="panel-collapse collapse">
+              <div class="panel-body">
+                <div class="row">
+                  <div class="col-sm-12">
+                    <div class="form-group">
+                      <label class="control-label">Offre</label>
+                      <input type="text" formControlName="offre" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">ND</label>
+                      <input type="text" formControlName="nd" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">Login</label>
+                      <input type="text" formControlName="loginClient" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">Débit</label>
+                      <input type="text" formControlName="debit" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">Date expiration</label>
+                      <input type="text" formControlName="dateExpiration" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Informations techniques (ADSL) -->
+          <div *ngIf="uiForm.get('technologie')?.value === 'ADSL'" class="panel panel-default">
+            <div class="panel-heading">
+              <h4 class="panel-title">
+                <a class="accordion-toggle accordion-toggle-styled collapsed" data-bs-toggle="collapse" data-bs-parent="#accordion3" href="#collapse_3_3">
+                  Informations relatives aux ressources réseaux
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_3" class="panel-collapse collapse">
+              <div class="panel-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">Repartiteur</label>
+                      <input type="text" formControlName="repartiteur" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label" style="color: #cc0000;">Port</label>
+                      <input type="text" formControlName="port" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <!-- Other fields specific to ADSL go here -->
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Informations techniques (FTTH) -->
+          <div *ngIf="uiForm.get('technologie')?.value === 'FTTH'" class="panel panel-default">
+            <div class="panel-heading">
+              <h4 class="panel-title">
+                <a class="accordion-toggle accordion-toggle-styled collapsed" data-bs-toggle="collapse" data-bs-parent="#accordion3" href="#collapse_3_4">
+                  Informations Fiber Box 
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_4" class="panel-collapse collapse">
+              <div class="panel-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">Numéro de série</label>
+                      <input type="text" formControlName="sn" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">Adresse MAC</label>
+                      <input type="text" formControlName="mac" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Informations techniques (LTE) -->
+          <div *ngIf="uiForm.get('technologie')?.value === 'LTE'" class="panel panel-default">
+            <div class="panel-heading">
+              <h4 class="panel-title">
+                <a class="accordion-toggle accordion-toggle-styled collapsed" data-bs-toggle="collapse" data-bs-parent="#accordion3" href="#collapse_3_5">
+                  Facturation du compte 
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_5" class="panel-collapse collapse">
+              <div class="panel-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">Crédit IN</label>
+                      <input type="text" formControlName="creditIN" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label class="control-label">Profile IN</label>
+                      <input type="text" formControlName="profileIN" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-12">
+                    <div class="form-group">
+                      <label class="control-label">Validité IN</label>
+                      <input type="text" formControlName="validiteIN" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  
+    <!-- Task Operation Buttons -->
+    <div align="right">
+      <button type="button" class="btn default" (click)="$unlock($item)">
+        <i class="fa fa-unlock" aria-hidden="true"></i> Libérer la tâche
+      </button>
+      <button type="button" class="btn default" (click)="$save($item)">
+        <i class="fa fa-save" aria-hidden="true"></i> Sauvegarder la tâche
+      </button>
+      <button type="submit" class="btn default" [disabled]="uiForm.invalid">
+        <i class="fa fa-check" aria-hidden="true"></i> Valider la tâche
+      </button>
+    </div>
+  </form>
+  

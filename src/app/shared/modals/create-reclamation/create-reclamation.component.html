@@ -1,0 +1,169 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+      <i class="icon-doc"></i> Création dossier SAV {{ item?.technologie }} : {{ item?.qualificatifN1 }}
+    </h4>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="CreateReclamation" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <section class="panel">
+          <div class="panel-body">
+            <div class="col-sm-12">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Nom</label>
+                  <input type="text" [(ngModel)]="item.nomclient" class="form-control input-sm" readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">ND</label>
+                  <input type="text" [(ngModel)]="item.nd" class="form-control input-sm" readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Formule</label>
+                  <input type="text" [(ngModel)]="item.formule" class="form-control input-sm" readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Login</label>
+                  <input type="text" [(ngModel)]="item.login" class="form-control input-sm" readonly>
+                </div>
+              </div>
+            </div>
+  
+            <h5 align="center">
+              Tous les champs suivis du caractère astérisque <i class="fa fa-asterisk" style="color:#e9573f"></i> sont obligatoires
+            </h5>
+  
+            <div *ngIf="!_initiatorOSS">
+              <div class="col-sm-12">
+                <div class="form-group">
+                  <label class="control-label">Contact <span class="required">*</span></label>
+                  <input type="text" [(ngModel)]="item.contactClient" class="form-control input-sm">
+                </div>
+              </div>
+            </div>
+            <div *ngIf="item.qualificatifN2?.q2 === 'Remplacement BOX Fibre'">
+              <div class="col-sm-12">
+                <div class="form-group">
+                  <label class="control-label">SN nouvelle BOX <span class="required">*</span></label>
+                  <input type="text" [(ngModel)]="item.snNew" class="form-control input-sm">
+                </div>
+              </div>
+            </div>
+  
+            <div *ngIf="_initiatorOSS">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Qualificatif OSS <span class="required">*</span></label>
+                  <select [(ngModel)]="item.qualificatifOSS" class="form-control input-sm" required>
+                    <option></option>
+                  <option value="Box éteinte">Box éteinte</option>
+                  <option value="Service internet instable">Service internet instable</option>
+                  <option value="Service internet interrompu">Service internet interrompu</option>
+                  <option value="Service voix impacté">Service voix impacté</option>
+                  <option value="Signal Dégradé">Signal dégradé</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+  
+            <div class="col-sm-6" *ngif="!_initiatorOSS">
+              <div class="form-group">
+                <label class="control-label">Canal Initiateur &nbsp;
+                  <span class="required" aria-required="true">*</span>
+                </label>
+                <select id="canalInitiateur" name="canalInitiateur" class="bs-select form-control input-sm"
+                  [(ngModel)]="item.canalInitiateur" required>
+                  <option></option>
+                  <option value="Agence" >Agence</option>
+                  <option value="Back Office">Back Office</option>
+                  <option value="Call Center">Call Center</option>
+                  <option value="OSS">OSS</option>
+                  <option value="Salon Premium">Salon Premium</option>
+                  <option value="SAV B2B">SAV B2B</option>
+                  <option value="SMC">SMC</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-sm-6" *ngif="_initiatorOSS">
+              <div class="form-group">
+                <label class="control-label">Canal Initiateur</label>
+                <input type="text" [(ngModel)]="item.canalInitiateur" class="form-control input-sm input-sm" upper-case readonly>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="control-label">Canal interaction client &nbsp;
+                  <span class="required" aria-required="true">*</span>
+                </label>
+                <select id="canalInteractionClient" name="canalInteractionClient"
+                  class="bs-select form-control input-sm" [(ngModel)]="item.canalInteractionClient" required>
+                  <option></option>
+                  <option value="Appel téléphonique">Appel téléphonique</option>
+                  <option value="Courrier électronique">Courrier électronique</option>
+                  <option value="Outil SKY" *ngif="_initiatorOSS">Outil SKY</option>
+                  <option value="Présence physique">Présence physique</option>
+                  <option value="Réseau Social">Réseau Social</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label class="control-label">Entrez votre commentaire &nbsp;
+                  <span class="required" aria-required="true">*</span>
+                </label>
+                <textarea *ngif="item.documents.length == 0" class="form-control input-sm" [(ngModel)]="item.commentaire"
+                  rows="4" id="#initialDiv" required></textarea>
+                <textarea *ngif="item.documents.length > 0" class="form-control input-sm" [(ngModel)]="item.commentaire"
+                  rows="6" id="#finalDiv" required></textarea>
+              </div>
+            </div>
+          </div>
+          <!-- -->
+          <div class="col-sm-6" style="padding-left: 0; padding-right: 0;">
+            <div class="col-sm-12 ng-scope">
+              <div class="form-group">
+                <label class="control-label">Qualificatif niveau II &nbsp;
+                  <span class="required" aria-required="true">*</span>
+                </label>
+                <select name="qualificatifN2" class="bs-select form-control input-sm"
+                   [(ngModel)]="item.qualificatifN2" required>
+                  <option *ngFor="item.q2 for item in $item.qualifications2">
+                    
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div class="col-sm-12" *ngif="item.qualificatifN2.q2 == 'Remplacement BOX Fibre'">
+              <div class="form-group">
+                <label class="control-label">MAC nouvelle BOX &nbsp;
+                  <span class="required" aria-required="true">*</span>
+                </label>
+                <input type="text" [(ngModel)]="item.macNew" class="form-control input-sm" upper-case>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <!-- <advanced-dropzone add-file="dropzoneConfig.addFile(file, data)"
+                  remove-file="dropzoneConfig.removeFile(file)" max-files="dropzoneConfig.maxFiles"
+                  id-dropzone="dropzoneConfig.id"></advanced-dropzone> -->
+              </div>
+            </div>
+          </div>
+      </section>
+    </div>
+  </form>
+          </div>
+        
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="cancel()">Annuler</button>
+        <button type="button" class="btn dark btn-outline" (click)="close()" [disabled]="CreateReclamation.invalid">Fermer la demande</button>
+        <button type="submit" class="btn dark" [disabled]="CreateReclamation.invalid">Valider la création</button>
+      </div>
+  

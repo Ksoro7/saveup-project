@@ -1,19 +1,19 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CorbeilleComponent } from './corbeille.component';
-import { SaisieCommercialeComponent } from './saisie-commerciale/saisie-commerciale.component';
-import { PriseenchargePortabiliteB2cComponent } from './priseencharge-portabilite-b2c/priseencharge-portabilite-b2c.component';
-import { CommercialCorrectionComponent } from './commercial-correction/commercial-correction.component';
+import { CorrectionRadiusComponent } from './correction-radius/correction-radius.component';
+import { ExploitationRadiusTvComponent } from './exploitation-radius-tv/exploitation-radius-tv.component';
+import { BoRecouvrementComponent } from './bo-recouvrement/bo-recouvrement.component';
 import { AscomCorrectionComponent } from './ascom-correction/ascom-correction.component';
-import { ManagerSegmentComponent } from './manager-segment/manager-segment.component';
-import { TraitementPriseInteretComponent } from './traitement-prise-interet/traitement-prise-interet.component';
-import { TelemarketingComponent } from './telemarketing/telemarketing.component';
-import { BackofficeSaisieBscsComponent } from './backoffice-saisie-bscs/backoffice-saisie-bscs.component';
-import { BackofficeAttenteGoEgpComponent } from './backoffice-attente-go-egp/backoffice-attente-go-egp.component';
-import { CheckPrerequisValidationComponent } from './check-prerequis-validation/check-prerequis-validation.component';
-import { TraitementRobotComponent } from './traitement-robot/traitement-robot.component';
-import { BackofficeTraitementComponent } from './backoffice-traitement/backoffice-traitement.component';
-import { VerificationTraitementRobotComponent } from './verification-traitement-robot/verification-traitement-robot.component';
+import { ConduiteActiviteProductionInacheveeComponent } from './conduite-activite-production-inachevee/conduite-activite-production-inachevee.component';
+import { MaintenanceBlAdslComponent } from './maintenance-bl-adsl/maintenance-bl-adsl.component';
+import { EquipeOssComponent } from './equipe-oss/equipe-oss.component';
+import { BoReclamationB2bComponent } from './bo-reclamation-b2b/bo-reclamation-b2b.component';
+import { BoFacturationComponent } from './bo-facturation/bo-facturation.component';
+import { BoReclamationB2cComponent } from './bo-reclamation-b2c/bo-reclamation-b2c.component';
+import { MaintenanceBlFibreComponent } from './maintenance-bl-fibre/maintenance-bl-fibre.component';
+import { BoHomologationComponent } from './bo-homologation/bo-homologation.component';
+import { ExploitationServiceIpComponent } from './exploitation-service-ip/exploitation-service-ip.component';
 
 
 
@@ -23,56 +23,56 @@ const routes: Routes = [
     component: CorbeilleComponent,
     children: [
       {
-        path: 'saisie-commerciale',
-        component: SaisieCommercialeComponent
+        path: 'correction-radius',
+        component: CorrectionRadiusComponent
       },
       {
-        path: 'priseencharge-portabilite-b2c',
-        component: PriseenchargePortabiliteB2cComponent
+        path: 'exploitation-radius-tv',
+        component: ExploitationRadiusTvComponent
       },
       {
-        path: 'commercial-correction',
-        component: CommercialCorrectionComponent
+        path: 'bo-recouvrement',
+        component: BoRecouvrementComponent
       },
       {
         path: 'ascom-correction',
         component: AscomCorrectionComponent
       },
       {
-        path: 'manager-segment',
-        component: ManagerSegmentComponent
+        path: 'conduite-activite-production-inachevee',
+        component: ConduiteActiviteProductionInacheveeComponent
       },
       {
-        path: 'traitement-prise-interet',
-        component: TraitementPriseInteretComponent
+        path: 'maintenance-bl-adsl',
+        component: MaintenanceBlAdslComponent
       },
       {
-        path: 'telemarketing',
-        component: TelemarketingComponent
+        path: 'equipe-oss',
+        component: EquipeOssComponent
       },
       {
-        path: 'backoffice-saisie-bscs',
-        component: BackofficeSaisieBscsComponent
+        path: 'backoffice-reclamation-b2b',
+        component: BoReclamationB2bComponent
       },
       {
-        path: 'backoffice-attente-go-egp',
-        component: BackofficeAttenteGoEgpComponent
+        path: 'backoffice-facturation',
+        component: BoFacturationComponent
       },
       {
-        path: 'check-prerequis-validation',
-        component: CheckPrerequisValidationComponent
+        path: 'bo-reclamation-b2c',
+        component: BoReclamationB2cComponent
       },
       {
-        path: 'traitement-robot',
-        component: TraitementRobotComponent
+        path: 'maintenance-bl-fibre',
+        component: MaintenanceBlFibreComponent
       },
       {
-        path: 'backoffice-traitement',
-        component: BackofficeTraitementComponent
+        path: 'backoffice-homologation',
+        component: BoHomologationComponent
       },
       {
-        path: 'verification-traitement-robot',
-        component: VerificationTraitementRobotComponent
+        path: 'exploitation-service-ip',
+        component: ExploitationServiceIpComponent
       }
     ]
   }

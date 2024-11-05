@@ -79,7 +79,7 @@ export class CorbeilleComponent implements OnInit {
     columnsDef: [
       {
         libelle: 'Etape',
-        key: 'displayName',
+        key: 'etape',
         type: 'text',
         isHref: false,
         depth: 1,

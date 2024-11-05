@@ -29,6 +29,11 @@ import { CreateWorkcasePortabiliteB2cComponent } from './modals/create-workcase-
 import { InformationSimComponent } from './modals/information-sim/information-sim.component';
 import { CreatePriseInteretComponent } from './modals/create-prise-interet/create-prise-interet.component';
 import { RouterModule } from '@angular/router';
+import { CreateReclamationComponent } from './modals/create-reclamation/create-reclamation.component';
+import {MatDialogModule} from "@angular/material/dialog";
+import { SpeRadiusLogsComponent } from './modals/spe-radius-logs/spe-radius-logs.component';
+import { SpeDeconnexionComponent } from './modals/spe-deconnexion/spe-deconnexion.component';
+import { SpeAccountingComponent } from './modals/spe-accounting/spe-accounting.component';
 
 const ngWizardConfig: NgWizardConfig = {
   theme: THEME.default,
@@ -60,6 +65,10 @@ const maskConfig: Partial<IConfig> = {
     CreateWorkcasePortabiliteB2cComponent,
     InformationSimComponent,
     CreatePriseInteretComponent,
+    CreateReclamationComponent,
+    SpeRadiusLogsComponent,
+    SpeDeconnexionComponent,
+    SpeAccountingComponent,
   ],
   imports: [
     CommonModule,
@@ -70,7 +79,8 @@ const maskConfig: Partial<IConfig> = {
     NgSelectModule,
     LeafletModule,
     NgxDropzoneModule,
-    SebNgWizardModule.forRoot()
+    SebNgWizardModule.forRoot(),
+    MatDialogModule
     // NgxMaskModule.forRoot(maskConfig),
     // NgWizardModule.forRoot(ngWizardConfig)
   ],

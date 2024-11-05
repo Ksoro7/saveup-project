@@ -1,0 +1,96 @@
+<!-- <form [formGroup]="clientForm"> -->
+    <form>
+    <div class="form-body">
+      <!-- ACCORDION PANEL -->
+      <div class="accordion" id="accordionExample">
+        <!-- Informations du client -->
+        <div class="card">
+          <div class="card-header" id="headingClient">
+            <h2 class="mb-0">
+              <button class="btn btn-link" type="button" data-bs-toggle="collapse" data-bs-target="#collapseClient">
+                Informations du client
+              </button>
+            </h2>
+          </div>
+          <div id="collapseClient" class="collapse" data-bs-parent="#accordionExample">
+            <div class="card-body">
+              <div class="form-group">
+                <label>Nom & Prénom(s)</label>
+                <input type="text" formControlName="nomClient" class="form-control" readonly />
+              </div>
+              <div class="form-group">
+                <label>Contact du client</label>
+                <input type="text" formControlName="telephone1" class="form-control" readonly />
+              </div>
+              <div class="form-group">
+                <label>Catégorie</label>
+                <input type="text" formControlName="categorie" class="form-control" readonly />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Informations du compte -->
+        <div class="card">
+          <div class="card-header" id="headingAccount">
+            <h2 class="mb-0">
+              <button class="btn btn-link" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAccount">
+                Informations du compte
+              </button>
+            </h2>
+          </div>
+          <div id="collapseAccount" class="collapse" data-bs-parent="#accordionExample">
+            <div class="card-body">
+              <div class="form-group">
+                <label>Offre</label>
+                <input type="text" formControlName="offre" class="form-control" readonly />
+              </div>
+              <!-- autres champs du compte ici -->
+            </div>
+          </div>
+        </div>
+  
+        <!-- Informations techniques pour ADSL -->
+        <div *ngIf="$item.variables.technologie === 'ADSL'" class="card">
+          <div class="card-header" id="headingADSL">
+            <h2 class="mb-0">
+              <button class="btn btn-link" type="button" data-bs-toggle="collapse" data-bs-target="#collapseADSL">
+                Informations ADSL
+              </button>
+            </h2>
+          </div>
+          <div id="collapseADSL" class="collapse" data-bs-parent="#accordionExample">
+            <div class="card-body">
+              <div class="form-group">
+                <label>Répartiteur</label>
+                <input type="text" formControlName="repartiteur" class="form-control" readonly />
+              </div>
+              <!-- autres champs ADSL ici -->
+            </div>
+          </div>
+        </div>
+  
+        <!-- autres sections similaires pour FTTH, LTE, etc. -->
+        
+        <!-- Section obligatoire -->
+        <fieldset>
+          <legend>Tous les champs marqués d'un astérisque sont obligatoires</legend>
+          <div class="form-group">
+            <label>Qualificatif niveau 1</label>
+            <input type="text" formControlName="qualificationN1" class="form-control" readonly />
+          </div>
+          <div class="form-group">
+            <label>Condition de service <i class="fa fa-asterisk" style="color:#e9573f"></i></label>
+            <select formControlName="cndService" class="form-select" required>
+              <option value="">-- Sélectionner --</option>
+              <option value="assistance-niveau2">Assistance niveau 2</option>
+              <option value="intervention-terrain">Intervention terrain</option>
+              <option value="maintenance-bl">Maintenance boucle locale</option>
+              <option value="provisionning-et-production">Provisionning et production</option>
+            </select>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </form>
+  

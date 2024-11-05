@@ -355,6 +355,17 @@ export class ApiEngineServices {
 @Injectable({ providedIn: 'root' })
 export class ApiMFlowService {
   urlApiMflow = environment.urlApiMflow;
+  urlInfoClient = environment.urlInfoClient;
+  urlInfoQualificatif=environment.urlInfoQualificatif;
+  urlInfoTechniqueFTTH=environment.urlInfoTechniqueFTTH;
+  urlInfoTechnique=environment.urlInfoTechnique;
+  urlDercoServices=environment.urlDercoServices;
+  urlApp=environment.urlApp;
+  urlIflexServices=environment.urlIflexServices;
+  urlTracking=environment.urlTracking;
+  urlInternal=environment.urlInternal;
+  urlAppReport=environment.urlAppReport;
+
   constructor(private _http: HttpClient) {}
 
   /** Recupération des plans tarifaire */
@@ -498,6 +509,11 @@ export class ApiMFlowService {
     // .pipe(catchError(handleError));
   }
 
+  //Get INfoCLIENT
+  public getInfoClient (data:any) :Observable<any>{
+return this._http.post(this.urlInfoClient +'/workcase/generic',data )
+  }
+
   /** Count available numero  */
   public countNumero(data: any): Observable<any> {
     return this._http.post(this.urlApiMflow + '/numeroMobile/getNumberDispoCount', data);
@@ -516,7 +532,76 @@ export class ApiMFlowService {
     // .pipe(catchError(handleError));
   }
 
+//infoQualificatif
+public getparamQualificatif(data:any) : Observable<any>{
+  return this._http.get(this.urlInfoQualificatif +'/paramQualificatif',data)
+}
+
+//getInfoTechniqueFTTH: 
+public getInfoTechniqueFTTH(data:any) : Observable<any> {
+  return this._http.post(this.urlInfoTechniqueFTTH + '/client/getTransDistribByCriterias,',data)
+}
+
+//infoTechniqueGAIA
+public getInfoTechniqueGAIA(data:any) :Observable<any>
+{
+  return this._http.post(this.urlInfoTechnique + '/services/infoTechniqueGAIA',data)
+}
 
 
+//listQualificatif2ByTechno
 
+public getlistQualificatif2ByTechno(data:any):Observable<any>{
+  return this._http.post(this.urlInfoQualificatif +'/paramAssignation/listByWorkflow',data)
+}
+
+//createSignalisation
+public createSignalisation(data:any):Observable<any>{
+  return this._http.post(this.urlDercoServices +'/signalisation/create',data)
+}
+
+//createWorkcaseForSAV
+public createWorkcaseForSAV(data:any):Observable<any>{
+  return this._http.post(this.urlApp +'/workflowBackend/createWorkcaseForSAV',data)
+}
+
+//infoNa
+public infoNa(data:any) :Observable<any>{
+  return this._http.post(this.urlInfoTechnique +'/services/infoNa',data)
+}
+//saveTask
+public createMobileOt(data:any):Observable<any>{
+  return this._http.post(this.urlIflexServices + '/generic/createMobileOt',data)
+}
+
+//listCausesSpecifiques
+public listCausesSpecifiques(data:any):Observable<any>{
+return this._http.post(this.urlInfoTechnique + '/paramCauseSpecific/listByWorkflow',data)
+}
+
+//listCausesGles2
+public listCausesGles2(data:any):Observable<any>{
+  return this._http.post(this.urlInfoQualificatif +'/paramCauseGeneral/getbycorbeille',data)
+}
+
+//updateTracking
+public updateTracking(data:any):Observable<any>{
+  return this._http.post(this.urlTracking +'/demande/update',data)
+}
+//putOtRedis
+public putOtRedis(data:any):Observable<any>{
+  return this._http.post(this.urlInternal +'/generic/putOtRedis',data)
+}
+//updateGestionRdv
+public updateGestionRdv(data:any):Observable<any>{
+  return this._http.post(this.urlInternal+'/generic/updateGestionRdv',data)
+}
+// printFicheMaintenanceSAVOT
+public  printFicheMaintenanceSAVOT(data:any):Observable<any>{
+  return this._http.post(this.urlAppReport+'/report/printFicheMaintenanceSAVOT',data)
+}
+//printFicheInterventionFtth
+public printFicheInterventionFtth(data:any):Observable<any>{
+  return this._http.post(this.urlAppReport+'/report/printFicheInterventionFtth',data)
+}
 }

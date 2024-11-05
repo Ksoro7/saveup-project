@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
-import { SaisieCommercialeComponent } from 'src/app/corbeille/saisie-commerciale/saisie-commerciale.component';
+import { CorrectionRadiusComponent} from 'src/app/corbeille/correction-radius/correction-radius.component';
 import { CORBEILLE_DISPLAY_NAME } from 'src/app/shared/app-corbeille-routers';
 import { TaskItem } from 'src/app/shared/app-models';
 import { TableDefinition } from 'src/app/shared/components/table/table.component';

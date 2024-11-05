@@ -1,0 +1,237 @@
+<form (ngSubmit)="submit(item)" #ui="ngForm">
+    <div class="form-body">
+      <!-- BEGIN ACCORDION PORTLET-->
+      <div class="portlet-body">
+        <div class="accordion" id="accordion3">
+          <!--Client Informations -->
+          <div class="card">
+            <div class="card-header">
+              <h4 class="card-title">
+                <a data-toggle="collapse" data-parent="#accordion3" href="#collapse_3_1">
+                  Informations du client
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_1" class="collapse">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label><b>Nom & Prénom(s)</b></label>
+                      <input type="text" [(ngModel)]="item.variables.nomClient" class="form-control input-sm" upper-case readonly>
+                    </div>
+                    <div class="form-group">
+                      <label><b>Contact du client</b></label>
+                      <input type="text" [(ngModel)]="item.variables.telephone1" class="form-control input-sm" formatted-contact readonly>
+                    </div>
+                    <div class="form-group">
+                      <label>Categorie</label>
+                      <input type="text" [(ngModel)]="item.variables.categorie" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label><b>Adresse / Ville</b></label>
+                      <textarea [(ngModel)]="item.variables.ville" rows="8" class="form-control input-sm" upper-case readonly></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--Client Account Informations -->
+          <div class="card">
+            <div class="card-header">
+              <h4 class="card-title">
+                <a data-toggle="collapse" data-parent="#accordion3" href="#collapse_3_2">
+                  Informations du compte du client
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_2" class="collapse">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-12">
+                    <div class="form-group">
+                      <label>Offre</label>
+                      <input type="text" [(ngModel)]="item.variables.offre" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>ND</label>
+                      <input type="text" [(ngModel)]="item.variables.nd" class="form-control input-sm" formatted-contact upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Login</label>
+                      <input type="text" [(ngModel)]="item.variables.loginClient" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Débit</label>
+                      <input type="text" [(ngModel)]="item.variables.debit" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Date expiration</label>
+                      <input type="text" [(ngModel)]="item.variables.dateExpiration" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--ADSL Technical Informations -->
+          <div class="card" *ngIf="item.variables.technologie == 'ADSL'">
+            <div class="card-header">
+              <h4 class="card-title">
+                <a data-toggle="collapse" data-parent="#accordion3" href="#collapse_3_3">
+                  Informations relatives aux ressources réseaux
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_3" class="collapse">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Repartiteur</label>
+                      <input type="text" [(ngModel)]="item.variables.repartiteur" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label style="color: #cc0000;">Port</label>
+                      <input type="text" [(ngModel)]="item.variables.port" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>SR</label>
+                      <input type="text" [(ngModel)]="item.variables.sr" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>NE</label>
+                      <input type="text" [(ngModel)]="item.variables.NE" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Ap /Distribution</label>
+                      <input type="text" [(ngModel)]="item.variables.APDistribution" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Distribution</label>
+                      <input type="text" [(ngModel)]="item.variables.distribution" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Ap /Transport</label>
+                      <input type="text" [(ngModel)]="item.variables.APTransport" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Transport</label>
+                      <input type="text" [(ngModel)]="item.variables.transport" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--FTTH technical Informations-->
+          <div class="card" *ngIf="item.variables.technologie == 'FTTH'">
+            <div class="card-header">
+              <h4 class="card-title">
+                <a data-toggle="collapse" data-parent="#accordion3" href="#collapse_3_4">
+                  Informations Fiber Box
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_4" class="collapse">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Numéro de série</label>
+                      <input type="text" [(ngModel)]="item.variables.sn" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Adresse MAC</label>
+                      <input type="text" [(ngModel)]="item.variables.mac" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--LTE Technical Informations -->
+          <div class="card" *ngIf="item.variables.technologie == 'LTE'">
+            <div class="card-header">
+              <h4 class="card-title">
+                <a data-toggle="collapse" data-parent="#accordion3" href="#collapse_3_5">
+                  Facturation du compte
+                </a>
+              </h4>
+            </div>
+            <div id="collapse_3_5" class="collapse">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Crédit IN</label>
+                      <input type="text" [(ngModel)]="item.variables.creditIN" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Profile IN</label>
+                      <input type="text" [(ngModel)]="item.variables.profileIN" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Débit IN</label>
+                      <input type="text" [(ngModel)]="item.variables.debitIN" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Credit OUT</label>
+                      <input type="text" [(ngModel)]="item.variables.creditOUT" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Profile OUT</label>
+                      <input type="text" [(ngModel)]="item.variables.profileOUT" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Débit OUT</label>
+                      <input type="text" [(ngModel)]="item.variables.debitOUT" class="form-control input-sm" upper-case readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Valider</button>
+    </div>
+  </form>
+  

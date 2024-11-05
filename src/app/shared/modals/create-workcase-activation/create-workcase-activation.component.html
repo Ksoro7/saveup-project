@@ -1,387 +1,143 @@
 <div class="create-workcase-modal">
   <!-- modal header -->
-  <div class="modal-header py-2">
-    <h5 class="modal-title fw-600" style="padding-top: .2rem;" id="modal-title">{{title}} : id dossier
-      {{idDossier}}</h5>
-    <!-- <button type="button" class="modal-close-btn" (click)="_activeModal.dismiss('exit')"><span><i
-          class="fas fa-times"></i></span></button> -->
+  <div class="modal-header">
+    <h3 class="modal-title">&nbsp;
+      <i class="icon-magnifier"></i>&nbsp;Recherche de compte client
+    </h3>
   </div>
-
   <div class="modal-body">
     <!-- # STEP 1 - GENRALITE -->
     <ng-container #step_1 class="step_pg" *ngIf="currentStep === 1">
-      <h6 class="step-title dark">Etape {{currentStep}} • Généralités</h6>
       <form name="step1Form" [formGroup]="step1Form">
         <div class="col-md-7 offset-md-2">
           <div class="form-group form-row">
-            <label class="col-sm-4 col-form-label mr-0 pr-0">Statut client&nbsp;<i
-                class="fas fa-asterisk required-icon"></i></label>
             <div class="col-sm-8">
-              <div class="custom-control custom-radio custom-control-inline">
-                <input id="oldState" class="custom-control-input radio-inline" type="radio" type="radio" value="ancien"
-                  formControlName="statutClient" (change)="onChangeTypeClient('ancien')">
-                <label class="custom-control-label" for="oldState">
-                  Ancien
-                </label>
-              </div>
-              <div class="custom-control custom-radio custom-control-inline">
-                <input id="newState" class="custom-control-input radio-inline" type="radio" type="radio" value="nouveau"
-                  formControlName="statutClient" (change)="onChangeTypeClient('nouveau')">
-                <label class="custom-control-label" for="newState">
-                  Nouveau
-                </label>
-              </div>
             </div>
           </div>
-          <div class="form-group form-row">
-            <label for="compteClient" class="col-sm-4 col-form-label mr-0 pr-0">Compte client&nbsp;<i
-                class="fas fa-asterisk required-icon"></i></label>
-            <div class="col-sm-8">
-              <input type="text" class="form-control" formControlName="compteClient" id="compteClient" autofocus
-                name="compteClient" autocomplete="off" (blur)="getClient()"
-                [readonly]="step1Form.value.statutClient == 'nouveau'">
-              <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('compteClient').hasError('required')"> champ requis</p>
-            </div>
-          </div>
-
-          <div class="form-group form-row">
-            <label for="raisonSociale" class="col-sm-4 col-form-label mr-0 pr-0">Raison sociale&nbsp;<i
-                class="fas fa-asterisk required-icon"></i></label>
-            <div class="col-sm-8">
-              <input type="text" class="form-control" formControlName="raisonSociale" id="raisonSociale"
-                name="raisonSociale" autocomplete="off">
-              <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('raisonSociale').hasError('required')"> champ requis</p>
-            </div>
-          </div>
-
-          <div class="form-group form-row">
-            <label for="nomCorrespondant" class="col-sm-4 col-form-label mr-0 pr-0">Nom et prénoms<span
-                class="sub-label">(du correspondant)</span></label>
-
-            <div class="col-sm-8">
-              <input type="text" class="form-control" formControlName="nomCorrespondant" id="nomCorrespondant"
-                name="nomCorrespondant" autocomplete="off">
-              <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('nomCorrespondant').hasError('required')">
-                champ requis</p>
-            </div>
-          </div>
-
-          <div class="form-group form-row">
-            <label for="contact" class="col-sm-4 col-form-label mr-0 pr-0">Contact mobile<span class="sub-label">(du
-                correspondant)</span></label>
-            <div class="col-sm-8">
-              <input type="text" class="form-control" formControlName="contact" id="contact" name="contact"
-                autocomplete="off" mask="0000000000" placeholder="xxxxxxxxxx">
-              <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('contact').hasError('minlength')">
-                contact non valide</p>
-              <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('contact').hasError('required')">
-                champ requis</p>
-            </div>
-          </div>
-
-          <div class="form-group form-row">
-            <label for="email" class="col-sm-4 col-form-label mr-0 pr-0">Email
+          <div class="col-sm-12 form-group">
+            <label class="control-label">
+              <p class="mn pn">&nbsp; Pour la recherche veuillez renseigner le
+                <span class="text-danger">Numéro de Designation (ND)</span>&nbsp; Ou le
+                <span class="text-danger">Login </span> du client&nbsp; Si les deux champs sont renseignés, le système
+                utilisera le premier champ qui correspond au
+                <span class="text-danger">ND</span>
+              </p>
             </label>
-
-            <div class="col-sm-8">
-              <input type="text" class="form-control" formControlName="email" id="email" name="contact"
-                autocomplete="off">
-              <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('email').hasError('required')">champ requis</p>
-              <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('email').hasError('pattern')">email non valide</p>
-            </div>
           </div>
           <div class="form-group form-row">
-            <label for="commercial" class="col-sm-4 col-form-label mr-0 pr-0">Commercial&nbsp;<i
-                class="fas fa-asterisk required-icon"></i></label>
+            <label for="contact" class="col-sm-4 col-form-label mr-0 pr-0">ND<span class="sub-label"></span></label>
             <div class="col-sm-8">
-              <ng-select id="commercial" name="commercial" formControlName="commercial" [clearable]="false"
-                [items]="commercialList" bindLabel="nom" placeholder="Choisir un commercial">
-              </ng-select>
+              <input type="text" class="form-control" formControlName="nd" id="nd" name="nd"
+                autocomplete="off" mask="0000000000" placeholder="----------">
               <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('commercial').hasError('required')">
+                *ngIf="step1FormValidators && step1Form.get('nd').hasError('minlength')">
+                ND non valide</p>
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('nd').hasError('required')">
                 champ requis</p>
             </div>
           </div>
           <div class="form-group form-row">
-            <label for="priorite" class="col-sm-4 col-form-label mr-0 pr-0">Priorité&nbsp;<i
-                class="fas fa-asterisk required-icon"></i></label>
+            <label for="email" class="col-sm-4 col-form-label mr-0 pr-0">Login
+            </label>
             <div class="col-sm-8">
-              <ng-select id="priorite" name="priorite" formControlName="priorite" [clearable]="false"
-                [items]="prioriteList" bindLabel="libelle" bindValue="libelle">
-              </ng-select>
+              <input type="text" class="form-control" formControlName="login" id="login" name="login"
+                autocomplete="off" [(ngModel)]="$item.loginClient">
               <p class="invalid-feedback d-block mb-0 mt-0"
-                *ngIf="step1FormValidators && step1Form.get('priorite').hasError('required')">
-                champ requis</p>
+                *ngIf="step1FormValidators && step1Form.get('login').hasError('required')">champ requis</p>
+              <p class="invalid-feedback d-block mb-0 mt-0"
+                *ngIf="step1FormValidators && step1Form.get('login').hasError('pattern')">Login non valide</p>
             </div>
-          </div>
-
-        </div>
-      </form>
-
-    </ng-container>
-
-    <!-- # STEP 2 - SIMCARD -->
-    <ng-container #step_2 class="step_pg" *ngIf="currentStep === 2">
-      <h6 class="step-title dark">Etape {{currentStep}} • Configuration des SIMs</h6>
-      <div class="col-md-12">
-        <form name="step2Form" [formGroup]="step2Form">
-          <div class="form-row">
-            <div class="col-md-5">
-              <div class="form-group">
-                <label class="control-label">Plan tarifaire&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
-
-                <ng-select id="ratePlan" name="ratePlan" formControlName="ratePlan" [clearable]="false"
-                  [items]="ratePlanList" bindLabel="planTarifaire" (change)="getFormuleByRatePlan()">
-                </ng-select>
-
-                <p class="invalid-feedback d-block mb-0 mt-0 small"
-                  *ngIf="step2FormValidators && step2Form.get('ratePlan')?.hasError('required')">
-                  champ requis
-                </p>
-              </div>
-            </div>
-            <div class="col-md-5">
-              <div class="form-group">
-                <label class="control-label">Formule&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
-                <div class="input-group">
-                  <!-- <select formControlName="formule" name="formule" class="form-control rounded-0"
-                    (change)="getServicesByFormule()">
-                    <option></option>
-                    <option *ngFor="let formule of formuleList" [ngValue]=formule>{{formule.formule}}</option>
-                  </select> -->
-                  <ng-select id="formule" name="formule" formControlName="formule" [clearable]="false"
-                    [items]="formuleList" bindLabel="formule" (change)="getServicesByFormule()">
-                  </ng-select>
-                  <div class="input-group-append append-spinner">
-                    <span [class.input-spinner]="isLoadFormule"></span>
-                  </div>
-                  <p class="invalid-feedback d-block mb-0 mt-0 small"
-                    *ngIf="step2FormValidators && step2Form.get('formule')?.hasError('required')">
-                    champ requis
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-2">
-              <button type="button" class="btn btn-outline-info btn-md" placement="bottom-left" autoClose="outside"
-                [ngbPopover]="popContent" [popoverTitle]="popTitle" [disabled]="!step2Form.value.formule"
-                style="width: -moz-available; margin-top: calc(1rem + 0.35rem + 1px);">voir les
-                avantages</button>
-            </div>
-          </div>
-        </form>
-      </div>
-      <div class="col-md-12">
-        <fieldset class=" mx-0">
-          <!-- type insertion -->
-          <div class="col-md-12">
-            <div class="form-group">
-              <!-- <label class="col-sm-4 col-form-label mr-0 pr-0">Type de saisie IMSI&nbsp;<i
-            class="fas fa-asterisk required-icon"></i></label> -->
-              <div class="custom-control custom-radio custom-control-inline">
-                <input id="unitaire" class="custom-control-input radio-inline" type="radio" type="radio"
-                  value="unitaire" [(ngModel)]="typeSaisie" (change)="onChangeTypeSaisie()">
-                <label class="custom-control-label" for="unitaire">
-                  Saisie unitaire d'IMSI
-                </label>
-              </div>
-              <div class="custom-control custom-radio custom-control-inline">
-                <input id="plage" class="custom-control-input radio-inline" type="radio" type="radio" value="plage"
-                  [(ngModel)]="typeSaisie" (change)="onChangeTypeSaisie()">
-                <label class="custom-control-label" for="plage">
-                  Saisie par plage d'IMSI
-                </label>
-              </div>
-            </div>
-          </div>
-          <!-- plage insertion -->
-          <div class="col-md-8 offset-md-4" *ngIf="typeSaisie !== 'unitaire'">
-            <div class="input-group">
-              <input type="number" placeholder="IMSI de départ (inclu)" [(ngModel)]="beginPlageIMSI"
-                class="form-control input-sm" (change)="badRange = false" />
-              <input type="number" placeholder="IMSI de fin (inclu)" [(ngModel)]="endPlageIMSI" [min]="beginPlageIMSI"
-                class="form-control input-sm" (change)="badRange = false" />
-              <span class="input-group-append">
-                <button class="btn btn-dark px-4" type="button" (click)="addPlageIMSI()">Ajouter&nbsp;<i
-                    class="far fa-plus-square"></i></button>
-              </span>
-            </div>
-            <p class="invalid-feedback d-block mb-0 mt-1 small" *ngIf="badRange">
-              IMSI de fin inférieur au IMSI de début
-            </p>
-          </div>
-          <!-- single insert -->
-          <div class="col-md-6 offset-md-6" *ngIf="typeSaisie == 'unitaire'">
-            <div class="input-group">
-              <input type="number" placeholder="Entrez un IMSI " [(ngModel)]="currentIMSI"
-                class="form-control input-sm" />
-              <span class="input-group-append">
-                <button class="btn btn-dark px-4" type="button" (click)="addIMSI(currentIMSI)">Ajouter&nbsp;<i
-                    class="far fa-plus-square"></i></button>
-              </span>
-            </div>
-          </div>
-        </fieldset>
-      </div>
-      <!-- table SIMCARD -->
-      <div class="col-md-12" *ngIf="typeSaisie == 'unitaire'">
-        <h6 class="fw-600">{{nbreIMSI}} carte(s) SIM</h6>
-        <div style="height: 30vh; /* height: 25rem; */ overflow-y: auto; margin-right: -15px; padding-right: 15px;">
-          <table class="table custom-table-sim">
-            <thead>
-              <tr>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">#</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">IMSI</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">Numéro</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">Lot</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">SIM</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">PIN</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">PUK</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">Plan tarifaire</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">Formule</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8"></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let simCard of simCardList; let i = index">
-                <td class="text-center text-sm">{{i+1}}</td>
-                <td class="text-center text-sm">{{simCard.imsi}}</td>
-                <td class="text-center text-sm">{{simCard.numero}}</td>
-                <td class="text-center text-sm">{{simCard.lot}}</td>
-                <td class="text-center text-sm">{{simCard.sim}}</td>
-                <td class="text-center text-sm">{{simCard.pin}}</td>
-                <td class="text-center text-sm">{{simCard.puk}}</td>
-                <td class="text-center text-sm">{{simCard.ratePlan}}</td>
-                <td class="text-center text-sm">{{simCard.formule}}</td>
-                <!-- <td class="text-center text-sm text-danger action-btn" (click)="removeIMSI(i, simCard.imsi)"><i
-                    class="far fa-trash"></i></td> -->
-              </tr>
-              <tr *ngIf="simCardList.length === 0">
-                <td colspan="15" class="text-center text-sm text-secondary">Aucune donnée, veuillez ajouter les SIMs.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- table SIMCARD -->
-      <div class="col-md-12" *ngIf="typeSaisie !== 'unitaire'">
-        <h6 class="fw-600">{{nbreIMSIPlage}} carte(s) SIM</h6>
-        <!-- <p>Du au nombre important de numéro, l'attribution par plage se fera de manière asynchrone !</p> -->
-        <div style="height: 24rem; overflow-y: auto; margin-right: -15px; padding-right: 15px;">
-          <table class="table custom-table-sim">
-            <thead>
-              <tr>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">#</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">IMSI de départ (inclu)</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">IMSI de fin (inclu)</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">Nombre</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">Plan tarifaire</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8">Formule</th>
-                <th class="text-uppercase text-secondary text-sm text-center opacity-8"></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let imsiPlage of imsiPlageList; let i = index">
-                <td class="text-center text-sm">{{i+1}}</td>
-                <td class="text-center text-sm">{{imsiPlage.debut}}</td>
-                <td class="text-center text-sm">{{imsiPlage.fin}}</td>
-                <td class="text-center text-sm">{{imsiPlage.nombre}}</td>
-                <td class="text-center text-sm">{{imsiPlage.ratePlan}}</td>
-                <td class="text-center text-sm">{{imsiPlage.formule}}</td>
-                <td class="text-center text-sm text-danger action-btn" (click)="removeIMSIPlage(i, imsiPlage)"><i
-                    class="far fa-trash"></i></td>
-              </tr>
-              <tr *ngIf="imsiPlageList.length === 0">
-                <td colspan="15" class="text-center text-sm text-secondary">Aucune donnée, veuillez ajouter les plages
-                  de IMSI.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </ng-container>
-
-    <!-- # STEP 3 - DOCUMENTS -->
-    <ng-container #step_3 class="step_pg" *ngIf="currentStep === 3">
-      <h6 class="step-title dark">Etape {{currentStep}} • Joindre les documents</h6>
-      <form name="step3Form" [formGroup]="step3Form">
-        <div class="col-md-12">
-          <div class="form-group">
-            <label class="control-label">Joindre les documents&nbsp;<i
-                class="fas fa-asterisk required-icon"></i></label>
-            <!-- <span placement="right"  [ngbTooltip]="docTips"><i class="far fa-question-circle"></i></span> -->
-            <!-- infos tooltip -->
-            <ng-template #docTips>
-              Taile maximum : 5Mb par fichier<br>
-              Types autorisés : Excel, Word, PDF, PNG, JPEG
-            </ng-template>
-            <!-- dropzone component -->
-            <app-dropzone [maxSizePerFile]="5" [maxFileNumber]="10" [nameRestriction]="true"
-              [acceptFileTypeLabel]="'Excel, Word, PDF, PNG, JPEG'"
-              [acceptFileTypes]="'text/csv, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document, image/jpeg, image/png, application/pdf, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'"
-              [callToActionText]="'Glissez-deposez ou cliquer pour joindre un fichier'"
-              (docAdded)="addDocument($event)">
-            </app-dropzone>
-          </div>
-        </div>
-        <!--  -->
-        <div class="col-md-12">
-          <div class="form-group">
-            <label class="control-label">Commentaire&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
-            <textarea id="commentaire" name="commentaire" class="form-control" formControlName="commentaire"
-              style="resize:none;" rows=3></textarea>
-            <p class="invalid-feedback d-block mb-0 mt-0 small"
-              *ngIf="step3FormValidators && step3Form.get('commentaire').hasError('required')">
-              champ requis</p>
           </div>
         </div>
       </form>
     </ng-container>
-
-    <!-- Globale loader for creation -->
-    <div class="global-loader-blur" [hidden]="!isSubmit && !isCheckClient && !isHttpLoader">
-      <div class="global-loader-wrapper">
-        <span class="multiple-circle-loader"></span>
-        <p>Veuillez patientez..</p>
-      </div>
+    <div class="modal-footer py-2">
+      <button type="button" (click)="cancel()" class="btn btn-danger btn-md mr-auto"><i
+          class="far fa-window-close"></i>&nbsp;Annuler</button>
+      <!--  -->
+      <button type="button" (click)="submit()" class="btn btn-primary btn-md"
+        *ngIf="currentStep < lastStep">Rechercher&nbsp;<i class="fas fa-arrow-right"></i></button>
     </div>
-  </div>
-
-  <div class="modal-footer py-2">
-    <button type="button" (click)="cancel()" class="btn btn-danger btn-md mr-auto"><i
-        class="far fa-window-close"></i>&nbsp;Annuler</button>
-    <!--  -->
-    <button type="button" (click)="previousStep()" class="btn btn-secondary btn-md" *ngIf="currentStep > 1"><i
-        class="fas fa-arrow-left"></i>&nbsp;Précédent</button>
-    <button type="button" (click)="nextStep()" class="btn btn-primary btn-md"
-      *ngIf="currentStep < lastStep">Suivant&nbsp;<i class="fas fa-arrow-right"></i></button>
-    <button type="button" (click)="submit()" class="btn btn-primary btn-md" *ngIf="currentStep == lastStep">Valider la
-      création</button>
+    <div class="modal-header" style="padding-top: 0;">
+      <h3 class="h3-head">&nbsp;
+        <i class="fa fa-list-alt"></i>&nbsp; Résultat de recherche de compte
+      </h3>
+    </div>
+    <table class="table custom-table-sim">
+      <thead>
+        <tr>
+          <th class="text-uppercase text-secondary text-sm text-center opacity-8">Nom Client</th>
+          <th class="text-uppercase text-secondary text-sm text-center opacity-8">Login</th>
+          <th class="text-uppercase text-secondary text-sm text-center opacity-8">ND</th>
+          <th class="text-uppercase text-secondary text-sm text-center opacity-8">Formule</th>
+          <th class="text-uppercase text-secondary text-sm text-center opacity-8">Techno</th>
+        </tr>
+      </thead>
+      <td colspan="15" class="text-center text-sm text-secondary">
+      </td>
+    </table>
+    <table>
+      <tbody>
+        <tr>
+          <td style="background-color: #ffffff;">&nbsp;{{qt1.nomclient}}</td>
+          <td style="background-color: #ffffff;">&nbsp;{{qt1.login}}</td>
+          <td style="background-color: #ffffff;">&nbsp;{{qt1.nd}}</td>
+          <td style="background-color: #ffffff;">&nbsp;{{qt1.formule}}</td>
+          <td style="background-color: #ffffff;">&nbsp;{{qt1.technologie}}</td>
+          <td style="text-align: center; background-color: white;">
+            <div class="dropup" *ngIf="qtKeys.length > 0">
+              <button type="button" class="btn dark btn-sm btn-outline dropdown-toggle" data-toggle="dropdown"
+                aria-expanded="false">
+                Actions
+                <i class="fa fa-angle-up"></i>
+              </button>
+              <ul class="dropdown-menu pull-right" role="menu">
+                <li *ngFor="let qualif of qualif1; let i = index">
+                  <a href="#" (click)="doClick(qualif)">{{qualif.libelle}}</a>
+                </li>
+                <li class="divider"></li>
+              </ul>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>
 
-
-
-
-<!-- # MODAL VIEW AVANTAGES -->
-<ng-template #popTitle>Avantages liés</ng-template>
-<ng-template #popContent>
-  <ul style="width: max-content; margin: 1rem; padding: 0;">
-    <li class="text-sm" *ngFor="let service of servicesList">{{service.service}}</li>
-    <li class="text-secondary text-sm" *ngIf="servicesList.length === 0">aucune donnée</li>
-  </ul>
-</ng-template>
-
-
-<!-- # MODAL VIEW AVANTAGES -->
+<section>
+  <div class="row" *ngIf="showHistory">
+    <div class="col-sm-12">
+      <h6 class="text-uppercase" style="margin-top: 10px; margin-bottom: 0px;">&nbsp;</h6>
+      <h4 style="align-content: left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Historiques des réclamations</h4>
+      <table class="table table-bordered" id="history">
+        <thead>
+          <tr>
+            <th style="color: #ffffff;">&nbsp;ID Dossier</th>
+            <th style="color: #ffffff;">&nbsp;Date création</th>
+            <th style="color: #ffffff;">&nbsp;Date fin</th>
+            <th style="color: #ffffff;">&nbsp;Etat</th>
+            <th style="color: #ffffff;">&nbsp;Qualificatif N1</th>
+            <th style="color: #ffffff;">&nbsp;Qualificatif N2</th>
+            <!--<th style="color: #ffffff;">&nbsp;Etape</th>-->
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data in $historyData">
+            <td style="background-color: #ffffff;">&nbsp;{{data.idDossier}}</td>
+            <td style="background-color: #ffffff;">&nbsp;{{data.dateCreateDossier}}</td>
+            <td style="background-color: #ffffff;">&nbsp;{{data.dateEndDossier}}</td>
+            <td style="background-color: #ffffff;">&nbsp;{{data.etatWorkcase}}</td>
+            <td style="background-color: #ffffff;">&nbsp;{{data.variables.qualificationN1}}</td>
+            <td style="background-color: #ffffff;">&nbsp;{{data.variables.qualificationN2}}</td>
+            <!--<td style="background-color: #ffffff;">&nbsp;{{data.etape}}</td>-->
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- </table>
+</div>
+</div> -->

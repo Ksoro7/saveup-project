@@ -1,0 +1,406 @@
+<form (ngSubmit)="submit(item)" #ui="ngForm">
+    <div class="form-body">
+      <!-- BEGIN ACCORDION PORTLET-->
+      <div class="portlet-body">
+        <div class="accordion" id="accordion3">
+          <!-- Client Informations -->
+          <div class="card">
+            <div class="card-header" id="heading1">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse_3_1" aria-expanded="false" aria-controls="collapse_3_1">
+                  Informations du client
+                </button>
+              </h5>
+            </div>
+            <div id="collapse_3_1" class="collapse" aria-labelledby="heading1" data-parent="#accordion3">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label><b>Nom & Prénom(s)</b></label>
+                      <input type="text" [(ngModel)]="item.variables.nomClient" class="form-control input-sm" readonly>
+                    </div>
+                    <div class="form-group">
+                      <label><b>Contact du client</b></label>
+                      <input type="text" [(ngModel)]="item.variables.telephone1" class="form-control input-sm" readonly>
+                    </div>
+                    <div class="form-group">
+                      <label>Categorie</label>
+                      <input type="text" [(ngModel)]="item.variables.categorie" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label><b>Adresse / Ville</b></label>
+                      <textarea [(ngModel)]="item.variables.ville" rows="8" class="form-control input-sm" readonly></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Client Account Informations -->
+          <div class="card">
+            <div class="card-header" id="heading2">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse_3_2" aria-expanded="false" aria-controls="collapse_3_2">
+                  Informations du compte du client
+                </button>
+              </h5>
+            </div>
+            <div id="collapse_3_2" class="collapse" aria-labelledby="heading2" data-parent="#accordion3">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-12">
+                    <div class="form-group">
+                      <label>Offre</label>
+                      <input type="text" [(ngModel)]="item.variables.offre" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>ND</label>
+                      <input type="text" [(ngModel)]="item.variables.nd" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Login</label>
+                      <input type="text" [(ngModel)]="item.variables.loginClient" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Débit</label>
+                      <input type="text" [(ngModel)]="item.variables.debit" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Date expiration</label>
+                      <input type="text" [(ngModel)]="item.variables.dateExpiration" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ADSL Technical Informations -->
+          <div class="card" *ngIf="item.variables.technologie === 'ADSL'">
+            <div class="card-header" id="heading3">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse_3_3" aria-expanded="false" aria-controls="collapse_3_3">
+                  Informations relatives aux ressources réseaux
+                </button>
+              </h5>
+            </div>
+            <div id="collapse_3_3" class="collapse" aria-labelledby="heading3" data-parent="#accordion3">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Repartiteur</label>
+                      <input type="text" [(ngModel)]="item.variables.repartiteur" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label style="color: #cc0000;">Port</label>
+                      <input type="text" [(ngModel)]="item.variables.port" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>SR</label>
+                      <input type="text" [(ngModel)]="item.variables.sr" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>NE</label>
+                      <input type="text" [(ngModel)]="item.variables.NE" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Ap /Distribution</label>
+                      <input type="text" [(ngModel)]="item.variables.APDistribution" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Distribution</label>
+                      <input type="text" [(ngModel)]="item.variables.distribution" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Ap /Transport</label>
+                      <input type="text" [(ngModel)]="item.variables.APTransport" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Transport</label>
+                      <input type="text" [(ngModel)]="item.variables.transport" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- FTTH Technical Informations -->
+          <div class="card" *ngIf="item.variables.technologie === 'FTTH'">
+            <div class="card-header" id="heading4">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse_3_4" aria-expanded="false" aria-controls="collapse_3_4">
+                  Informations Fiber Box
+                </button>
+              </h5>
+            </div>
+            <div id="collapse_3_4" class="collapse" aria-labelledby="heading4" data-parent="#accordion3">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Numéro de série</label>
+                      <input type="text" [(ngModel)]="item.variables.sn" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Adresse MAC</label>
+                      <input type="text" [(ngModel)]="item.variables.mac" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- FTTH Resource réseau Begin -->
+          <div class="card" *ngIf="item.variables.technologie === 'FTTH'">
+            <div class="card-header" id="heading5">
+              <h5 class="mb-0">
+                <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapse_3_15" aria-expanded="false" aria-controls="collapse_3_15">
+                  Informations relatives aux ressources réseaux
+                </button>
+              </h5>
+            </div>
+            <div id="collapse_3_15" class="collapse" aria-labelledby="heading5" data-parent="#accordion3">
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Repartiteur</label>
+                      <input type="text" [(ngModel)]="item.variables.repartiteur" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label style="color: #cc0000;">Port</label>
+                      <input type="text" [(ngModel)]="item.variables.port" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>SR</label>
+                      <input type="text" [(ngModel)]="item.variables.sr" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>NE</label>
+                      <input type="text" [(ngModel)]="item.variables.NE" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Ap /Distribution</label>
+                      <input type="text" [(ngModel)]="item.variables.APDistribution" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Distribution</label>
+                      <input type="text" [(ngModel)]="item.variables.distribution" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Ap /Transport</label>
+                      <input type="text" [(ngModel)]="item.variables.APTransport" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-group">
+                      <label>Transport</label>
+                      <input type="text" [(ngModel)]="item.variables.transport" class="form-control input-sm" readonly>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- END ACCORDION PORTLET-->
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="col-sm-12">
+    <h5 class="text-uppercase" style="margin-top: 10px; margin-bottom: 0px;"> Ressources en Distribution&nbsp;</h5>
+    <table class="bg-dark ds-tb" style="border: 1px solid #808080;" width="100%">
+      <thead>
+        <tr>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Nom du tiroir</th>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Plot</th>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Site</th>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Nom PB</th>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Cassette</th>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Fibre</th>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Couleur PB</th>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Couleur CB</th>
+          <th style="border:1px solid #808080; color:#808080;">&nbsp;Couleur PTO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border:1px solid #808080; color:#cec9c9;">&nbsp;{{ item.variables.pd_nom_tiroir }}</td>
+          <td style="border:1px solid #808080; color:#cec9c9;">&nbsp;{{ item.variables.plotDistribution }}</td>
+          <td style="border:1px solid #808080; color:#cec9c9;">&nbsp;{{ item.variables.site }}</td>
+          <td style="border:1px solid #808080; color:#cec9c9;">&nbsp;{{ item.variables.pb_nom }}</td>
+          <td style="border:1px solid #808080; color:#cec9c9;">&nbsp;{{ item.variables.pb_cassette }}</td>
+          <td style="border:1px solid #808080; color:#cec9c9;">&nbsp;{{ item.variables.pb_fibre }}</td>
+          <td class="{{ 'squarre-' + item.variables.pb_color }}" style="border:1px solid #808080;color: #9fa4b7;padding-left:4px;"></td>
+          <td class="{{ 'squarre-' + item.variables.cb_color }}" style="border:1px solid #808080;color: #9fa4b7;padding-left:4px;"></td>
+          <td class="{{ 'squarre-' + item.variables.pto_color }}" style="border:1px solid #808080;color: #9fa4b7;padding-left:4px;"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="col-sm-12">
+    <h5 class="text-uppercase" style="margin-top: 10px; margin-bottom: 5px;"> Les étiquettes</h5>
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label style="color:#808080; padding: 2px;">CABLE DE BRANCHEMENT</label>
+        <input type="text" [(ngModel)]="item.variables.cb" class="form-control input-sm bg-dark br-success" style="color: #bfb2b2;" readonly>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label style="color:#808080; padding: 2px;">PRISE TERMINALE OPTIQUE</label>
+        <input type="text" [(ngModel)]="item.variables.pto" class="form-control input-sm bg-dark br-success" style="color: #bfb2b2;" readonly>
+      </div>
+    </div>
+    <div class="col-sm-4">
+      <div class="form-group">
+        <label style="color:#808080; padding: 2px;">JARRETIERE</label>
+        <input type="text" [(ngModel)]="item.variables.jarretiere" class="form-control input-sm bg-dark br-success" style="color: #bfb2b2;" readonly>
+      </div>
+    </div>
+  </div>
+  
+  <!-- FTTH Resource réseau End -->
+  <!-- LTE Technical Informations -->
+  <div class="panel panel-default" *ngIf="item.variables.technologie === 'LTE'">
+    <div class="panel-heading">
+      <h4 class="panel-title">
+        <a class="accordion-toggle accordion-toggle-styled collapsed" >
+          Facturation du compte
+        </a>
+      </h4>
+    </div>
+    <div class="collapse" class="panel-collapse">
+      <div class="panel-body">
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Crédit IN</label>
+              <input type="text" [(ngModel)]="item.variables.creditIN" class="form-control input-sm" readonly>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Profile IN</label>
+              <input type="text" [(ngModel)]="item.variables.profileIN" class="form-control input-sm" readonly>
+            </div>
+          </div>
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label class="control-label">Validité IN</label>
+              <input type="text" [(ngModel)]="item.variables.validiteIN" class="form-control input-sm" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- REQUIRED INFORMATION -->
+  <div class="row" *ngIf="item.variables.technologie !== 'FTTH'">
+    <fieldset>
+      <legend align="center">Tous les champs suivis du caractère astérisque&nbsp;
+        <i class="fa fa-asterisk" style="color:#e9573f"></i> sont obligatoires
+      </legend>
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label">Qualificatif niveau I</label>
+          <input type="text" [(ngModel)]="item.variables.qualificationN1" class="form-control input-sm" readonly>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="form-group">
+          <label class="control-label">Qualificatif niveau II</label>
+          <input type="text" [(ngModel)]="item.variables.qualificationN2" class="form-control input-sm" readonly>
+        </div>
+      </div>
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label">Date RDV client</label>
+          <input type="text" [(ngModel)]="item.variables.dateRDVClient" class="form-control input-sm" readonly>
+        </div>
+      </div>
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label">Condition de service &nbsp;
+            <span class="required" aria-required="true">*</span>
+          </label>
+          <select id="cndService" name="cndService" class="bs-select form-control input-sm" [(ngModel)]="item.variables.cndService" required>
+            <option></option>
+            <option value="intervention-terrain">Evoyer vers Responsable de zone intervention client</option>
+            <option value="maintenance-bl">Retour au responsable BL Fibre</option>
+            <option value="fin">Clôturer le dossier</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-sm-6" *ngIf="item.variables.cndService === 'fin'">
+        <div class="form-group">
+          <label class="control-label">Cause générale &nbsp;
+            <span class="required" aria-required="true">*</span>
+          </label>
+          <select name="causeGenerale" class="bs-select form-control input-sm" [(ngModel)]="item.causeGenerale" required>
+            <option></option>
+            <!-- <option *ngFor="let o of cg" [value]="o.libelle">{{ o.libelle }}</option> -->
+          </select>
+        </div>
+      </div>
+      <div class="col-sm-6" *ngIf="item.variables?.cndService === 'fin'">
+        <div class="form-group">
+          <label class="control-label">Cause spécifique &nbsp;
+            <span class="required" aria-required="true">*</span>
+          </label>
+          <select name="causeSpecifique" class="bs-select form-control input-sm" [(ngModel)]="item.causeSpecifique" required>
+            <option></option>
+            <!-- <option *ngFor="let o of cs" [value]="o.libelle">{{ o.libelle }}</option> -->
+          </select>
+        </div>
+      </div>
+      <div class="col-sm-12">
+        <div class="form-group">
+          <label class="control-label">Commentaire</label>
+          <!-- <textarea [(ngModel)]="item.commentaire" class="form-control input-sm" rows="4"></textarea> -->
+        </div>
+      </div>
+    </fieldset>
+  </div>
+    

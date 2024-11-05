@@ -134,21 +134,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
 
   /** create workcase activation */
   createWorkcaseActivation(): void {
-    Swal.fire({
-      title: 'Information',
-      html: "Vous êtes sur le point de créer un nouveau dossier <span class='text-primary'>d'activation</span>, voulez vous continuez ?",
-      icon: 'info',
-      showCancelButton: true,
-      reverseButtons: true,
-      confirmButtonColor: '#f16e00',
-      confirmButtonText: 'Continuer&nbsp;<i class="fas fa-arrow-right"></i>',
-      cancelButtonText: 'Annuler',
-    }).then((choice) => {
-      if (choice.value) {
         // create workcase
-        this.createWorkcaseInWorkflow(TypeCommande.ACTIVATION).then(
-          ([idDossier, idTache]) => {
-            //
             const modalRef = this._modalService.open(
               CreateWorkcaseActivationComponent,
               {
@@ -158,18 +144,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
                 scrollable: false,
               }
             );
-            modalRef.componentInstance.title = 'Nouvelle activation';
-            modalRef.componentInstance.idDossier = idDossier;
-            modalRef.componentInstance.idTache = idTache;
-            modalRef.result.then(
-              (result) => {},
-              (dismiss) => {}
-            );
-          }
-        );
       }
-    });
-  }
 
   /** create workcase Mnemonique */
   createWorkcaseMnemonique(): void {
