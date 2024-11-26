@@ -197,7 +197,7 @@ export class verificationNdComponent implements OnInit {
     //     this.removeAssignedNumber().then((res: any) => {
     //       this.submitTask('annuler').then((res: any) => {
     //         this._toastr.success('Dossier annulé avec succès !', 'Cancel');
-           
+
     //       });
     //     });
     //   }
@@ -214,7 +214,7 @@ export class verificationNdComponent implements OnInit {
     params.token = "vlXIODPQRtiHN1MOM8OR/eMdSrSJ4nm7+vkU2QNhjd/g2fn17GovGlxwT0kcWkawKn4D5M93J/QMAVY8v9sSG31FGsKkhhjk9bZDM3oKWCk=";
     params.tag = "generic";
     params.operation = "searchBscs";
-    
+
     if (this._commonUtilities.isNullOrEmptyValue(this.$item.nd)) {
       params.nd = this.$item.nd ;
       console.log('Submit 2',this.$item)
@@ -225,7 +225,7 @@ export class verificationNdComponent implements OnInit {
     //console.log('ND:',this.step1Form.value)
     //params.nd = this.step1Form.get('nd');
     //console.log('Submit 3 ',params.nd)
-    this._apiMflow.getInfoClient({ 
+    this._apiMflow.getInfoClient({
       token :params.token,
       nd: params.nd,
       tag :params.tag ,
@@ -237,14 +237,14 @@ export class verificationNdComponent implements OnInit {
         } else if (!response.hasError) {
           if (this._commonUtilities.arrayContainItems(response.parameters.parameter)) {
             this.qt = this._commonUtilities.convertArrayToObject(response.parameters.parameter);
-            
+
             if (this.qt.technologie === "FTTH") {
               this.qtKeys = Object.keys(this.qt);
-              
+
               if (this.qt.technologie === "WiMax") {
                 this.qt.technologie = "LTE";
               }
-              
+
               // this.getInfoClientInBDRessource(this.qt.nd).then(() => {
               //   this.isLoading = false;
               //   this.qt1 = this.qt;
@@ -290,7 +290,7 @@ export class verificationNdComponent implements OnInit {
       takeAll: true
     };
   this._apiMflow.getInfoTechniqueFTTH({ data : { nd : params.data.nd}}).subscribe(
-    (response:any) => {  
+    (response:any) => {
     if (!response.hasError && this._commonUtilities.transResponse(response))
        {
             if(response.status.code === "800") this.qt = Object.assign({}, response, this.qt);
@@ -321,7 +321,7 @@ export class verificationNdComponent implements OnInit {
 submit(): void {
   // Initialiser les valeurs avant de faire la recherche
   this.isLoading = true;
-  this.qt = null; 
+  this.qt = null;
   this.listDercoEnCours = [];
   this.listEquipementImp = [];
   this.respOne = [];
@@ -449,7 +449,7 @@ submit(): void {
     }
   }
 
-  
+
 
   /** Document dropzone definition */
   addDocument(event : any): void {
@@ -593,28 +593,28 @@ let params : any ={};
     params.showLoader = false;
     params.taskItem.etatWorkcase = '';
     params.taskItem.nombreItem = 10;
-  
+
     // Calcul des dates de début et de fin
     const beginDate = new Date();
     const endDate = new Date(beginDate.getFullYear() + 1, beginDate.getMonth() - 11, beginDate.getDate());
-    
+
     // Utilisation de la méthode `toLocaleDateString` pour formater la date en 'DD/MM/YYYY'
     params.taskItem.dateDebut = beginDate.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
     params.taskItem.dateFin = endDate.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  
+
     params.taskItem.variables.nd = value;
-  
+
     // Appel du service pour récupérer les données
     this._apiEngine.searchWorkcase(params).subscribe(
       (response: any) => {
         if (!response.hasError && !response.hasCustomError) {
           // Utilisation de la méthode `structuredClone` pour cloner les données
           this.$historyData = structuredClone(response.listTaskItem);
-          
+
           if (!this._commonUtilities.isNullOrEmptyValue(this.$historyData)) {
             this.showHistory = true;
           }
-  
+
           // Chargement des informations qualificatives
           this.loadInfoQualificatif();
         }
@@ -658,7 +658,7 @@ let params : any ={};
       }
     );
   }
-  
+
   // Méthode pour récupérer les informations techniques FTTH
   loadInfoTechniqueFtth(value: string) {
     const params: any = {
@@ -672,7 +672,7 @@ let params : any ={};
       (response: any) => {
         if (!response.hasError && this._commonUtilities.transResponse(response)) {
           if (response.status.code === '800') {
-            this.qt = { ...this.qt, ...response }; 
+            this.qt = { ...this.qt, ...response };
           }
         } else {
           Swal.fire({
@@ -693,14 +693,14 @@ let params : any ={};
 // Get info Technique ADSL
 loadInfoTechniqueAdsl(): void {
   const gaiaParams: any = {};
-  gaiaParams.nd = this.$item.nd; 
+  gaiaParams.nd = this.$item.nd;
 
   this._apiMflow.getInfoTechniqueGAIA({ request: gaiaParams })
     .subscribe(
       (response: any) => {
         if (response) {
           if (this._commonUtilities.transResponse(response)) {
-            this.qt = { ...response, ...this.qt }; 
+            this.qt = { ...response, ...this.qt };
           } else {
             Swal.fire({
               title: 'Information',
@@ -769,7 +769,7 @@ loadInfoQualificatif2(value: any) {
 
 // Méthode pour ouvrir la modal de création de réclamation
 CreateReclamation(): void {
-  const modalRef = this.modalService.open(CreateReclamationComponent, 
+  const modalRef = this.modalService.open(CreateReclamationComponent,
     {
     centered: true,
     backdrop: 'static',
@@ -794,5 +794,5 @@ dropdowAction(){
   console.log("dropdown")
   this.btnAction =!this.btnAction;
 }
- 
+
 }

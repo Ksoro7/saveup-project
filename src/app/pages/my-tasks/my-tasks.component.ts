@@ -144,7 +144,7 @@ export class MyTasksComponent implements OnInit {
         isHref: false,
         customClass : 'text-center'
       },
-     
+
       {
         libelle: 'Nom Client',
         key: 'variables.nomClient',
@@ -250,22 +250,29 @@ export class MyTasksComponent implements OnInit {
   /** variable de corbeille */
   variablesDef: { [key: string]: any }[] = [
     {
-      key: 'nom',
+      key: 'nomClient',
       label: 'Client',
       icon: 'none',
       align: 'left',
       class: 'col-sm-12',
     },
+    /*{
+      key: 'technologie',
+      label: 'Techno',
+      icon: 'none',
+      align: 'right',
+      class: 'col-sm-6',
+    },*/
     {
-      key: 'compteClient',
-      label: 'Compte client',
+      key: 'loginClient',
+      label: 'Login',
       icon: 'none',
       align: 'left',
       class: 'col-sm-6',
     },
     {
-      key: 'typeCommande',
-      label: 'Type demande',
+      key: 'nd',
+      label: 'ND',
       icon: 'none',
       align: 'right',
       class: 'col-sm-6',
@@ -354,7 +361,7 @@ export class MyTasksComponent implements OnInit {
     // recharge page mytask
     this._router.navigateByUrl('', { skipLocationChange: true }).then(() => {
       this._router.navigate(['mytasks']);
-    }) 
+    })
     // this._router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
     // })
   }
@@ -411,10 +418,10 @@ export class MyTasksComponent implements OnInit {
    this.modalRef.componentInstance.componentRef = SaisieCommercialeComponent;
    this.modalRef.result.then(
      (result) => {
-      
+
      },
      (dismiss) => {
-      
+
      }
    );
   }*/

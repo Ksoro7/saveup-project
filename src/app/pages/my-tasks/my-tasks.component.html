@@ -64,7 +64,7 @@
 
                   <!-- <span *ngIf="task.delai !== '3'" [ngClass]="{'badge-danger': task.delai === '0','badge-warning': task.delai === '1',
                     'badge-success': task.delai === '2'}" class="badge badge-pill" style="margin: 0 5px;"> <b>{{
-                      task.passDelai[0] }} h</b> 
+                      task.passDelai[0] }} h</b>
                       <span *ngIf="task.delai[1] !== 'null'">
                       ({{ task.delai[1] }} restant)
                     </span>
@@ -88,8 +88,10 @@
                 </div>
               </div>
               <div class="col-sm-3 pb-2 px-0 text-right">
-                <span class="type-pill"
-                  [ngClass]="{'blue': task.variables.typeCommande === 'portabilite', 'green' : task.variables.typeCommande === 'decouverte', 'purple' : (task.variables.typeCommande === 'activation' || task.variables.typeCommande === 'integration') }">{{task.variables.typeCommande}}</span>
+                <!--<span class="type-pill"
+                  [ngClass]="{'blue': task.variables.typeCommande === 'portabilite', 'green' : task.variables.typeCommande === 'decouverte', 'purple' : (task.variables.typeCommande === 'activation' || task.variables.typeCommande === 'integration') }">{{task.variables.typeCommande}}</span>-->
+                  <span class="type-pill"
+                  [ngClass]="{'blue': task.variables.delai=== '48h'}">{{task.variables.delai}}</span>
               </div>
               <!-- end dynamic data -->
               <div class="col-sm-8 pl-0" align="left">
