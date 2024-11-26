@@ -101,7 +101,7 @@ const routes: Routes = [
         component: SmcComponent
       },
       {
-        path: 'smc-fixe-niveau2',
+        path: 'smc-fixe-niveau-2',
         component: SmcFixeNiveau2Component
       },
       {
@@ -109,7 +109,7 @@ const routes: Routes = [
         component:AccueilDoComponent
       },
       {
-        path: 'assistance-cea',
+        path: 'cea',
         component: AssistanceCeaComponent
       },
       {

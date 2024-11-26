@@ -27,8 +27,10 @@ export class BoReclamationB2bComponent implements OnInit {
  documents: Document[] = [];
  $item: any = {};
  private detailsTaskSubject = new Subject<any>();
-
+ 
  constructor(
+   private _router:Router,
+   private _toastr:ToastrService,
    private commonUtilities: CommonUtilitiesService,
    private dto: DtoServicesService,
    private route: ActivatedRoute,
@@ -42,17 +44,17 @@ export class BoReclamationB2bComponent implements OnInit {
    //   this.$item = data.task;
    // });
  }
-
+ 
  // Récupérer le libellé de la tâche
  $getTaskLabel(step: string): string {
    return this.dto.GetLabelTask(step);
  }
-
+ 
  // Aller à la corbeille
- $goToCorbeille(param?: string): void {
-   this.detailsTaskSubject.next({ action: 'refresh-list-my-tasks', param });
- }
-
+ // $goToCorbeille(param?: string): void {
+ //   this.detailsTaskSubject.next({ action: 'refresh-list-my-tasks', param });
+ // }
+ 
  // Soumettre
  $submit($item: any): void {
    Swal.fire({
@@ -67,21 +69,24 @@ export class BoReclamationB2bComponent implements OnInit {
      if (result.isConfirmed) {
        let params : any ={};
        //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche validée avec succès', true );
-
+ 
        if (!this.commonUtilities.isNullOrEmptyValue($item.resolu)) {
          $item.variables.resolu = $item.resolu.value;
        }
-
+ 
        params.taskItem = { ...$item };
        params.commentaire = new this.dto.Commentaire();
        params.commentaire.title = this.$getTaskLabel($item.etape);
        params.commentaire.content = $item.commentaire;
-
-       this.apiEngine.submitTask({'taskItem':params.taskItem, 'commentaire':params.commentaire}).subscribe(
+ 
+       this.apiEngine.submitTask({
+         'taskItem':params.taskItem, 
+         'commentaire':params.commentaire}).subscribe(
          (response: any) => {
            if (!response.hasError && !response.hasCustomError) {
-             this.$goToCorbeille();
+             this._router.navigate([`mytasks`]);
            }
+           this._toastr.success('Tâche validée avec succès !');
          },
          (error: any) => {
            console.error('Erreur lors de la soumission', error);
@@ -90,7 +95,7 @@ export class BoReclamationB2bComponent implements OnInit {
      }
    });
  }
-
+ 
  // Libérer
  $unlock($item: any): void {
    Swal.fire({
@@ -109,8 +114,9 @@ export class BoReclamationB2bComponent implements OnInit {
        this.apiEngine.unlockTask({ request: params }).subscribe(
          (response: any) => {
            if (!response.hasError && !response.hasCustomError) {
-             this.$goToCorbeille();
+             this._router.navigate([`mytasks`], {});
            }
+           this._toastr.success('Tâche validée avec succès !');
          },
          (error: any) => {
            console.error('Erreur lors du déverrouillage', error);
@@ -119,36 +125,41 @@ export class BoReclamationB2bComponent implements OnInit {
      }
    });
  }
-
+ 
  // Sauvegarder
  $save($item: any): void {
    let params :any={};
-//const params = new this.commonUtilities.RequestSw( 0, 0,false,null,null,true,null,'Tâche sauvegardée avec succès',true);
-
+ //const params = new this.commonUtilities.RequestSw( 0, 0,false,null,null,true,null,'Tâche sauvegardée avec succès',true);
+ 
    params.taskItem = { ...$item };
    params.commentaire = new this.dto.Commentaire();
    params.commentaire.title = this.$getTaskLabel($item.etape);
    params.commentaire.content = $item.commentaire;
-
+ 
    this.apiEngine.saveTask({ request: params }).subscribe(
      (response: any) => {
        if (!response.hasError && !response.hasCustomError) {
-         this.$goToCorbeille('save');
-       }
+         this._router
+         .navigateByUrl('/', { skipLocationChange: true })
+         .then(() => {
+           this._router.navigate([`mytasks`], {});
+         });    }
+         this._toastr.success('Tâche validée avec succès !');
+ 
      },
      (error: any) => {
        console.error('Erreur lors de la sauvegarde', error);
      }
    );
  }
-
+ 
  ngOnInit(): void {
    // const itemParam = this.route.snapshot.paramMap.get('item');
    // console.log('ITEM',itemParam)
    // if (itemParam) {
    //   this.$item = JSON.parse(itemParam);
    //   this.$item.variables.cndService = null;
-   //   this.$item.listeResolu = this.commonUtilities.statutResolu();
+   this.$item.listeResolu = this.commonUtilities.statutResolu();
    // }
  }
 }

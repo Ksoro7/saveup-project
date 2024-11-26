@@ -293,9 +293,10 @@
               <label class="control-label">Statut de la réclamation
               </label>
               <span class="required" aria-required="true">*</span>
-              <select id="$item.$selected"
-                ng-options="item as item.value for item in $item.listeResolu track by item.key"
-                [(ngModel)]="$item.resolu" class="form-control input-sm" required></select>
+              <select id="$item.$selected" 
+              [(ngModel)]="$item.resolu" class="form-control input-sm" required> 
+              <option value="item.value" *ngFor="let item of $item.listeResolu ">{{item.key}}</option>
+            </select>
             </div>
           </div>
           <div class="col-sm-12">

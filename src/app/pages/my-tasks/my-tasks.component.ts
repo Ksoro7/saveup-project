@@ -19,13 +19,13 @@ import Swal from 'sweetalert2';
 })
 export class MyTasksComponent implements OnInit {
   viewModeClassic: any;
+  isSubmit : any;
   selectedTask: TaskItem | null = null;
   modalRef: any;
   tasksList: TaskItem[] = [] as any;
   rawTaskList: TaskItem[] = [] as any;
   isLoading: boolean = false;
   idDossierFilter: any = null;
-
   typeClass: string = '';
   myObject:  { [key: string] : any} = CORBEILLE_DISPLAY_NAME;
   constructor(
@@ -244,6 +244,7 @@ export class MyTasksComponent implements OnInit {
       this.viewModeClassic = true;
       this.showDetailsTask(_item);
     },
+
   };
 
   /** variable de corbeille */
@@ -273,7 +274,6 @@ export class MyTasksComponent implements OnInit {
 
   ngOnInit() {
     this.getCountTaskOffer();
-    this.countNumeroDisponible();
     this.taskTableDefinition.loadItem();
   }
 
@@ -392,34 +392,9 @@ export class MyTasksComponent implements OnInit {
       }
     );
   }
-
-
-  /** Get nombre de numero disponible */
-  countNumeroDisponible(): void {
-    const params = {
-      user: '1',
-      isSimpleLoading: true,
-      data: {
-        status: '1',
-      },
-    };
-
-    this._apiMFlow.countNumero(params).subscribe(
-      (response) => {
-        if (response && !response.hasError && !response.hasCustomError) {
-          this._headerCounter.setCountNumeroDisponible(response.count);
-        } else {
-          this._toastr.error(
-            response.message ? response.message : '',
-            'Erreur de récupération de la disponibilité des numéros !'
-          );
-        }
-      },
-      (error) => {
-        this._toastr.error(error + 'Problême de communication');
-      }
-    );
-  }
+  goToCorbeille(){
+    this.isSubmit.emit()
+    }
 
   /** NOT USED : Open corbeille in modal */
   /*
