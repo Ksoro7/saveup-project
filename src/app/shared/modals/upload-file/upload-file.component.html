@@ -1,0 +1,29 @@
+<div class="modal-header">
+    <h4 class="modal-title">&nbsp;<i class="icon-paper-clip"></i>&nbsp;Joindre un document</h4>
+  </div>
+  <div class="modal-body">
+    <form name="frmSearchWorkcase">
+      <div class="row">
+        <section class="panel" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+          <div class="panel-body" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+            <!-- corps de votre formulaire -->
+            <div class="row">
+              <!-- <div class="col-sm-12"> -->
+                <!-- <advanced-dropzone
+                 [add-file]="dropzoneConfig.addFile(file, data)" 
+                 [remove-file]="dropzoneConfig.removeFile(file)" 
+                 [max-files]="dropzoneConfig.maxFiles" 
+                 [id-dropzone]="dropzoneConfig.id">
+                </advanced-dropzone>
+              </div> -->
+            </div>
+            <!-- fin corps de votre formulaire -->
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default default  pull-left" (click)="cancel()">Annuler</button>
+        <button type="button" class="btn btn-dark dark" (click)="attachFile(item)">Enregistrer</button>
+      </div>
+    </form>
+  </div>

@@ -1,1 +1,42 @@
-<p>spe-messagerie-test works!</p>
+<div class="modal-header">
+    <h4 class="modal-title">&nbsp;
+      <i class="icon-doc"></i>&nbsp; Test compte POP</h4>
+  </div>
+  <div class="modal-body">
+    <form name="frmAssistanceTechniqueMessagerieTest" class="form-horizontal" role="form" (ngSubmit)="submit($item)">
+      <div class="portlet-body form">
+        <section class="panel" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+          <div class="panel-body" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+            <!-- BEGIN MAIN CONTENT -->
+            <div class="form-body">
+              <!-- BEGIN FORM-->
+              <!-- required information-->
+              <div class="form-group">
+                <label class="col-sm-3 control-label">Login Email</label>
+                <div class="col-sm-9">
+                  <input type="text" [(ngModel)]="$item.numeroMobile" name="numeroMobile" 
+                         class="form-control input-sm" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">Password &nbsp;
+                  <span class="required" aria-required="true">*</span>
+                </label>
+                <div class="col-sm-9">
+                  <input type="password" [(ngModel)]="$item.libelle" name="libelle" 
+                         class="form-control input-sm" required>
+                </div>
+              </div>
+              <!-- END FORM-->
+            </div>
+            <!-- fin corps de votre formulaire -->
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default default pull-left" (click)="cancel()">Fermer</button>
+        <button type="submit" class="btn dark">Tester POP</button>
+      </div>
+    </form>
+  </div>
+  

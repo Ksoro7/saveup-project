@@ -7,7 +7,6 @@ import { NgSelectModule } from '@ng-select/ng-select';
 // import { NgxMaskModule } from 'ngx-mask';
 import { MASK_GLOBAL_CONFIG } from '../shared/app-models';
 import { SharedModule } from '../shared/shared.module';
-import { AscomCorrectionComponent } from './ascom-correction/ascom-correction.component';
 import { BoFacturationComponent} from './bo-facturation/bo-facturation.component';
 import { BoReclamationB2bComponent } from './bo-reclamation-b2b/bo-reclamation-b2b.component';
 import { BoHomologationComponent } from './bo-homologation/bo-homologation.component';
@@ -47,7 +46,6 @@ import {MatExpansionModule} from '@angular/material/expansion'
 @NgModule({
   declarations: [
     CorbeilleComponent,
-    AscomCorrectionComponent,
     AccueilDoComponent,
     AssistanceCeaComponent,
     AssistanceCoachNumeriqueComponent,

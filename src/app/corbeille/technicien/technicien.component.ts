@@ -3,10 +3,10 @@ import { ActivatedRoute } from '@angular/router';
 import { faComment } from '@fortawesome/free-solid-svg-icons';
 import { DtoServicesService } from 'src/app/shared/services/dto.service';
 import { SecurityService } from 'src/app/shared/services/security.service';
-import { InfoTechniqueService } from 'src/app/shared/services/info-technique.service';
 import Swal from 'sweetalert2';
 import { CommonUtilitiesService } from 'src/app/shared/services/common-utilities.service';
 import { ApiEngineServices, ApiMFlowService } from 'src/app/shared/services/rest-api.service';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-technicien',
@@ -14,263 +14,133 @@ import { ApiEngineServices, ApiMFlowService } from 'src/app/shared/services/rest
   styleUrls: ['./technicien.component.scss']
 })
 export class TechnicienComponent implements OnInit {
-  public item: any;
-  public $begin: boolean = false;
-  public cg: any[] = [];
-  public cs: any[] = [];
-
+  //
+  
+  documents: Document[] = [];
+  $item: any = {};
+  private detailsTaskSubject = new Subject<any>();
+ 
   constructor(
     private commonUtilities: CommonUtilitiesService,
     private dto: DtoServicesService,
-    private moduleServiceWeb: ApiEngineServices,
     private route: ActivatedRoute,
-    private security: SecurityService,
-    private apiMflow: ApiMFlowService,
+    private apiEngine:ApiEngineServices
   ) {
-    // Réception des paramètres
-    this.route.params.subscribe(params => {
-      this.item = JSON.parse(params['item']);
-      this.item.variables.cndService = null;
-    });
+    /** Get task from history or corbeille services  */
+    this.$item = history.state.data ? history.state.data.task : [];
+    console.log('ITEM',this.$item)
+    // Recevoir les données de l'événement 'details-task'
+    // this.detailsTaskSubject.subscribe((data:any) => {
+    //   this.$item = data.task;
+    // });
   }
-
-  ngOnInit(): void {
-    this.item.listeResolu = this.commonUtilities.statutResolu();
-    if (this.item.variables.technologie !== 'LTE') {
-      this.loadCauseGenerale();
-    }
-    if (this.item.variables.technologie === 'FTTH') {
-      this.loadRessourcesFibreClient();
-    }
-  }
-
-  // Obtenir l'étiquette de la tâche
-  private getTaskLabel(step: any): string {
+ 
+  // Récupérer le libellé de la tâche
+  $getTaskLabel(step: string): string {
     return this.dto.GetLabelTask(step);
   }
-
+ 
   // Aller à la corbeille
-  private goToCorbeille(param?: any): void {
-    // Logique pour aller à la corbeille (broadcast)
+  $goToCorbeille(param?: string): void {
+    this.detailsTaskSubject.next({ action: 'refresh-list-my-tasks', param });
   }
-
-  public startIntervention(): void {
-    this.$begin = true;
-    this.updateStateRdv(6);
-  }
-
-  private updateStateRdv(actionValue: number): void {
-    const params = {
-      user: '1',
-      datas: [
-        {
-          id: this.item.variables.idGestionRdv,
-          rdvStatusId: actionValue
-        }
-      ]
-    };
-
-    this.apiMflow.updateTracking( { request: params }).subscribe
-    ((response:any) => {
-        if (!response) {
-          Swal.fire({
-            title: 'Information',
-            text: 'Échec de la mise à jour du suivi',
-            icon: 'info',
-            allowOutsideClick: false
-          });
-        }
-      },
-      (error:any) => {}
-    );
-  }
-
-  // Charger Cause Générale
-  private loadCauseGenerale(): void {
-    const params = { tag: 'tech' };
-
-    this.apiMflow.listCausesGles2(
-      { request: params }).subscribe 
-      ((response:any) => {
-        if (response && this.commonUtilities.transResponse(response)) {
-          this.cg = JSON.parse(JSON.stringify(response));
-        } else {
-          Swal.fire({
-            title: 'Information',
-       text: "Échec du chargement de la cause générale",
-            icon: 'info',
-            allowOutsideClick: false
-          });
-        }
-      },
-      (error:any) => {}
-    );
-  }
-
-  // Charger Cause Spécifique
-  private loadCauseSpecifique(libelle: any): void {
-    const params: any = { causeGeneral: libelle.id };
-
-    switch (this.item.variables.technologie) {
-      case 'ADSL':
-        params.workflow = 'sav-adsl';
-        break;
-      case 'FTTH':
-        params.workflow = 'sav-ftth';
-        break;
-      case 'WiMax':
-        params.tag = 'wimax.sav';
-        break;
-      default:
-        break;
-    }
-
-    this.apiMflow.listCausesSpecifiques(
-      { request: params }).subscribe
-      ((response:any) => {
-        if (response && this.commonUtilities.transResponse(response)) {
-          this.cs = JSON.parse(JSON.stringify(response));
-        } else {
-          Swal.fire({
-            title: 'Information',
-            text: "Échec du chargement de la cause spécifique",
-            icon: 'info',
-            allowOutsideClick: false
-          });
-        }
-      },
-      (error:any) => {}
-    );
-  }
-
+ 
   // Soumettre
-  public submit(item: any): void {
+  $submit($item: any): void {
     Swal.fire({
       title: 'Confirmation',
-      text: "Voulez-vous exécuter cette condition de service ?",
+      text: 'Voulez-vous exécuter cette condition de service ?',
       icon: 'info',
       showCancelButton: true,
       confirmButtonText: 'Oui',
       cancelButtonText: 'Non',
       allowOutsideClick: false
-    }).then(result => {
+    }).then((result) => {
       if (result.isConfirmed) {
-        let params : any = {};
-        //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, "Tâche validée avec succès", true);
-        if (!this.commonUtilities.isNullOrEmptyValue(item.resolu)) {
-          item.variables.resolu = item.resolu.value;
+        let params : any ={};
+        //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche validée avec succès', true );
+ 
+        if (!this.commonUtilities.isNullOrEmptyValue($item.resolu)) {
+          $item.variables.resolu = $item.resolu.value;
         }
-
-        params.taskItem = JSON.parse(JSON.stringify(item));
+ 
+        params.taskItem = { ...$item };
         params.commentaire = new this.dto.Commentaire();
-        params.commentaire.title = this.getTaskLabel(item.etape);
-        params.commentaire.content = item.commentaire;
-
-        this.moduleServiceWeb.submitTask({ request: params }).subscribe(
-          (response :any)=> {
+        params.commentaire.title = this.$getTaskLabel($item.etape);
+        params.commentaire.content = $item.commentaire;
+ 
+        this.apiEngine.submitTask({'taskItem':params.taskItem, 'commentaire':params.commentaire}).subscribe(
+          (response: any) => {
             if (!response.hasError && !response.hasCustomError) {
-              this.goToCorbeille();
+              this.$goToCorbeille();
             }
           },
-          (error :any) => {}
+          (error: any) => {
+            console.error('Erreur lors de la soumission', error);
+          }
         );
       }
     });
   }
-
-  // Déverrouiller
-  public unlock(item: any): void {
+ 
+  // Libérer
+  $unlock($item: any): void {
     Swal.fire({
       title: 'Confirmation',
-      text: "Voulez-vous libérer cette tâche ?",
+      text: 'Voulez-vous libérer cette tâche ?',
       icon: 'info',
       showCancelButton: true,
       confirmButtonText: 'Oui',
       cancelButtonText: 'Non',
       allowOutsideClick: false
-    }).then(result => {
+    }).then((result) => {
       if (result.isConfirmed) {
-        let params : any = {};
-        //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, "Tâche libérée avec succès", true);
-        params.taskItem = JSON.parse(JSON.stringify(item));
-
-        this.moduleServiceWeb.unlockTask({ request: params }).subscribe(
-          (response :any)=> {
+        let params : any ={};
+        //const params = new this.commonUtilities.RequestSw(0,0,false,null,null,true,null,'Tâche libérée avec succès',true );
+        params.taskItem = { ...$item };
+        this.apiEngine.unlockTask({ request: params }).subscribe(
+          (response: any) => {
             if (!response.hasError && !response.hasCustomError) {
-              this.goToCorbeille();
+              this.$goToCorbeille();
             }
           },
-          (error :any)=> {}
+          (error: any) => {
+            console.error('Erreur lors du déverrouillage', error);
+          }
         );
       }
     });
   }
-
+ 
   // Sauvegarder
-  public save(item: any): void {
-    let params : any = {};
-    //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, "Tâche sauvegardée avec succès", true);
-    params.taskItem = JSON.parse(JSON.stringify(item));
+  $save($item: any): void {
+    let params :any={};
+ //const params = new this.commonUtilities.RequestSw( 0, 0,false,null,null,true,null,'Tâche sauvegardée avec succès',true);
+ 
+    params.taskItem = { ...$item };
     params.commentaire = new this.dto.Commentaire();
-    params.commentaire.title = this.getTaskLabel(item.etape);
-    params.commentaire.content = item.commentaire;
-
-    this.moduleServiceWeb.saveTask({ request: params }).subscribe(
-      (response:any) => {
+    params.commentaire.title = this.$getTaskLabel($item.etape);
+    params.commentaire.content = $item.commentaire;
+ 
+    this.apiEngine.saveTask({ request: params }).subscribe(
+      (response: any) => {
         if (!response.hasError && !response.hasCustomError) {
-          this.updateStateRdv(7);
-          this.goToCorbeille("save");
+          this.$goToCorbeille('save');
         }
       },
-      (error:any) => {}
+      (error: any) => {
+        console.error('Erreur lors de la sauvegarde', error);
+      }
     );
   }
-
-  // Charger les ressources fibre client
-  private loadRessourcesFibreClient(): void {
-    const params = {
-      data: {
-        nd: this.item.variables.nd
-      },
-      takeAll: true
-    };
-
-    this.apiMflow.getInfoTechniqueFTTH(
-      { request: params }).subscribe
-      ((response:any) => {
-        if (!response.hasError) {
-          const ressources = JSON.parse(JSON.stringify(response.jointExternItems[0]));
-          this.item.variables.pd_nom = ressources.sro;
-          this.item.variables.pd_nom_tiroir = ressources.tiroirTransport;
-          this.item.variables.plotTransport = ressources.transportPlot;
-          this.item.variables.pd_typ = ressources.typeSro;
-          this.item.variables.objectName = ressources.port;
-
-          this.item.variables.cb = ressources.cbNom;
-          this.item.variables.cb_color = ressources.cbColorLib;
-          this.item.variables.pb_color = ressources.couleurBrin;
-          this.item.variables.jarretiere = ressources.jarretiere;
-          this.item.variables.pb_cassette = ressources.pbCassette;
-          this.item.variables.pb_fibre = ressources.brin.toString();
-          this.item.variables.pb_nom = ressources.pb;
-          this.item.variables.pd_nom_tiroir = ressources.distribution;
-          this.item.variables.plotressources = ressources.distributionPlot;
-          this.item.variables.pto = ressources.ptoNom;
-          this.item.variables.pto_color = ressources.ptoColorLib;
-          this.item.variables.site = ressources.siteDistribution;
-
-          // loadDistributionClient(); // Ajoutez ici la logique si nécessaire
-        }
-      },
-      (error:any) => {}
-    );
-  }
-
-  // Observateurs
-  ngOnChanges() {
-    if (this.item.causeGenerale) {
-      this.item.variables.causeGenerale = this.item.causeGenerale.libelle;
-      this.loadCauseSpecifique(this.item.causeGenerale);
-    }
+ 
+  ngOnInit(): void {
+    // const itemParam = this.route.snapshot.paramMap.get('item');
+    // console.log('ITEM',itemParam)
+    // if (itemParam) {
+    //   this.$item = JSON.parse(itemParam);
+    //   this.$item.variables.cndService = null;
+    //   this.$item.listeResolu = this.commonUtilities.statutResolu();
+    // }
   }
 }

@@ -1,249 +1,308 @@
-<!-- INFOS DOSSIERS -->
-<div class="infos-dossier">
 
-  <!-- attribution plage indicator -->
-  <div class="progress-indicator-wrapper mb-2" [class.ongoing]="statutPlageNumero == 'en cours..'"
-    [class.finished]="statutPlageNumero == 'terminé'" *ngIf="task.variables?.isPlageTraitement">
-    <div class="text-wrapper">
-      <p>Etat d'avancement de traitement plage SIM : {{statutPlageNumero}}</p>
-      <button class="btn btn-outline-dark btn-sm" type="button" (click)="downloadNumero()"
-        [disabled]="statutPlageNumero !== 'terminé'"><i class="fas fa-download"></i>&nbsp;Télécharger numéros</button>
-    </div>
-    <div class="progress" style="height: 1.2rem;">
-      <div class="progress-bar progress-bar-striped bg-secondary" *ngIf="statutPlageNumero == 'en attente'"
-        style="width: 10%"></div>
-      <div class="progress-bar progress-bar-striped progress-bar-animated" *ngIf="statutPlageNumero == 'en cours..'"
-        style="width: 75%"></div>
-      <div class="progress-bar progress-bar-striped bg-success" *ngIf="statutPlageNumero == 'terminé'"
-        style="width: 100%"></div>
-    </div>
-  </div>
-
+<div class="form-body">
+  <!-- BEGIN ACCORDION PORTLET-->
   <ngb-accordion [closeOthers]="false">
     <!-- Informations relatives au client -->
     <ngb-panel id="tab-1" title="Informations relatives au client">
       <ng-template ngbPanelContent>
         <div class="row">
-          <div class="col-md-12">
-            <div class="form-group">
-              <label class="control-label">Raison sociale</label>
-              <input type="text" class="form-control" [ngModel]="task.variables?.nom" readonly />
-            </div>
-          </div>
-          <ng-container *ngIf="task.variables?.typeCommande != 'decouverte' ">
-            <div class="col-md-3">
-              <div class="form-group">
-                <label class="control-label">Type de client</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.typeClient" readonly />
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">
+                    <b>Nom & Prénom(s)</b>
+                  </label>
+                  <input type="text" [(ngModel)]="$item.variables.nomClient" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
               </div>
-            </div>
-            <div class="col-md-3">
-              <div class="form-group">
-                <label class="control-label">Compte client</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.compteClient" readonly />
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="control-label">Email</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.email" readonly />
-              </div>
-            </div>
-          </ng-container>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label class="control-label">Nom et prénoms (du correspondant)</label>
-              <input type="text" class="form-control" [ngModel]="task.variables?.interlocuteur" readonly />
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label class="control-label">Contact mobile (du correspondant)</label>
-              <input type="text" class="form-control" [ngModel]="task.variables?.mobileClient" readonly />
-            </div>
-          </div>
-
-          <ng-container *ngIf="task.variables?.typeCommande == 'decouverte' ">
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="control-label">Secteur d'activité</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.secteurActivite" readonly />
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="control-label">Effectif des employés</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.effectifEmployer" readonly />
-              </div>
-            </div>
-          </ng-container>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">
+                    <b>Contact du client</b>
+                  </label>
+                  <input type="text" [(ngModel)]="$item.variables.telephone1" class="form-control input-sm" formatted-contact
+                    readonly>
+                </div>
         </div>
+        <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Categorie</label>
+                  <input type="text" [(ngModel)]="$item.variables.categorie" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="col-sm-12">
+                    <div class="form-group">
+                      <label class="control-label">
+                        <b>Adresse / Ville</b>
+                      </label>
+                      <textarea [(ngModel)]="$item.variables.ville" rows="8" class="form-control input-sm" upper-case
+                        readonly></textarea>
+                    </div>
+            </div>
+          </div>
+        </div>
+      </div>
       </ng-template>
     </ngb-panel>
-    <!-- Informations relatives à la demande  -->
-    <ngb-panel id="tab-2" title="Informations relatives à la demande">
-      <ng-template ngbPanelContent>
-        <div class="row">
-
-          <ng-container *ngIf="task.variables?.typeCommande != 'decouverte' ">
-            <div class="col-md-3">
-              <div class="form-group">
-                <label class="control-label">Type de demande</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.typeCommande" readonly />
+      <!--Client Account Informations -->
+      <ngb-panel id="tab-2" title="Informations du compte du client">
+        <ng-template ngbPanelContent>
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="form-group">
+                  <label class="control-label">Offre</label>
+                  <input type="text" [(ngModel)]="$item.variables.offre" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
               </div>
-            </div>
-            <div class="col-md-3">
-              <div class="form-group">
-                <label class="control-label">Priorité</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.priorite" readonly />
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">ND</label>
+                  <input type="text" [(ngModel)]="$item.variables.nd" class="form-control input-sm" 
+                  formatted-contact upper-case readonly>
+                </div>
               </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="control-label">Commercial en charge</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.commercial" readonly />
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Login</label>
+                  <input type="text" [(ngModel)]="$item.variables.loginClient" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
               </div>
-            </div>
-          </ng-container>
-
-          <ng-container
-            *ngIf="task.variables?.typeCommande != 'courrier' && task.variables?.typeCommande != 'decouverte' ">
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="control-label">Plan tarifaire</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.planTarifaire" readonly />
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Débit</label>
+                  <input type="text" [(ngModel)]="$item.variables.debit" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
               </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="control-label">Formule</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.formule" readonly />
-              </div>
-            </div>
-          </ng-container>
-          <ng-container *ngIf="task.variables?.typeCommande == 'courrier'">
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="control-label">Type de courrier</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.typeCourrier" readonly />
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-group">
-                <label class="control-label">Nombre de numéro</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.nbreNumeroPorter" readonly />
-              </div>
-            </div>
-            <div class="col-md-12">
-              <div class="form-group">
-                <label class="control-label">Objet du courrier</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.objetCourrier" readonly />
-              </div>
-            </div>
-          </ng-container>
-
-          <ng-container *ngIf="task.variables?.typeCommande == 'decouverte'">
-            <div class="col-md-12">
-              <div class="form-group">
-                <label class="control-label">Type de demande</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.typeCommande" readonly />
-              </div>
-            </div>
-
-            <div class="col-md-4">
-              <div class="form-group">
-                <label class="control-label">Opérateur actuel</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.operateur" readonly />
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label class="control-label">Nombre numéros flotte existante</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.nbreNumeroFlotteExistente"
-                  readonly />
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label class="control-label">Nombre de numéro à porter</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.nbreNumeroPorter" readonly />
-              </div>
-            </div>
-
-            <div class="col-md-4">
-              <div class="form-group">
-                <label class="control-label">Manager</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.managerMarche" readonly />
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label class="control-label">Contact du manager</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.contactManagerMarche" readonly />
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label class="control-label">Email du manager</label>
-                <input type="text" class="form-control" [ngModel]="task.variables?.emailManagerMarche" readonly />
-              </div>
-            </div>
-
-          </ng-container>
-
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Date expiration</label>
+                  <input type="text" [(ngModel)]="$item.variables.dateExpiration" class="form-control input-sm"
+                    upper-case readonly>
+          </div>
         </div>
-      </ng-template>
-    </ngb-panel>
-
-  </ngb-accordion>
+      </div>
+        </ng-template>
+      </ngb-panel>
+      <!--ADSL Technical Informations -->
+        <ngb-panel id="tab-3" title="Informations Fiber Box" *ngIf="$item.variables.technologie == 'ADSL'">
+          <ng-template ngbPanelContent>
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Repartiteur</label>
+                  <input type="text" [(ngModel)]="$item.variables.repartiteur" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label" style="color: #cc0000;">Port</label>
+                  <input type="text" [(ngModel)]="$item.variables.port" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">SR</label>
+                  <input type="text" [(ngModel)]="$item.variables.sr" class="form-control input-sm" upper-case readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">NE</label>
+                  <input type="text" [(ngModel)]="$item.variables.NE" class="form-control input-sm" upper-case readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Ap /Distribution</label>
+                  <input type="text" [(ngModel)]="$item.variables.APDistribution" class="form-control input-sm"
+                    upper-case readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Distribution</label>
+                  <input type="text" [(ngModel)]="$item.variables.distribution" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Ap /Transport</label>
+                  <input type="text" [(ngModel)]="$item.variables.APTransport" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Transport</label>
+                  <input type="text" [(ngModel)]="$item.variables.transport" class="form-control input-sm" upper-case
+                    readonly>
+          </div>
+        </div>
+      </div>
+          </ng-template>
+        </ngb-panel>
+      <!--FTTH technical Informations-->
+        <ngb-panel id="tab-4" title="Informations relatives au client" *ngIf="$item.variables.technologie == 'FTTH'">
+          <ng-template ngbPanelContent>
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Numéro de série</label>
+                  <input type="text" [(ngModel)]="$item.variables.sn" class="form-control input-sm" upper-case readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Adresse MAC</label>
+                  <input type="text" [(ngModel)]="$item.variables.mac" class="form-control input-sm" upper-case readonly>
+          </div>
+        </div>
+      </div>
+          </ng-template>
+        </ngb-panel>
+      <!--LTE Technical Informations -->
+      <div class="panel panel-default" *ngIf="$item.variables.technologie == 'LTE'">
+        <div class="panel-heading">
+          <h4 class="panel-title">
+            <a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse"
+              data-parent="#accordion3" data-target="#collapse_3_5">
+              Facturation du compte </a>
+          </h4>
+        </div>
+        <div id="collapse_3_5" class="panel-collapse collapse">
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Crédit IN</label>
+                  <input type="text" [(ngModel)]="$item.variables.creditIN" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="control-label">Profile IN</label>
+                  <input type="text" [(ngModel)]="$item.variables.profileIN" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
+              </div>
+              <div class="col-sm-12">
+                <div class="form-group">
+                  <label class="control-label">Validité IN</label>
+                  <input type="text" [(ngModel)]="$item.variables.validiteIN" class="form-control input-sm" upper-case
+                    readonly>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ngb-accordion>
+      <!--REQUIRED INFORMATION-->
+      <div class="row">
+        <fieldset>
+          <legend align="center">Tous les champs suivis du caractère astérisque&nbsp;
+            <i class="fa fa-asterisk" style="color:#e9573f"></i> sont obligatoires</legend>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Qualificatif niveau I</label>
+              <input type="text" [(ngModel)]="$item.variables.qualificationN1" class="form-control input-sm" upper-case
+                readonly>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Qualificatif niveau II</label>
+              <input type="text" [(ngModel)]="$item.variables.qualificationN2" class="form-control input-sm" upper-case
+                readonly>
+            </div>
+          </div>
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label class="control-label">Condition de service &nbsp;
+                <span class="required" aria-required="true">*</span>
+              </label>
+              <select id="cndService" name="cndService" class="bs-select form-control input-sm "
+                [(ngModel)]="$item.variables.cndService" required>
+                <option></option>
+                <!--<option value="acceuil-do" *ngIf="$item.variables.technologie == 'ADSL'">Acceuil DO</option> -->
+                <option value="assistance-niveau2" *ngIf="$item.variables.technologie === 'ADSL'">Assistance niveau
+                  2</option>
+                  <option value="assistance-niveau2" *ngIf="$item.variables.technologie === 'FTTH'">SMC Fixe Niveau 2
+                  </option>
+                <!--<option value="assistance-coach-numerique" *ngIf="$item.variables.technologie == 'FTTH'">Assistance coach numérique</option> -->
+                <option value="bo-facturation">BO facturation</option>
+                <option value="bo-reclamation" *ngIf="$item.variables.technologie !== 'FTTH'">BO réclamation
+                </option>
+                <option value="bo-recouvrement">BO recouvrement</option>
+                <option value="exploitation-service-ip" *ngIf="$item.variables.technologie === 'LTE'">Exploitation
+                  service IP</option>
+                <option value="intervention-terrain" *ngIf="$item.variables.technologie === 'ADSL'">Intervention
+                  terrain</option>
+                <option value="multimedia" *ngIf="$item.variables.technologie === 'ADSL'">Exploitation radius/TV
+                </option>
+                <option value="provisionning-et-production" *ngIf="$item.variables.technologie === 'ADSL'">
+                  Provisionning et production</option>
+                <!-- <option value="sce-consommateur">Service consommateur</option> -->
+                <!--<option value="smc">SMC</option> -->
+                <option value="fin">Clôturer le dossier</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-sm-12" *ngIf="$item.variables.cndService == 'fin'">
+            <div class="form-group">
+              <label class="control-label">Statut de la réclamation
+              </label>
+              <span class="required" aria-required="true">*</span>
+              <select id="$item.$selected"
+                ng-options="item as item.value for item in $item.listeResolu track by item.key"
+                [(ngModel)]="$item.resolu" class="form-control input-sm" required></select>
+            </div>
+          </div>
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label class="control-label">Entrez votre commentaire
+                <span class="required" aria-required="true">*</span>
+              </label>
+              <textarea class="form-control input-sm" [(ngModel)]="$item.commentaire" rows="3" required></textarea>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+  </div>
+<!-- END ACCORDION PORTLET-->
+<!-- </div> -->
+<div class="form-button" align="right">
+  <div class="col-md-12">
+    <button type="button" (click)="$unlock($item)" class="btn btn-outline-dark mr-2 btn-md">
+      libérer la tâche
+    </button>
+    <button type="button" (click)="$save($item)" class="btn btn-dark mr-2 btn-md" >
+      Sauvegarder la tâche
+    </button>
+    <button type="button" (click)="$submit($item)" ng-disabled="ui.$invalid" class="btn btn-primary btn-md">
+      Valider la tâche
+    </button>
+  </div>
 </div>
-
-<!-- FORMULAIRE TRAITEMENT -->
-<form name="corbeille" [formGroup]="corbeilleForm">
-  <fieldset class="mx-0 px-0">
-    <div class="form-body">
-      <!-- conditions -->
-      <div class="col-md-12">
-        <div class="form-group">
-          <label class="control-label">Condition de service&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
-          <select id="condition" name="condition" class="form-control custom-select" formControlName="condition">
-            <option [value]="''"></option>
-            <option [value]="'nextStep'">Envoyer la demande au Backoffice saisie</option>
-            <option [value]="'cancelWorkcase'" class="text-danger">Annuler la demande</option>
-          </select>
-          <p class="invalid-feedback d-block mb-0 mt-0"
-            *ngIf="corbeilleFormValidators && corbeilleForm.get('condition').hasError('required')">
-            champ requis
-          </p>
-        </div>
-      </div>
-      <!-- Commentaire -->
-      <div class="col-md-12">
-        <div class="form-group">
-          <label class="control-label">Commentaire&nbsp;<i class="fas fa-asterisk required-icon"></i></label>
-          <textarea id="commentaire" name="commentaire" class="form-control" style="resize: none" rows="3"
-            formControlName="commentaire"></textarea>
-          <p class="invalid-feedback d-block mb-0 mt-0 small"
-            *ngIf="corbeilleFormValidators && corbeilleForm.get('commentaire').hasError('required')">
-            champ requis
-          </p>
-        </div>
-      </div>
+<!-- <div align="right">
+  <div class="row">
+    <div class="col-md-12">
+      <button type="button" class="btn default" (click)="$unlock($item)">
+        <i class="fa fa-unlock" aria-hidden="true"></i>Libérer la tâche</button>
+      <button type="button" class="btn default" (click)="$save($item)">
+        <i class="fa fa-save" aria-hidden="true"></i>Sauvegarder la tâche</button>
+      <button type="submit" class="btn default" disabled="ui.$invalid">
+        <i class="fa fa-check" aria-hidden="true"></i>Valider la tâche</button>
     </div>
-
-    <div class="form-button" align="right">
-      <div class="col-md-12">
-        <button type="button" (click)="unlockTask(task)" class="btn btn-outline-dark mr-2 btn-md"
-          [class.btn-spinner]="isUnlock">
-          libérer la tâche
-        </button>
-        <button type="button" (click)="saveTask(task)" class="btn btn-dark mr-2 btn-md" [class.btn-spinner]="isSaving">
-          Sauvegarder la tâche
-        </button>
-        <button type="button" (click)="submit(task)" class="btn btn-primary btn-md" [class.btn-spinner]="isSubmit">
-          Valider la tâche
-        </button>
-      </div>
-    </div>
-  </fieldset>
-</form>
+  </div>
+</div> -->

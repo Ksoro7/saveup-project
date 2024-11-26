@@ -1,0 +1,67 @@
+<div class="modal-header">
+    <h4 class="modal-title">&nbsp;<i class="icon-user"></i>&nbsp;Réassignation</h4>
+  </div>
+  <div class="modal-body">
+    <form (ngSubmit)="reassign($item)" #frmListTaskActor="ngForm">
+      <div class="row">
+        <section class="panel" style="padding: 0; margin: 0;">
+          <div class="panel-body" style="padding: 0; margin: 0;">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Nom client</label>
+                  <input type="text" [(ngModel)]="item.variables.nomClient" name="nomClient" class="form-control input-sm" readonly>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Login</label>
+                  <input type="text" [(ngModel)]="item.variables.loginClient" name="loginClient" class="form-control input-sm" readonly>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">ND</label>
+                  <input type="text" [(ngModel)]="item.variables.nd" name="nd" class="form-control input-sm" readonly>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Technicien actuel</label>
+                  <input type="text" [(ngModel)]="item.acteur" name="acteur" class="form-control input-sm" readonly>
+                </div>
+              </div>
+  
+              <!-- Champ de saisie avec autocomplétion -->
+              <div class="col-sm-6">
+                <label>Entrez le nom de l'intervenant</label>
+                <input type="text" [(ngModel)]="item.loginTechnicien" name="loginTechnicien"
+                       (keyup)="autocomplete(item.loginTechnicien)" class="form-control input-sm" />
+                <ul class="list-group" *ngIf="!hidethis">
+                  <li class="list-group-item" *ngFor="let actor of filterActor" (click)="fillAutoTextbox(actor)">
+                    {{actor.nom + " | " + actor.login}}
+                  </li>
+                </ul>
+              </div>
+  
+              <!-- Sélection du nouveau technicien -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Nouveau technicien&nbsp;<i class="fa fa-asterisk" style="color:#e9573f"></i></label>
+                  <select class="form-control input-sm" [(ngModel)]="item.loginTechnicien" name="loginTechnicienSelect" required>
+                    <option value="">Sélectionnez un technicien</option>
+                    <option *ngFor="let a of $listActor" [value]="a.login">{{a.nom}} " | " {{a.login}}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default pull-left" (click)="cancel()">Annuler</button>
+        <button type="submit" class="btn btn-dark" [disabled]="frmListTaskActor.invalid">Assigner</button>
+      </div>
+    </form>
+  </div>
+  

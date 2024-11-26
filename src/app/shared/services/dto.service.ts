@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+
 import { CommonUtilitiesService } from './common-utilities.service';
 
 @Injectable({
@@ -23,6 +24,7 @@ session: any;
     ASC: "ASC",
     DESC: "DESC"
   };
+  static TaskItem: any;
 
   Task() {
     return {
@@ -158,8 +160,8 @@ session: any;
 
 
    constructor() {
-      let obj : any;
-      obj = CommonUtilitiesService.IsUndefinedOrNull(obj) ? {} : obj;
+      let obj : any = {};
+      // obj = CommonUtilitiesService.IsUndefinedOrNull(obj) ? {} : obj;
       this.id = obj.id;
       this.nom = obj.nom;
       this.login = obj.login;
@@ -176,7 +178,7 @@ session: any;
     loginTime: any;
 
     constructor(obj: any = {}) {
-      obj = CommonUtilitiesService.IsUndefinedOrNull(obj) ? {} : obj;
+      // obj = CommonUtilitiesService.IsUndefinedOrNull(obj) ? {} : obj;
       this.bpmService = obj.bpmService;
       this.bpmSessionId = obj.bpmSessionId;
       this.status = obj.status;
@@ -191,7 +193,7 @@ session: any;
     content: any;
     acteur: any;
     constructor(obj: any = {}) {
-      obj = CommonUtilitiesService.IsUndefinedOrNull(obj) ? {} : obj;
+      // obj = CommonUtilitiesService.IsUndefinedOrNull(obj) ? {} : obj;
       this.title = obj.title;
       this.dateCreation = obj.dateCreation;
       this.content = obj.content;
@@ -217,7 +219,7 @@ session: any;
     variables: any;
 
     constructor(obj: any = {}) {
-      obj = CommonUtilitiesService.IsUndefinedOrNull(obj) ? {} : obj;
+      // obj = CommonUtilitiesService.IsUndefinedOrNull(obj) ? {} : obj;
       this.idDossier = obj.idDossier;
       this.idTache = obj.idTache;
       this.procedure = obj.procedure;

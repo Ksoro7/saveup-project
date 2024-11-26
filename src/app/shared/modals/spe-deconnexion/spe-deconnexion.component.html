@@ -1,1 +1,44 @@
-<p>spe-deconnexion works!</p>
+<div class="modal-header">
+    <h4 class="modal-title">
+      <i class="fa fa-unlock-alt"></i>&nbsp; Déconnexion
+    </h4>
+  </div>
+  <div class="modal-body">
+    <form (ngSubmit)="submit($item)">
+      <div class="row">
+        <section class="panel" style="padding: 0; margin: 0;">
+          <div class="panel-body" style="padding: 0; margin: 0;">
+            <!-- Contenu principal -->
+            <div class="row">
+              <!-- Formulaire -->
+              <fieldset>
+                <h5 align="center">
+                  Tous les champs suivis du caractère astérisque&nbsp;
+                  <i class="fa fa-asterisk" style="color:#e9573f"></i> sont obligatoires
+                </h5>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <label class="control-label">Login Email</label>
+                    <input type="text" [(ngModel)]="$item.variables.loginClient" name="loginClient"
+                           class="form-control input-sm" readonly>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <label class="control-label">Mot de passe</label>
+                    <input type="text" [(ngModel)]="$item.variables.password" name="password"
+                           class="form-control input-sm" readonly>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default pull-left" (click)="cancel()">Annuler</button>
+        <button type="submit" class="btn btn-dark">Déconnecter</button>
+      </div>
+    </form>
+  </div>
+  

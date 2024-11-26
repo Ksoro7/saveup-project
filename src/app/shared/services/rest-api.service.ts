@@ -365,6 +365,9 @@ export class ApiMFlowService {
   urlTracking=environment.urlTracking;
   urlInternal=environment.urlInternal;
   urlAppReport=environment.urlAppReport;
+  urlAppRadius=environment.urlAppRadius;
+  urlguConnexionHistory=environment.urlguConnexionHistory;
+  urlExternal=environment.urlExternal;
 
   constructor(private _http: HttpClient) {}
 
@@ -539,7 +542,7 @@ public getparamQualificatif(data:any) : Observable<any>{
 
 //getInfoTechniqueFTTH: 
 public getInfoTechniqueFTTH(data:any) : Observable<any> {
-  return this._http.post(this.urlInfoTechniqueFTTH + '/client/getTransDistribByCriterias,',data)
+  return this._http.post(this.urlInfoTechniqueFTTH + '/client/getTransDistribByCriterias',data)
 }
 
 //infoTechniqueGAIA
@@ -603,5 +606,66 @@ public  printFicheMaintenanceSAVOT(data:any):Observable<any>{
 //printFicheInterventionFtth
 public printFicheInterventionFtth(data:any):Observable<any>{
   return this._http.post(this.urlAppReport+'/report/printFicheInterventionFtth',data)
+}
+//reguralisation
+public reguralisation(data:any):Observable<any>{
+  return this._http.post(this.urlAppRadius +'/radius/reguralisation',data)
+}
+//deconnectCompte
+public deconnectCompte(data:any):Observable<any>{
+  return this._http.post(this.urlAppRadius +'/radius/deconnectCompte',data)
+}
+//getHistoryConnexion
+public getHistoryConnexion(data:any):Observable<any>{
+  return this._http.post(this.urlguConnexionHistory +'/connectorSI/getHistoryConnexion',data)
+}
+//generic
+public generic (data:any):Observable<any>{
+  return this._http.post(this.urlExternal +'/services/generic',data)
+}
+//searchBscs
+public searchBscs (data:any):Observable<any>{
+  return this._http.post(this.urlExternal +'/services/searchBscs',data)
+}
+//infoTechniqueDistribution
+public infoTechniqueDistribution(data:any):Observable<any>{
+  return this._http.post(this.urlInfoTechnique +'/services/infoTechniqueDistribution',data)
+}
+//infoTechniqueTransport
+public infoTechniqueTransport(data:any):Observable<any>{
+  return this._http.post(this.urlInfoTechnique +'/services/infoTechniqueDistribution',data)
+}
+
+//updatePassword
+public updatePassword (data:any) :Observable<any> {
+  return this._http.post(this.urlAppRadius +'/radius/updatePassword',data)
+}
+//generic
+public generic1 (data:any):Observable<any>{
+  return this._http.post(this.urlInfoClient + '/workcase/generic',data)
+}
+//getSignalisation
+public getSignalisation(data:any):Observable<any>{
+  return this._http.post(this.urlDercoServices + '/signalisation/getByCriteria',data)
+}
+//getDerco
+public getDerco(data:any):Observable<any>{
+  return this._http.post(this.urlDercoServices + '/derco/getByCriteria',data)
+}
+//dercoHistory
+public dercoHistory(data:any):Observable<any>{
+  return this._http.post(this.urlDercoServices + '/history/getByCriteria',data)
+}
+//clientGetByCriteria
+public clientGetByCriteria(data:any):Observable<any>{
+  return this._http.post(this.urlDercoServices + '/client/getByCriteria',data)
+}
+//getEquipement
+public getEquipement(data:any):Observable<any>{
+  return this._http.post(this.urlDercoServices + '/equipement/getByCriteria',data)
+}
+//generateOrUpdateWorkcase
+public generateOrUpdateWorkcase(data:any):Observable<any>{
+  return this._http.post(this.urlInternal + '/generic/createWorkcase',data)
 }
 }

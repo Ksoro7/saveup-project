@@ -1,0 +1,48 @@
+<div class="modal-header">
+    <h4 class="modal-title" *ngIf="vm.initData.typeQte === 'supplementaire'">&nbsp;
+      <i class="icon-paper-clip"></i>&nbsp;Charger la quantité matériel en stock</h4>
+    <h4 class="modal-title" *ngIf="vm.initData.typeQte === 'servi'">&nbsp;
+      <i class="icon-paper-clip"></i>&nbsp;Charger la quantité de matériels servis</h4>
+    <h4 class="modal-title" *ngIf="vm.initData.typeQte === 'utilise'">&nbsp;
+      <i class="icon-paper-clip"></i>&nbsp;Charger la quantité de matériels utilisés</h4>
+  </div>
+  <div class="modal-body">
+    <form (ngSubmit)="submit(vm)">
+      <div class="row">
+        <section class="panel" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+          <div class="panel-body" style="padding: 0; margin-top: 0; margin-bottom: 0;">
+            <!-- Corps du formulaire -->
+            <div class="col-sm-12" style="text-align: right;">
+              <div style="display: flex; justify-content: space-between;">
+                <button class="btn btn-sm btn-danger" (click)="vm.reset()" *ngIf="vm.gridOptions.data.length">
+                  Supprimer le fichier&nbsp;<i class="fa fa-trash"></i>
+                </button>
+                <a (click)="downloadTemplate()" style="color: #FF7900; font-size: 1.3rem; align-self: end;">
+                  [Télécharger le template d'importation]
+                </a>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div id="grid1" ui-grid="vm.gridOptions" class="grid" ui-grid-auto-fit-columns>
+                <div class="grid-msg-overlay" *ngIf="!vm.gridOptions.data.length">
+                  <div class="msg">
+                    <div class="center">
+                      <span class="muted">Sélectionner le fichier à charger</span>
+                      <br />
+                      <input type="file" accept=".xls,.xlsx,.ods" fileread ="vm.gridOptions" multiple="false" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Fin du formulaire -->
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer" style="padding: 10px 0;">
+        <button type="button" class="btn btn-default default" (click)="cancel()">Annuler</button>
+        <button type="submit" class="btn btn-dark dark" >Insérer</button>
+      </div>
+    </form>
+  </div>
+  

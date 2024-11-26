@@ -4,6 +4,7 @@ import Swal from 'sweetalert2';
 import { CommonUtilitiesService } from 'src/app/shared/services/common-utilities.service';
 import { DtoServicesService } from 'src/app/shared/services/dto.service';
 import { ApiEngineServices } from 'src/app/shared/services/rest-api.service';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-tmc-application',
@@ -11,127 +12,133 @@ import { ApiEngineServices } from 'src/app/shared/services/rest-api.service';
   styleUrls: ['./tmc-application.component.scss']
 })
 export class TmcApplicationComponent implements OnInit {
-  public item: any;
-
+  //
+  
+  documents: Document[] = [];
+  $item: any = {};
+  private detailsTaskSubject = new Subject<any>();
+ 
   constructor(
     private commonUtilities: CommonUtilitiesService,
     private dto: DtoServicesService,
-    private apiEngineService: ApiEngineServices,
-    private route: ActivatedRoute
-
-  ) {}
-
-  ngOnInit(): void {
-    const itemParam = this.route.snapshot.paramMap.get('item');
-    if (itemParam) {
-      this.item = JSON.parse(itemParam);
-      this.item.variables.cndService = null;
-      this.item.listeResolu = this.commonUtilities.statutResolu();
-    }
-
-    // Listen for task details event
-    //this.commonUtilities.on('detail-task').subscribe((data: any) => {
-      //this.$item = data.task;
-   // });
+    private route: ActivatedRoute,
+    private apiEngine:ApiEngineServices
+  ) {
+    /** Get task from history or corbeille services  */
+    this.$item = history.state.data ? history.state.data.task : [];
+    console.log('ITEM',this.$item)
+    // Recevoir les données de l'événement 'details-task'
+    // this.detailsTaskSubject.subscribe((data:any) => {
+    //   this.$item = data.task;
+    // });
   }
-
-  private $getTaskLabel(step: string): string {
+ 
+  // Récupérer le libellé de la tâche
+  $getTaskLabel(step: string): string {
     return this.dto.GetLabelTask(step);
   }
-
-  private $goToCorbeille(param?: any): void {
-    //this.commonUtilities.broadcast('refresh-list-my-tasks')(param);
+ 
+  // Aller à la corbeille
+  $goToCorbeille(param?: string): void {
+    this.detailsTaskSubject.next({ action: 'refresh-list-my-tasks', param });
   }
-
-  public submit($item: any): void {
+ 
+  // Soumettre
+  $submit($item: any): void {
     Swal.fire({
       title: 'Confirmation',
-      text: "Voulez-vous exécuter cette condition de service ?",
+      text: 'Voulez-vous exécuter cette condition de service ?',
       icon: 'info',
       showCancelButton: true,
       confirmButtonText: 'Oui',
       cancelButtonText: 'Non',
       allowOutsideClick: false
-    }).then(result => {
+    }).then((result) => {
       if (result.isConfirmed) {
-        let params : any = {};
-        // const params = new this.commonUtilities.RequestSw(
-        //   0, 0, false, null, null, true, null, "Tâche validée avec succès", true
-        // );
+        let params : any ={};
+        //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche validée avec succès', true );
+ 
         if (!this.commonUtilities.isNullOrEmptyValue($item.resolu)) {
           $item.variables.resolu = $item.resolu.value;
         }
-        
+ 
         params.taskItem = { ...$item };
         params.commentaire = new this.dto.Commentaire();
         params.commentaire.title = this.$getTaskLabel($item.etape);
         params.commentaire.content = $item.commentaire;
-
-        this.apiEngineService.submitTask({ request: params }).subscribe({
-          next: (response: any) => {
+ 
+        this.apiEngine.submitTask({'taskItem':params.taskItem, 'commentaire':params.commentaire}).subscribe(
+          (response: any) => {
             if (!response.hasError && !response.hasCustomError) {
               this.$goToCorbeille();
             }
           },
-          error: (error: any) => {
-            console.error(error);
+          (error: any) => {
+            console.error('Erreur lors de la soumission', error);
           }
-        });
+        );
       }
     });
   }
-
-  public $unlock($item: any): void {
+ 
+  // Libérer
+  $unlock($item: any): void {
     Swal.fire({
       title: 'Confirmation',
-      text: "Voulez-vous libérer cette tâche ? ",
+      text: 'Voulez-vous libérer cette tâche ?',
       icon: 'info',
       showCancelButton: true,
       confirmButtonText: 'Oui',
       cancelButtonText: 'Non',
       allowOutsideClick: false
-    }).then(result => {
+    }).then((result) => {
       if (result.isConfirmed) {
-        let params : any = {};
-        // const params = new this.commonUtilities.RequestSw(
-        //   0, 0, false, null, null, true, null, "Tâche libérée avec succès", true
-        // );
+        let params : any ={};
+        //const params = new this.commonUtilities.RequestSw(0,0,false,null,null,true,null,'Tâche libérée avec succès',true );
         params.taskItem = { ...$item };
-        
-        this.apiEngineService.unlockTask({ request: params }).subscribe({
-          next: (response: any) => {
+        this.apiEngine.unlockTask({ request: params }).subscribe(
+          (response: any) => {
             if (!response.hasError && !response.hasCustomError) {
               this.$goToCorbeille();
             }
           },
-          error: (error: any) => {
-            console.error(error);
+          (error: any) => {
+            console.error('Erreur lors du déverrouillage', error);
           }
-        });
+        );
       }
     });
   }
-
-  public $save($item: any): void {
-    let params : any = {};
-    // const params = new this.commonUtilities.RequestSw(
-    //   0, 0, false, null, null, true, null, "Tâche sauvegardée avec succès", true
-    // );
+ 
+  // Sauvegarder
+  $save($item: any): void {
+    let params :any={};
+ //const params = new this.commonUtilities.RequestSw( 0, 0,false,null,null,true,null,'Tâche sauvegardée avec succès',true);
+ 
     params.taskItem = { ...$item };
-
     params.commentaire = new this.dto.Commentaire();
     params.commentaire.title = this.$getTaskLabel($item.etape);
     params.commentaire.content = $item.commentaire;
-
-    this.apiEngineService.saveTask({ request: params }).subscribe({
-      next: (response: any) => {
+ 
+    this.apiEngine.saveTask({ request: params }).subscribe(
+      (response: any) => {
         if (!response.hasError && !response.hasCustomError) {
-          this.$goToCorbeille("save");
+          this.$goToCorbeille('save');
         }
       },
-      error: (error: any) => {
-        console.error(error);
+      (error: any) => {
+        console.error('Erreur lors de la sauvegarde', error);
       }
-    });
+    );
+  }
+ 
+  ngOnInit(): void {
+    // const itemParam = this.route.snapshot.paramMap.get('item');
+    // console.log('ITEM',itemParam)
+    // if (itemParam) {
+    //   this.$item = JSON.parse(itemParam);
+    //   this.$item.variables.cndService = null;
+    //   this.$item.listeResolu = this.commonUtilities.statutResolu();
+    // }
   }
 }

@@ -1,1 +1,43 @@
-<p>spe-heure-negative works!</p>
+<div class="modal-header">
+    <h4 class="modal-title">&nbsp;
+      <i class="icon-doc"></i>&nbsp; Test compte POP</h4>
+  </div>
+  <div class="modal-body">
+    <div (ngSubmit)="submit($item)">
+      <div class="row">
+        <section class="panel" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+          <div class="panel-body" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+            <!-- BEGIN MAIN CONTENT -->
+            <div class="row">
+              <!-- BEGIN FORM-->
+              <fieldset>
+                <h5 align="center">
+                  Tous les champs suivis du caractère astérisque&nbsp;
+                  <i class="fa fa-asterisk" style="color:#e9573f"></i> sont obligatoires
+                </h5>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <label class="control-label">Login Email</label>
+                    <input type="text" [(ngModel)]="$item.libelle" name="loginEmail" class="form-control input-sm" readonly>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <label class="control-label">Mot de passe</label>
+                    <input type="password" [(ngModel)]="$item.motDePasse" name="motDePasse" class="form-control input-sm" readonly>
+                  </div>
+                </div>
+              </fieldset>
+              <!-- END FORM-->
+            </div>
+            <!-- fin corps de votre formulaire -->
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default default pull-left" (click)="cancel()">Annuler</button>
+        <button type="submit" class="btn dark">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+  

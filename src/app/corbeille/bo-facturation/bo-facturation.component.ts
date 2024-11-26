@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import * as FileSaver from 'file-saver';
 import { ToastrService } from 'ngx-toastr';
+import { Subject } from 'rxjs';
 import { DocumentW4 } from 'src/app/shared/app-models';
-import { ViewNumeroComponent } from 'src/app/shared/modals/view-numero/view-numero.component';
+import { CommonUtilitiesService } from 'src/app/shared/services/common-utilities.service';
+import { DtoServicesService } from 'src/app/shared/services/dto.service';
 import {
   ApiEngineServices,
   ApiMFlowService,
@@ -18,254 +20,133 @@ import Swal from 'sweetalert2';
   styleUrls: ['./bo-facturation.component.scss'],
 })
 export class BoFacturationComponent implements OnInit {
-  //
-  task: any = new Object();
-  documents: DocumentW4[] = [];
-  corbeilleForm: any;
-  corbeilleFormValidators = false;
-  modalRef: any;
+//
+  
+documents: Document[] = [];
+$item: any = {};
+private detailsTaskSubject = new Subject<any>();
 
-  // date variable
-  dateNow: Date = new Date();
-  dateMax: NgbDateStruct = {
-    year: this.dateNow.getFullYear(),
-    month: this.dateNow.getMonth() + 1,
-    day: this.dateNow.getDate(),
-  };
+constructor(
+  private commonUtilities: CommonUtilitiesService,
+  private dto: DtoServicesService,
+  private route: ActivatedRoute,
+  private apiEngine:ApiEngineServices
+) {
+  /** Get task from history or corbeille services  */
+  this.$item = history.state.data ? history.state.data.task : [];
+  console.log('ITEM',this.$item)
+  // Recevoir les données de l'événement 'details-task'
+  // this.detailsTaskSubject.subscribe((data:any) => {
+  //   this.$item = data.task;
+  // });
+}
 
-  // loader variable
-  isLoading: boolean = false;
-  isSubmit: boolean = false;
-  isSaving: boolean = false;
-  isUnlock: boolean = false;
-  isExtract: boolean = false;
+// Récupérer le libellé de la tâche
+$getTaskLabel(step: string): string {
+  return this.dto.GetLabelTask(step);
+}
 
-  constructor(
-    // private _corbeilleService: CorbeilleService,
-    private _apiEngine: ApiEngineServices,
-    private _modalService: NgbModal,
-    private _apiMflow: ApiMFlowService,
-    private _toastr: ToastrService,
-    private _router: Router
-  ) {
-    /** Get task from history or corbeille services  */
-    this.task = history.state.data ? history.state.data.task : [];
+// Aller à la corbeille
+$goToCorbeille(param?: string): void {
+  this.detailsTaskSubject.next({ action: 'refresh-list-my-tasks', param });
+}
 
-    /** Formulaire corbeille  */
-    this.corbeilleForm = new FormGroup({
-      // cndService: new FormControl('', Validators.required),
-      commentaire: new FormControl('', Validators.required),
-    });
-  }
+// Soumettre
+$submit($item: any): void {
+  Swal.fire({
+    title: 'Confirmation',
+    text: 'Voulez-vous exécuter cette condition de service ?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonText: 'Oui',
+    cancelButtonText: 'Non',
+    allowOutsideClick: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let params : any ={};
+      //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche validée avec succès', true );
 
-  ngOnInit(): void {
-    if (history.state.data) {
-      this.corbeilleForm.patchValue(this.task?.variables);
-    }
-  }
-
-  /** submit la tache */
-  submitTask(task: any) {
-    if (this.corbeilleForm.invalid) {
-      this.corbeilleFormValidators = true;
-      return;
-    }
-    Swal.fire({
-      title: 'Confirmation',
-      text: 'Voulez-vous soumettre cette tâche ?',
-      icon: 'info',
-      showCancelButton: true,
-      confirmButtonColor: '#f16e00',
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non',
-    }).then((choice) => {
-      if (choice.value) {
-        const params = {
-          taskItem: {
-            idTache: task.idTache,
-            idDossier: task.idDossier,
-            variables: {},
-          },
-          commentaire: {
-            title: task.etape,
-            content: this.corbeilleForm.value.commentaire,
-          },
-          documents: this.documents,
-        };
-        // call service
-        this.isSubmit = true;
-        this._apiEngine.submitTask(params).subscribe(
-          (response) => {
-            this.isSubmit = false;
-            if (response && !response.hasError) {
-              //
-              this._router
-                .navigateByUrl('/', { skipLocationChange: true })
-                .then(() => {
-                  this._router.navigate([`mytasks`], {});
-                });
-
-              this._toastr.success('Tâche validée avec succès !');
-            } else {
-              this._toastr.error(
-                response.status ? response.status.message : '',
-                "Erreur, veuillez contacter l'administrateur"
-              );
-            }
-          },
-          (erreur) => {
-            this.isSubmit = false;
-            this._toastr.error('Problême de communication', 'Erreur');
-          }
-        );
+      if (!this.commonUtilities.isNullOrEmptyValue($item.resolu)) {
+        $item.variables.resolu = $item.resolu.value;
       }
-    });
-  }
 
-  /** savegarder la tache */
-  saveTask(task: any) {
-    Swal.fire({
-      title: 'Confirmation',
-      text: 'Voulez-vous sauvegardée la tâche ?',
-      icon: 'info',
-      showCancelButton: true,
-      confirmButtonColor: '#f16e00',
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non',
-    }).then((choice) => {
-      if (choice.value) {
-        const params = {
-          taskItem: {
-            idTache: task.idTache,
-            idDossier: task.idDossier,
-            variables: {},
-          },
-          commentaire: {
-            title: task.etape,
-            content: this.corbeilleForm.value.commentaire,
-          },
-          documents: this.documents,
-        };
-        // call service
-        this.isSaving = true;
-        this._apiEngine.saveTask(params).subscribe(
-          (response) => {
-            this.isSaving = false;
-            if (response && !response.hasError) {
-              //
-              this._router
-                .navigateByUrl('/', { skipLocationChange: true })
-                .then(() => {
-                  this._router.navigate([`mytasks`], {});
-                });
-              this._toastr.success('Tâche sauvegardée avec succès !');
-            } else {
-              this._toastr.error(
-                response.status ? response.status.message : '',
-                "Erreur, veuillez contacter l'administrateur"
-              );
-            }
-          },
-          (erreur) => {
-            this.isSaving = false;
-            this._toastr.error('Problême de communication', 'Erreur');
+      params.taskItem = { ...$item };
+      params.commentaire = new this.dto.Commentaire();
+      params.commentaire.title = this.$getTaskLabel($item.etape);
+      params.commentaire.content = $item.commentaire;
+
+      this.apiEngine.submitTask({'taskItem':params.taskItem, 'commentaire':params.commentaire}).subscribe(
+        (response: any) => {
+          if (!response.hasError && !response.hasCustomError) {
+            this.$goToCorbeille();
           }
-        );
-      }
-    });
-  }
-
-  /** liberer la tâche */
-  unlockTask(task : any) {
-    Swal.fire({
-      title: 'Confirmation',
-      text: 'Voulez-vous libérer cette tâche ?',
-      icon: 'info',
-      showCancelButton: true,
-      confirmButtonColor: '#f16e00',
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non',
-    }).then((choice) => {
-      if (choice.value) {
-        // build datat
-        const params = {
-          taskItem: { idTache: task.idTache },
-        };
-        // call service
-        this.isUnlock = true;
-        this._apiEngine.unlockTask(params).subscribe(
-          (response) => {
-            this.isUnlock = false;
-            if (response && !response.hasError) {
-              this._router
-                .navigateByUrl('/', { skipLocationChange: true })
-                .then(() => {
-                  this._router.navigate([`mytasks`], {});
-                });
-            } else {
-              this._toastr.error(
-                response.status.message,
-                "Erreur, veuillez contacter l'administrateur"
-              );
-            }
-          },
-          (erreur) => {
-            this.isUnlock = false;
-            this._toastr.error('Problême de communication', 'Erreur');
-          }
-        );
-      }
-    });
-  }
-
-  /** voir la liste des numéro */
-  viewNumero(): void {
-    const modalRef = this._modalService.open(ViewNumeroComponent, {
-      centered: true,
-      backdrop: 'static',
-      size: 'lg',
-      windowClass: 'ping-box',
-      scrollable: false,
-    });
-    modalRef.componentInstance.idDossier = this.task.idDossier;
-    modalRef.componentInstance.typeCommande = this.task?.variables?.typeCommande;
-    modalRef.result.then(
-      (result) => {},
-      (dismiss) => {}
-    );
-  }
-
-  /** download la liste des numéro */
-  downloadNumero(): void {
-    this.isExtract = true;
-    const params = {
-      user: '1',
-      data: {
-          idDossier: this.task?.idDossier,
-          typeOperation: this.task?.variables?.typeCommande
+        },
+        (error: any) => {
+          console.error('Erreur lors de la soumission', error);
         }
-    };
-    this._apiMflow.extractNumeroMobile(params).subscribe(
-      (response) => {
-        if (response?.type === 'application/json') {
-          Swal.fire({
-            title: '',
-            text: 'aucune données trouvées sur cette période !',
-            icon: 'info',
-            confirmButtonText: 'Fermer',
-            confirmButtonColor: '#f16e00',
-          });
-        } else {
-          FileSaver.saveAs(
-            response,
-            `liste_numero_${this.task?.idDossier}.xlsx`
-          );
+      );
+    }
+  });
+}
+
+// Libérer
+$unlock($item: any): void {
+  Swal.fire({
+    title: 'Confirmation',
+    text: 'Voulez-vous libérer cette tâche ?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonText: 'Oui',
+    cancelButtonText: 'Non',
+    allowOutsideClick: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let params : any ={};
+      //const params = new this.commonUtilities.RequestSw(0,0,false,null,null,true,null,'Tâche libérée avec succès',true );
+      params.taskItem = { ...$item };
+      this.apiEngine.unlockTask({ request: params }).subscribe(
+        (response: any) => {
+          if (!response.hasError && !response.hasCustomError) {
+            this.$goToCorbeille();
+          }
+        },
+        (error: any) => {
+          console.error('Erreur lors du déverrouillage', error);
         }
-        this.isExtract = false;
-      },
-      (error) => {
-        this._toastr.error('Problême de communication', 'Erreur');
+      );
+    }
+  });
+}
+
+// Sauvegarder
+$save($item: any): void {
+  let params :any={};
+//const params = new this.commonUtilities.RequestSw( 0, 0,false,null,null,true,null,'Tâche sauvegardée avec succès',true);
+
+  params.taskItem = { ...$item };
+  params.commentaire = new this.dto.Commentaire();
+  params.commentaire.title = this.$getTaskLabel($item.etape);
+  params.commentaire.content = $item.commentaire;
+
+  this.apiEngine.saveTask({ request: params }).subscribe(
+    (response: any) => {
+      if (!response.hasError && !response.hasCustomError) {
+        this.$goToCorbeille('save');
       }
-    );
-  }
+    },
+    (error: any) => {
+      console.error('Erreur lors de la sauvegarde', error);
+    }
+  );
+}
+
+ngOnInit(): void {
+  // const itemParam = this.route.snapshot.paramMap.get('item');
+  // console.log('ITEM',itemParam)
+  // if (itemParam) {
+  //   this.$item = JSON.parse(itemParam);
+  //   this.$item.variables.cndService = null;
+  //   this.$item.listeResolu = this.commonUtilities.statutResolu();
+  // }
+}
 }

@@ -3,10 +3,9 @@ import { Injectable } from '@angular/core';
 @Injectable({
   providedIn: 'root',
 })
-export class CommonUtilitiesService {
-  static IsUndefinedOrNull: any;
-  
+export class CommonUtilitiesService { 
   constructor() {}
+
   startIndex = 1;
   lastIndex = 8;
   takeAll = false;
@@ -177,7 +176,7 @@ convertArrayToObject(array: Array<{ key: string; value: any }>): { [key: string]
   return object;
 }
 
-transResponse = (data: any): any => {
+transResponse(data: any): any {
 
   if (this.isNullOrEmptyValue(data)) {
       return null;
@@ -212,6 +211,8 @@ statutResolu() {
 IsUndefinedOrNull(object: any): boolean {
   return object === null || typeof object === "undefined";
 }
+
+
 listEntreprisePrestataire() {
   const value = [
     {
@@ -277,4 +278,24 @@ objectIsNull(object: any): boolean {
 
   return valueBool;
 }
+
+
+matchPriorite = function () { 
+var value = [
+      { "offre": "OBox Plus", "debit": "100M", "tarif": "47000", "delai": "48h" },
+      { "offre": "Ofibre Plus", "debit": "100M", "tarif": "", "delai": "48h" },
+      { "offre": "OBox Premium", "debit": "200M", "tarif": "75000", "delai": "24h" },
+      { "offre": "Ofibre Premium", "debit": "200M", "tarif": "75000", "delai": "24h" },
+      { "offre": "OBox Must", "debit": "300M", "tarif": "45000", "delai": "12h" },
+
+      { "offre": "Fibre Pro  Plus 100M", "debit": "100M", "tarif": "", "delai": "48h" },
+      { "offre": "Ofibre Pro 100M", "debit": "100M", "tarif": "", "delai": "48h" },
+      { "offre": "Fibre Pro Premium 200M", "debit": "200M", "tarif": "", "delai": "24h" },
+      { "offre": "Ofibre Pro 200M", "debit": "200M", "tarif": "", "delai": "24h" },
+      { "offre": "Fibre Pro Must 300M", "debit": "300M", "tarif": "", "delai": "12h" },
+      { "offre": "OFibre Pro 300M", "debit": "300M", "tarif": "", "delai": "12h" }
+  ];
+
+  return value;
+};
 }

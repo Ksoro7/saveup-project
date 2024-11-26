@@ -1,1 +1,78 @@
-<p>spe-accounting works!</p>
+<div class="modal-header">
+    <h4 class="modal-title">&nbsp;
+      <i class="fa fa-calculator"></i>&nbsp;Accounting</h4>
+  </div>
+  <div class="modal-body">
+    <div (ngSubmit)="submit()">
+      <div class="row">
+        <div class="col-sm-12 form-group">
+          <label class="control-label">
+            <h5 class="mn pn">&nbsp; Pour la recherche veuillez renseigner le
+              <span class="text-danger">la date de début</span>
+            </h5>
+            <h5>&nbsp; et
+              <span class="text-danger">la date de fin</span>
+            </h5>
+          </label>
+        </div>
+        <div class="col-sm-12">
+          <div class="col-sm-2"></div>
+          <div class="col-sm-4">
+            <div class="form-group">
+              <label class="control-label">
+                <b>Date début</b> &nbsp;
+                <span class="required" aria-required="true">*</span>
+              </label>
+              <input type="text" datepicker [(ngModel)]="$item.dateDebut" name="dateDebut" class="form-control input-sm"
+                ng-change="$advancedTable.loadItems()" required>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="form-group">
+              <label class="control-label">
+                <b>Date fin</b> &nbsp;
+                <span class="required" aria-required="true">*</span>
+              </label>
+              <input type="text" datepicker [(ngModel)]="$item.dateFin" name="dateFin" class="form-control input-sm"
+                ng-change="$advancedTable.loadItems()" required>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section>
+        <div class="row">
+          <div class="col-sm-12">
+            <!-- <t-advanced 
+              [titre]="$advancedTable.title"
+              [search]="$advancedTable.search"
+              [items-per-page]="$advancedTable.itemsPerPage"
+              [count]="$advancedTable.count"
+              [datasource]="$advancedTable.dataSource"
+              [columns]="$advancedTable.columns"
+              [take-all]="$advancedTable.takeAll"
+              [show-details]="$advancedTable.showDetails"
+              [refresh]="$advancedTable.loadItems()"
+              [search-item]="$advancedTable.searchItem(valueSearch)"
+              [show-details-item]="$advancedTable.showDetailsItem(item)"
+              [details-workcase]="$advancedTable.detailsWorkcase"
+              [show-details-workcase]="$advancedTable.showDetailsWorkcase(item)"
+              [delete]="$advancedTable.delete"
+              [list-items]="$advancedTable.listItems"
+              [delete-item]="$advancedTable.deleteItem(item)"
+              [modify]="$advancedTable.modify"
+              [modify-item]="$advancedTable.modifyItem(item)"
+              [unlock]="$advancedTable.unlock"
+              [unlock-item]="$advancedTable.unlockItem(item)"
+              [change-page]="$advancedTable.changePage(startIndex, lastIndex)"
+              [on-click-item]="$advancedTable.onClickItem(item)"
+              [select-item]="$advancedTable.selectItem">
+            </t-advanced> -->
+          </div>
+        </div>
+      </section>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default default" (click)="cancel()">Fermer</button>
+      </div>
+    </div>
+  </div>
+  

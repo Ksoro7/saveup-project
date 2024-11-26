@@ -14,243 +14,140 @@ import { SpeRegularisationComponent } from 'src/app/shared/modals/spe-regularisa
 import { SpeAccountingComponent } from 'src/app/shared/modals/spe-accounting/spe-accounting.component';
 import { SpeMessagerieTestComponent } from 'src/app/shared/modals/spe-messagerie-test/spe-messagerie-test.component';
 import { SpeMessageriePasswordComponent } from 'src/app/shared/modals/spe-messagerie-password/spe-messagerie-password.component';
+import { Subject } from 'rxjs';
 @Component({
   selector: 'app-reception-ma-box-orange',
   templateUrl: './reception-ma-box-orange.component.html',
   styleUrls: ['./reception-ma-box-orange.component.scss']
 })
 export class ReceptionMaBoxOrangeComponent implements OnInit{
-  public $item: any;
-  public qualif1: any[] = [];
-  public qualif2: any[] = [];
-  private dlg: any;
-  private qt: any = {};
-  modalRef: any;
+//
+  
+documents: Document[] = [];
+$item: any = {};
+private detailsTaskSubject = new Subject<any>();
 
-  constructor(
-    private route: ActivatedRoute,
-    private commonUtilities: CommonUtilitiesService,
-    private dto: DtoServicesService,
-    private security: SecurityService,
-    private modalService: NgbModal,
-    private apiMflow : ApiMFlowService,
-    private apiEngineService : ApiEngineServices
-  ) {}
-  ngOnInit(): void {
-    const item = this.route.snapshot.paramMap.get('item');
-    if (item) {
-      this.$item = JSON.parse(item);
-      this.$item.variables.cndService = null;
-      this.loadInfoQualificatif();
-      this.$item.listeResolu = this.commonUtilities.statutResolu();
-    }
-  }
+constructor(
+  private commonUtilities: CommonUtilitiesService,
+  private dto: DtoServicesService,
+  private route: ActivatedRoute,
+  private apiEngine:ApiEngineServices
+) {
+  /** Get task from history or corbeille services  */
+  this.$item = history.state.data ? history.state.data.task : [];
+  console.log('ITEM',this.$item)
+  // Recevoir les données de l'événement 'details-task'
+  // this.detailsTaskSubject.subscribe((data:any) => {
+  //   this.$item = data.task;
+  // });
+}
 
-  private getTaskLabel(step: any): string {
-    return this.dto.GetLabelTask(step);
-  }
+// Récupérer le libellé de la tâche
+$getTaskLabel(step: string): string {
+  return this.dto.GetLabelTask(step);
+}
 
-  private goToCorbeille(param?: any): void {
-    // Implémentation pour rafraîchir la liste des tâches
-  }
-  $radiusInformation($item: any): void {
-    this.modalRef = this.modalService.open(SpeRadiusInformationsComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeRadiusInformations.Show($item);
-    this.dlg.result.then((response :any)=> {}, () => {});
-  }
+// Aller à la corbeille
+$goToCorbeille(param?: string): void {
+  this.detailsTaskSubject.next({ action: 'refresh-list-my-tasks', param });
+}
 
-  $radiusLogs($item: any): void {
-    this.modalRef = this.modalService.open(SpeRadiusLogsComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-//this.dlg = this.frmSpeRadiusLogs.Show($item);
-    this.dlg.result.then((response:any)=> {}, () => {});
-  }
+// Soumettre
+$submit($item: any): void {
+  Swal.fire({
+    title: 'Confirmation',
+    text: 'Voulez-vous exécuter cette condition de service ?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonText: 'Oui',
+    cancelButtonText: 'Non',
+    allowOutsideClick: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let params : any ={};
+      //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche validée avec succès', true );
 
-  $updateRadiusPass($item: any): void {
-    this.modalRef = this.modalService.open(SpeRadiusPasswordComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeRadiusPassword.Show($item);
-    this.dlg.result.then((response:any) => {
-      this.$item.variables.password = response;
-    }, () => {});
-  }
-
-  $deconnexion($item: any): void {
-    this.modalRef = this.modalService.open(SpeDeconnexionComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeDeconnexion.Show($item);
-    this.dlg.result.then((response :any)=> {}, () => {});
-  }
-  $regularisation($item: any): void {
-    this.modalRef = this.modalService.open(SpeRegularisationComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeRegularisation.Show($item);
-    this.dlg.result.then((response:any) => {}, () => {});
-  }
-
-  $accounting($item: any): void {
-    this.modalRef = this.modalService.open(SpeAccountingComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-   // this.dlg = this.frmSpeAccounting.Show($item);
-    this.dlg.result.then((response :any)=> {}, () => {});
-  }
-
-  $messagerieTest($item: any): void {
-    this.modalRef = this.modalService.open(SpeMessagerieTestComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeMessagerieTest.Show($item);
-    this.dlg.result.then((response:any) => {}, () => {});
-  }
-
-  $updateMessageriePass($item: any): void {
-    this.modalRef = this.modalService.open(SpeMessageriePasswordComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-//this.dlg = this.frmSpeMessageriePasswordUpdate.Show($item);
-    this.dlg.result.then((response:any) => {}, () => {});
-  }
-  loadInfoQualificatif(): void {
-    const params = null;
-    this.apiMflow.getparamQualificatif({ request: params }).subscribe((response:any)=> {
-      if (response && this.commonUtilities.transResponse(response)) {
-        this.qualif1 = response;
-      } else {
-        Swal.fire('Information', 'Échec récupération Qualificatif!', 'info');
+      if (!this.commonUtilities.isNullOrEmptyValue($item.resolu)) {
+        $item.variables.resolu = $item.resolu.value;
       }
-    });
-  }
 
-  onChangeQualificatif(value: any): void {
-    this.$item.variables.qualificationN1 = value.libelle;
-    this.loadInfoQualificatif2(value);
-  }
+      params.taskItem = { ...$item };
+      params.commentaire = new this.dto.Commentaire();
+      params.commentaire.title = this.$getTaskLabel($item.etape);
+      params.commentaire.content = $item.commentaire;
 
-  onChangeQualificatif2(value: any): void {
-    this.$item.variables.qualificationN2 = value.q2;
-    this.$item.variables.cndService = value.assign;
-  }
-  loadInfoQualificatif2(value: any): void {
-    const infoQualifParams2: any = { q1: value.id };
-    switch (this.$item.variables.technologie) {
-      case 'ADSL':
-        infoQualifParams2.workflow = 'sav-adsl';
-        break;
-      case 'FTTH':
-        infoQualifParams2.workflow = 'sav-ftth';
-        break;
-      case 'LTE':
-        infoQualifParams2.workflow = 'sav-wimax';
-        break;
-      default:
-    }
-    this.apiMflow.getlistQualificatif2ByTechno({ request: infoQualifParams2 }).subscribe((response:any) => {
-      if (response && this.commonUtilities.transResponse(response)) {
-        this.qualif2 = response;
-      } else {
-        Swal.fire('Information', 'Échec récupération Qualificatif N2', 'info');
-      }
-    });
-  }
-  $submit($item: any): void {
-    Swal.fire({
-      title: 'Confirmation',
-      text: 'Voulez-vous exécuter cette condition de service ?',
-      icon: 'info',
-      showCancelButton: true,
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non'
-    }).then(result => {
-      if (result.isConfirmed) {
-        let params : any = {};
-        //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche validée avec succès', true);
-        params.taskItem = { ...$item };
-        params.commentaire = new this.dto.Commentaire();
-        params.commentaire.title = this.getTaskLabel($item.etape);
-        params.commentaire.content = $item.commentaire;
-
-        this.apiEngineService.submitTask({ request: params }).subscribe((response:any) => {
+      this.apiEngine.submitTask({'taskItem':params.taskItem, 'commentaire':params.commentaire}).subscribe(
+        (response: any) => {
           if (!response.hasError && !response.hasCustomError) {
-            this.goToCorbeille();
+            this.$goToCorbeille();
           }
-        });
-      }
-    });
-  }
+        },
+        (error: any) => {
+          console.error('Erreur lors de la soumission', error);
+        }
+      );
+    }
+  });
+}
 
-  $unlock($item: any): void {
-    Swal.fire({
-      title: 'Confirmation',
-      text: 'Voulez-vous libérer cette tâche ?',
-      icon: 'info',
-      showCancelButton: true,
-      confirmButtonText: 'Oui',
-      cancelButtonText: 'Non'
-    }).then(result => {
-      if (result.isConfirmed) {
-        let params : any = {};
-        //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche libérée avec succès', true);
-        params.taskItem = { ...$item };
-        this.apiEngineService.unlockTask({ request: params }).subscribe((response:any) => {
+// Libérer
+$unlock($item: any): void {
+  Swal.fire({
+    title: 'Confirmation',
+    text: 'Voulez-vous libérer cette tâche ?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonText: 'Oui',
+    cancelButtonText: 'Non',
+    allowOutsideClick: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let params : any ={};
+      //const params = new this.commonUtilities.RequestSw(0,0,false,null,null,true,null,'Tâche libérée avec succès',true );
+      params.taskItem = { ...$item };
+      this.apiEngine.unlockTask({ request: params }).subscribe(
+        (response: any) => {
           if (!response.hasError && !response.hasCustomError) {
-            this.goToCorbeille();
+            this.$goToCorbeille();
           }
-        });
-      }
-    });
-  }
+        },
+        (error: any) => {
+          console.error('Erreur lors du déverrouillage', error);
+        }
+      );
+    }
+  });
+}
 
-  $save($item: any): void {
-    let params : any = {};
-    //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche sauvegardée avec succès', true);
-    params.taskItem = { ...$item };
-    params.commentaire = new this.dto.Commentaire();
-    params.commentaire.title = this.getTaskLabel($item.etape);
-    params.commentaire.content = $item.commentaire;
+// Sauvegarder
+$save($item: any): void {
+  let params :any={};
+//const params = new this.commonUtilities.RequestSw( 0, 0,false,null,null,true,null,'Tâche sauvegardée avec succès',true);
 
-    this.apiEngineService.saveTask({ request: params }).subscribe((response:any) => {
+  params.taskItem = { ...$item };
+  params.commentaire = new this.dto.Commentaire();
+  params.commentaire.title = this.$getTaskLabel($item.etape);
+  params.commentaire.content = $item.commentaire;
+
+  this.apiEngine.saveTask({ request: params }).subscribe(
+    (response: any) => {
       if (!response.hasError && !response.hasCustomError) {
-        this.goToCorbeille('save');
+        this.$goToCorbeille('save');
       }
-    });
-  }
+    },
+    (error: any) => {
+      console.error('Erreur lors de la sauvegarde', error);
+    }
+  );
+}
+
+ngOnInit(): void {
+  // const itemParam = this.route.snapshot.paramMap.get('item');
+  // console.log('ITEM',itemParam)
+  // if (itemParam) {
+  //   this.$item = JSON.parse(itemParam);
+  //   this.$item.variables.cndService = null;
+  //   this.$item.listeResolu = this.commonUtilities.statutResolu();
+  // }
+}
 }

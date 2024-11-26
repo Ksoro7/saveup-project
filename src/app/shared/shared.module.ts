@@ -17,23 +17,23 @@ import { AttachDocumentComponent } from './modals/attach-document/attach-documen
 import { DropzoneComponent } from './components/dropzone/dropzone.component';
 import { AttributionRessourceComponent } from './modals/attribution-ressource/attribution-ressource.component';
 import { DateTimePickerComponent } from './components/date-time-picker/date-time-picker.component';
-import { CreateWorkcaseActivationComponent } from './modals/create-workcase-activation/create-workcase-activation.component';
-import { CreateWorkcaseCourrierComponent } from './modals/create-workcase-courrier/create-workcase-courrier.component';
-import { ViewNumeroComponent } from './modals/view-numero/view-numero.component';
-import { CreateWorkcaseMnemoniqueComponent } from './modals/create-workcase-mnemonique/create-workcase-mnemonique.component';
-import { CreateWorkcaseMfczebraComponent } from './modals/create-workcase-mfczebra/create-workcase-mfczebra.component';
-import { CreateWorkcaseIntegrationComponent } from './modals/create-workcase-integration/create-workcase-integration.component';
-import { CreateWorkcaseChangeFormuleComponent } from './modals/create-workcase-change-formule/create-workcase-change-formule.component';
-import { CreateWorkcasePortabiliteB2bComponent } from './modals/create-workcase-portabilite-b2b/create-workcase-portabilite-b2b.component';
-import { CreateWorkcasePortabiliteB2cComponent } from './modals/create-workcase-portabilite-b2c/create-workcase-portabilite-b2c.component';
-import { InformationSimComponent } from './modals/information-sim/information-sim.component';
-import { CreatePriseInteretComponent } from './modals/create-prise-interet/create-prise-interet.component';
 import { RouterModule } from '@angular/router';
 import { CreateReclamationComponent } from './modals/create-reclamation/create-reclamation.component';
 import {MatDialogModule} from "@angular/material/dialog";
 import { SpeRadiusLogsComponent } from './modals/spe-radius-logs/spe-radius-logs.component';
 import { SpeDeconnexionComponent } from './modals/spe-deconnexion/spe-deconnexion.component';
 import { SpeAccountingComponent } from './modals/spe-accounting/spe-accounting.component';
+import { UploadFileComponent } from './modals/upload-file/upload-file.component';
+import { UploadMaterielFileComponent } from './modals/upload-materiel-file/upload-materiel-file.component';
+import { ReassignTaskBlComponent } from './modals/reassign-task-bl/reassign-task-bl.component';
+import { ReassignTaskComponent } from './modals/reassign-task/reassign-task.component';
+import { InsertMaterielComponent } from './modals/insert-materiel/insert-materiel.component';
+import { SpeRegularisationComponent } from './modals/spe-regularisation/spe-regularisation.component';
+import { SpeRadiusPasswordComponent } from './modals/spe-radius-password/spe-radius-password.component';
+import { SpeMessageriePasswordComponent } from './modals/spe-messagerie-password/spe-messagerie-password.component';
+import { SpeMessagerieTestComponent } from './modals/spe-messagerie-test/spe-messagerie-test.component';
+import { SpeHeureNegativeComponent } from './modals/spe-heure-negative/spe-heure-negative.component';
+import { verificationNdComponent } from './modals/verification-nd/verification-nd.component';
 
 const ngWizardConfig: NgWizardConfig = {
   theme: THEME.default,
@@ -54,21 +54,23 @@ const maskConfig: Partial<IConfig> = {
     DropzoneComponent,
     AttributionRessourceComponent,
     DateTimePickerComponent,
-    CreateWorkcaseActivationComponent,
-    CreateWorkcaseCourrierComponent,
-    ViewNumeroComponent,
-    CreateWorkcaseMnemoniqueComponent,
-    CreateWorkcaseMfczebraComponent,
-    CreateWorkcaseIntegrationComponent,
-    CreateWorkcaseChangeFormuleComponent,
-    CreateWorkcasePortabiliteB2bComponent,
-    CreateWorkcasePortabiliteB2cComponent,
-    InformationSimComponent,
-    CreatePriseInteretComponent,
     CreateReclamationComponent,
     SpeRadiusLogsComponent,
     SpeDeconnexionComponent,
     SpeAccountingComponent,
+    UploadFileComponent,
+    UploadMaterielFileComponent,
+    ReassignTaskBlComponent,
+    ReassignTaskComponent,
+    InsertMaterielComponent,
+    SpeRegularisationComponent,
+    SpeRadiusPasswordComponent,
+    SpeMessageriePasswordComponent,
+    SpeMessagerieTestComponent,
+    SpeHeureNegativeComponent,
+    SpeDeconnexionComponent,
+    SpeAccountingComponent,
+    verificationNdComponent
   ],
   imports: [
     CommonModule,
@@ -86,6 +88,6 @@ const maskConfig: Partial<IConfig> = {
   ],
   
   providers: [WizardSteps],
-  exports: [TableComponent, DateTimePickerComponent, DropzoneComponent, CreateWorkcaseActivationComponent],
+  exports: [TableComponent, DateTimePickerComponent, DropzoneComponent, verificationNdComponent],
 })
 export class SharedModule {}

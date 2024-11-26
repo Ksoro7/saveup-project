@@ -9,7 +9,9 @@ import { SpeRegularisationComponent } from 'src/app/shared/modals/spe-regularisa
 import { SpeHeureNegativeComponent } from 'src/app/shared/modals/spe-heure-negative/spe-heure-negative.component';
 import { SpeAccountingComponent } from 'src/app/shared/modals/spe-accounting/spe-accounting.component';
 import { SpeDeconnexionComponent } from 'src/app/shared/modals/spe-deconnexion/spe-deconnexion.component';
-import { ApiMFlowService } from 'src/app/shared/services/rest-api.service';
+import { ApiEngineServices, ApiMFlowService } from 'src/app/shared/services/rest-api.service';
+import { Subject } from 'rxjs';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-responsable-de-zone',
@@ -17,200 +19,133 @@ import { ApiMFlowService } from 'src/app/shared/services/rest-api.service';
   styleUrls: ['./responsable-de-zone.component.scss']
 })
 export class ResponsableDeZoneComponent implements OnInit {
-  listEntreprisePrestataireBl: any;
-  hidethis: boolean = false;
-  actor: any;
-  filterActor: any[] = [];
-  $item: any;
-  private dlg: any = null;
-  private zoneClient: any = null;
-  $listActor: any;
-  modalRef: any;
+//
+  
+documents: Document[] = [];
+$item: any = {};
+private detailsTaskSubject = new Subject<any>();
 
-  constructor(
-    private http: HttpClient,
-    private commonUtilities: CommonUtilitiesService,
-    private dto: DtoServicesService,
-    private route: ActivatedRoute,
-    private security: SecurityService,
-    private modalService: NgbModal,
-    private apiMflow:ApiMFlowService
-    
-  ) { }
+constructor(
+  private commonUtilities: CommonUtilitiesService,
+  private dto: DtoServicesService,
+  private route: ActivatedRoute,
+  private apiEngine:ApiEngineServices
+) {
+  /** Get task from history or corbeille services  */
+  this.$item = history.state.data ? history.state.data.task : [];
+  console.log('ITEM',this.$item)
+  // Recevoir les données de l'événement 'details-task'
+  // this.detailsTaskSubject.subscribe((data:any) => {
+  //   this.$item = data.task;
+  // });
+}
 
-  ngOnInit(): void {
-    this.listEntreprisePrestataireBl = this.commonUtilities.listEntreprisePrestataireBl();
-    this.route.params.subscribe(params => {
-      this.$item = params['task'];
-    });
-  }
+// Récupérer le libellé de la tâche
+$getTaskLabel(step: string): string {
+  return this.dto.GetLabelTask(step);
+}
 
-  private getTaskLabel(step: string): string {
-    return this.dto.GetLabelTask(step);
-  }
+// Aller à la corbeille
+$goToCorbeille(param?: string): void {
+  this.detailsTaskSubject.next({ action: 'refresh-list-my-tasks', param });
+}
 
-  goToCorbeille(param: any): void {
-    // Emission d'un événement pour rafraîchir la liste des tâches
-  }
+// Soumettre
+$submit($item: any): void {
+  Swal.fire({
+    title: 'Confirmation',
+    text: 'Voulez-vous exécuter cette condition de service ?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonText: 'Oui',
+    cancelButtonText: 'Non',
+    allowOutsideClick: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let params : any ={};
+      //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, true, null, 'Tâche validée avec succès', true );
 
-  autocomplete(value: string): void {
-    this.hidethis = !value;
-    if (!value) return;
-
-    this.filterActor = this.$listActor.filter((actor:any) => {
-      const af = actor.nom;
-      return af && af.toLowerCase().includes(value.toLowerCase());
-    });
-  }
-
-  fillAutoTextbox(value: any): void {
-    this.actor = value;
-    this.$item.variables.technicien = value.login;
-    this.hidethis = true;
-  }
-
-  private toCamelWord(word: string): string {
-    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-  }
-
-  regularisation($item: any): void {
-    this.modalRef = this.modalService.open(SpeRegularisationComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeRegularisation.Show($item);
-    this.dlg.result.then(
-      (response:any) => { /* Marquer comme lue */ },
-      () => { /* Ne rien faire */ }
-    );
-  }
-
-  heureNegative($item: any): void {
-    this.modalRef = this.modalService.open(SpeHeureNegativeComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeHeureNegative.Show($item);
-    this.dlg.result.then(
-      (response:any) => { /* Marquer comme lue */ },
-      () => { /* Ne rien faire */ }
-    );
-  }
-
-  accounting($item: any): void {
-    this.modalRef = this.modalService.open(SpeAccountingComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeAccounting.Show($item);
-    this.dlg.result.then(
-      (response:any) => { /* Marquer comme lue */ },
-      () => { /* Ne rien faire */ }
-    );
-  }
-
-  deconnexion($item: any): void {
-    this.modalRef = this.modalService.open(SpeDeconnexionComponent,
-      {
-        centered: true,
-        backdrop: 'static',
-        size: 'xl',
-        windowClass: 'ping-box'
-      });
-    //this.dlg = this.frmSpeDeconnexion.Show($item);
-    this.dlg.result.then(
-      (response:any) => { /* Marquer comme lue */ },
-      () => { /* Ne rien faire */ }
-    );
-  }
-
-  genererOT($item: any): void {
-    let params : any = {};
-    //const params = new this.commonUtilities.RequestSw(0, 0, false, null, null, false, null, null, true);
-    params.ficheMaintenanceOT = {
-      nomClientOT: $item.variables.nomClient,
-      contactClientOT: $item.variables.telephone1 || ' ',
-      loginClientOT: $item.variables.loginClient || ' ',
-      emailClientOT: $item.variables.loginClient || ' ',
-      formuleOT: $item.variables.offre || ' ',
-      adresseGeographiqueOT: $item.variables.ville || ' ',
-      ndOT: $item.variables.nd || ' ',
-      portOT: $item.variables.port || ' ',
-      neOT: $item.variables.NE || ' ',
-      transportOT: $item.variables.transport || ' ',
-      distributionOT: $item.variables.distribution || ' ',
-      repartiteurOT: $item.variables.repartiteur || ' ',
-      srOT: $item.variables.sr || ' ',
-      apTransportOT: $item.variables.APTransport || ' ',
-      apDistributionOT: $item.variables.APDistribution || ' ',
-      adresseMacOT: $item.variables.mac || ' ',
-      snOT: $item.variables.sn || ' ',
-      couleurPbOT: this.toCamelWord($item.variables.pb_color) || ' ',
-      couleurCbOT: this.toCamelWord($item.variables.cb_color) || ' ',
-      couleurPtoOT: this.toCamelWord($item.variables.pto_color) || ' ',
-      cbOT: $item.variables.cb || ' ',
-      ptoOT: $item.variables.pto || ' ',
-      jarretiereOT: $item.variables.jarretiere || ' ',
-      nomTiroirDistributionOT: $item.variables.pd_nom_tiroir || ' ',
-      referenceOltOT: $item.variables.objectName || ' ',
-      typeSroOT: $item.variables.pd_typ || ' ',
-      nomSroOT: $item.variables.pd_nom || ' ',
-      nomTiroirTransportOT: $item.variables.pd_nom_tiroir || ' ',
-      plotTransportOT: $item.variables.plotTransport || ' ',
-      plotDistributionOT: $item.variables.plotDistribution || ' ',
-      siteOT: $item.variables.site || ' ',
-      nomPbOT: $item.variables.pb_nom || ' ',
-      cassetteOT: $item.variables.pb_cassette || ' ',
-      fibreOT: $item.variables.pb_fibre || ' ',
-      dateExpirationOT: $item.variables.dateExpiration || ' ',
-      dateAbonnementOT: $item.variables.dateCommande || ' ',
-      dateCreationReclamationsOT: $item.dateCreateDossier || ' ',
-      qualificationsNiveauUnOT: $item.variables.qualificationN1 || ' ',
-      qualificationsNiveauDeuxOT: $item.variables.qualificationN2 || ' ',
-      numeroFicheOT: `OCI/FM/MM/${$item.idDossier}`,
-      dateGenerationFicheOT: (new Date()).toLocaleString().replace("à", "")
-    };
-
-    switch ($item.variables.technologie) {
-      case "ADSL":
-        this.apiMflow.printFicheMaintenanceSAVOT({ request: params });
-        break;
-      case "FTTH":
-        this.apiMflow.printFicheInterventionFtth({ request: params });
-        break;
-      default:
-        break;
-    }
-  }
-
-  loadRessourcesFibreClient(): void {
-    const params = { data: { nd: this.$item.variables.nd }, takeAll: true };
-    this.apiMflow.getInfoTechniqueFTTH({ request: params }).subscribe((response:any) => {
-      if (!response.hasError) {
-        const ressources = { ...response.jointExternItems[0] };
-        if (!this.commonUtilities.isNullOrEmptyValue(response.zoneCode))
-          this.$item.variables.nro = response.zoneCode;
-
-        if (!this.commonUtilities.isNullOrEmptyValue(ressources.quartier))
-          this.$item.variables.quartier = ressources.quartier;
-        // ... (mapping other variables as in original code)
+      if (!this.commonUtilities.isNullOrEmptyValue($item.resolu)) {
+        $item.variables.resolu = $item.resolu.value;
       }
-    });
-  }
 
-  onChangePrestataire(): void {
-    if (this.commonUtilities.isNullOrEmptyValue(this.zoneClient)) {
-      this.$item.variables.unite = `Role_FTTH_Technicien_${this.$item.variables.SEGMENT_MARCHE}_${this.$item.variables.prestataire}`;
-      this.$item.variables.chefZone = `Role_FTTH_Responsable_Zone_${this.$item.variables.SEGMENT_MARCHE}_${this.$item.variables.prestataire}`;
+      params.taskItem = { ...$item };
+      params.commentaire = new this.dto.Commentaire();
+      params.commentaire.title = this.$getTaskLabel($item.etape);
+      params.commentaire.content = $item.commentaire;
+
+      this.apiEngine.submitTask({'taskItem':params.taskItem, 'commentaire':params.commentaire}).subscribe(
+        (response: any) => {
+          if (!response.hasError && !response.hasCustomError) {
+            this.$goToCorbeille();
+          }
+        },
+        (error: any) => {
+          console.error('Erreur lors de la soumission', error);
+        }
+      );
     }
-  }
+  });
+}
+
+// Libérer
+$unlock($item: any): void {
+  Swal.fire({
+    title: 'Confirmation',
+    text: 'Voulez-vous libérer cette tâche ?',
+    icon: 'info',
+    showCancelButton: true,
+    confirmButtonText: 'Oui',
+    cancelButtonText: 'Non',
+    allowOutsideClick: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let params : any ={};
+      //const params = new this.commonUtilities.RequestSw(0,0,false,null,null,true,null,'Tâche libérée avec succès',true );
+      params.taskItem = { ...$item };
+      this.apiEngine.unlockTask({ request: params }).subscribe(
+        (response: any) => {
+          if (!response.hasError && !response.hasCustomError) {
+            this.$goToCorbeille();
+          }
+        },
+        (error: any) => {
+          console.error('Erreur lors du déverrouillage', error);
+        }
+      );
+    }
+  });
+}
+
+// Sauvegarder
+$save($item: any): void {
+  let params :any={};
+//const params = new this.commonUtilities.RequestSw( 0, 0,false,null,null,true,null,'Tâche sauvegardée avec succès',true);
+
+  params.taskItem = { ...$item };
+  params.commentaire = new this.dto.Commentaire();
+  params.commentaire.title = this.$getTaskLabel($item.etape);
+  params.commentaire.content = $item.commentaire;
+
+  this.apiEngine.saveTask({ request: params }).subscribe(
+    (response: any) => {
+      if (!response.hasError && !response.hasCustomError) {
+        this.$goToCorbeille('save');
+      }
+    },
+    (error: any) => {
+      console.error('Erreur lors de la sauvegarde', error);
+    }
+  );
+}
+
+ngOnInit(): void {
+  // const itemParam = this.route.snapshot.paramMap.get('item');
+  // console.log('ITEM',itemParam)
+  // if (itemParam) {
+  //   this.$item = JSON.parse(itemParam);
+  //   this.$item.variables.cndService = null;
+  //   this.$item.listeResolu = this.commonUtilities.statutResolu();
+  // }
+}
 }

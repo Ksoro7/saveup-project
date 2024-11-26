@@ -19,12 +19,12 @@ export const PROCESS_CONFIG = {
 
 /** lister les variables du process */
 export const VARIABLES_TO_SHOW = [
-  { "id": "1", "displayName": "Compte client", "key": "compteClient" },
-  { "id": "2", "displayName": "Raison sociale", "key": "nom" },
+  // { "id": "1", "displayName": "Compte client", "key": "compteClient" },
+  // { "id": "2", "displayName": "Raison sociale", "key": "nom" },
   { "id": "3", "displayName": "Interlocuteur", "key": "interlocuteur" },
   { "id": "4", "displayName": "Contact mobile", "key": "mobileClient" },
-  { "id": "5", "displayName": "Email", "key": "email" },
-  { "id": "6", "displayName": "Type de client", "key": "typeClient" },
+  // { "id": "5", "displayName": "Email", "key": "email" },
+  // { "id": "6", "displayName": "Type de client", "key": "typeClient" },
   { "id": "7", "displayName": "Type de demande", "key": "typeCommande" },
   { "id": "8", "displayName": "Priorité", "key": "priorite" },
   { "id": "9", "displayName": "Commercial", "key": "commercial" },

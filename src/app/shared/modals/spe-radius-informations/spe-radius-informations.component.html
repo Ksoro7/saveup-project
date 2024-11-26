@@ -1,1 +1,122 @@
-<p>spe-radius-informations works!</p>
+<div class="modal-header">
+    <h4 class="modal-title">&nbsp;
+        <i class="icon-doc"></i>&nbsp; Radius Information
+    </h4>
+</div>
+<div class="modal-body">
+    <form name="frmSpeRadiusInformations" (ngSubmit)="submit($item)">
+        <div class="row">
+            <section class="panel" style="padding: 0; margin: 0;">
+                <div class="panel-body" style="padding: 0; margin: 0;">
+                    <!-- BEGIN MAIN CONTENT -->
+                    <div class="row">
+                        <!-- BEGIN FORM-->
+                        <fieldset>
+                            <h4>Informations 1</h4>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <!-- <t-advanced
+                                        [titre]="$advancedTableCheck .title"
+                                        [search]="$advancedTableCheck .search"
+                                        [itemsPerPage]="$advancedTableCheck .itemsPerPage"
+                                        [count]="$advancedTableCheck .count"
+                                        [datasource]="$advancedTableCheck .dataSource"
+                                        [columns]="$advancedTableCheck .columns"
+                                        [takeAll]="$advancedTableCheck .takeAll"
+                                        [showDetails]="$advancedTableCheck .showDetails"
+                                        (refresh)="$advancedTableCheck .loadItems()"
+                                        (searchItem)="$advancedTableCheck .searchItem(valueSearch)"
+                                        (showDetailsItem)="$advancedTableCheck .showDetailsItem($item)"
+                                        [detailsWorkcase]="$advancedTableCheck .detailsWorkcase"
+                                        (showDetailsWorkcase)="$advancedTableCheck.showDetailsWorkcase($item)"
+                                        (delete)="$advancedTableCheck.delete"
+                                        [listItems]="$advancedTableCheck.listItems"
+                                        (deleteItem)="$advancedTableCheck.deleteItem($item)"
+                                        (modify)="$advancedTableCheck.modify"
+                                        (modifyItem)="$advancedTableCheck.modifyItem($item)"
+                                        (unlock)="$advancedTableCheck.unlock"
+                                        (unlockItem)="$advancedTableCheck.unlockItem($item)"
+                                        (changePage)="$advancedTableCheck.changePage(startIndex, lastIndex)"
+                                        (selectItem)="$advancedTableCheck.selectItem">
+                                    </t-advanced> -->
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <h4>Informations 2</h4>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <!-- Composant similaire au précédent, pour la cohérence, vérifiez les propriétés et noms de variables -->
+                                    <!-- <t-advanced
+                                        [titre]=" $advancedTableReply.title"
+                                        [search]=" $advancedTableReply.search"
+                                        [itemsPerPage]=" $advancedTableReply.itemsPerPage"
+                                        [count]=" $advancedTableReply.count"
+                                        [datasource]=" $advancedTableReply.dataSource"
+                                        [columns]=" $advancedTableReply.columns"
+                                        [takeAll]=" $advancedTableReply.takeAll"
+                                        [showDetails]=" $advancedTableReply.showDetails"
+                                        (refresh)=" $advancedTableReply.loadItems()"
+                                        (searchItem)=" $advancedTableReply.searchItem(valueSearch)"
+                                        (showDetailsItem)=" $advancedTableReply.showDetailsItem($item)"
+                                        [detailsWorkcase]=" $advancedTableReply.detailsWorkcase"
+                                        (showDetailsWorkcase)=" $advancedTableReply.showDetailsWorkcase($item)"
+                                        (delete)=" $advancedTableReply.delete"
+                                        [listItems]=" $advancedTableReply.listItems"
+                                        (deleteItem)=" $advancedTableReply.deleteItem($item)"
+                                        (modify)=" $advancedTableReply.modify"
+                                        (modifyItem)=" $advancedTableReply.modifyItem($item)"
+                                        (unlock)=" $advancedTableReply.unlock"
+                                        (unlockItem)=" $advancedTableReply.unlockItem($item)"
+                                        (changePage)=" $advancedTableReply.changePage(startIndex, lastIndex)"
+                                        (selectItem)=" $advancedTableReply.selectItem">
+                                    </t-advanced> -->
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <h4>Informations 3</h4>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <!-- Même composant avec variables adaptées -->
+                                    <!-- <t-advanced
+                                        [titre]=" $advancedTableGroupe.title"
+                                        [search]=" $advancedTableGroupe.search"
+                                        [itemsPerPage]=" $advancedTableGroupe.itemsPerPage"
+                                        [count]=" $advancedTableGroupe.count"
+                                        [datasource]=" $advancedTableGroupe.dataSource"
+                                        [columns]=" $advancedTableGroupe.columns"
+                                        [takeAll]=" $advancedTableGroupe.takeAll"
+                                        [showDetails]=" $advancedTableGroupe.showDetails"
+                                        (refresh)=" $advancedTableGroupe.loadItems()"
+                                        (searchItem)=" $advancedTableGroupe.searchItem(valueSearch)"
+                                        (showDetailsItem)=" $advancedTableGroupe.showDetailsItem($item)"
+                                        [detailsWorkcase]=" $advancedTableGroupe.detailsWorkcase"
+                                        (showDetailsWorkcase)=" $advancedTableGroupe.showDetailsWorkcase($item)"
+                                        (delete)=" $advancedTableGroupe.delete"
+                                        [listItems]=" $advancedTableGroupe.listItems"
+                                        (deleteItem)=" $advancedTableGroupe.deleteItem($item)"
+                                        (modify)=" $advancedTableGroupe.modify"
+                                        (modifyItem)=" $advancedTableGroupe.modifyItem($item)"
+                                        (unlock)=" $advancedTableGroupe.unlock"
+                                        (unlockItem)=" $advancedTableGroupe.unlockItem($item)"
+                                        (changePage)=" $advancedTableGroupe.changePage(startIndex, lastIndex)"
+                                        (selectItem)=" $advancedTableGroupe.selectItem">
+                                    </t-advanced> -->
+                                </div>
+                            </div>
+                        </fieldset>
+                        <!-- END FORM-->
+                    </div>
+                    <!-- fin corps de votre formulaire -->
+                </div>
+            </section>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default default pull-left" (click)="cancel()">Annuler</button>
+            <button type="button" class="btn dark" (click)="speDeconnexion()">Déconnexion</button>
+            <button type="button" class="btn dark" (click)="speHeureNegative()">Heure Négative</button>
+            <button type="button" class="btn dark" (click)="speRegularisation()">Régularisation</button>
+        </div>
+    </form>
+</div>

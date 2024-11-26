@@ -31,20 +31,22 @@
                   <i class="fa fa-filter"></i>
                 </span>
                 <input placeholder="Filtrer par id dossier.." [(ngModel)]="idDossierFilter"
-                  class="form-control cust-form-control input-sm" type="text"
-                  (input)="filterData(idDossierFilter)" />
-                <button class="btn btn-dark" type="button" (click)="taskTableDefinition.loadItem()"><i class="fas fa-redo-alt"></i>&nbsp;Actualiser</button>
+                  class="form-control cust-form-control input-sm" type="text" (input)="filterData(idDossierFilter)" />
+                <button class="btn btn-dark" type="button" (click)="taskTableDefinition.loadItem()"><i
+                    class="fas fa-redo-alt"></i>&nbsp;Actualiser</button>
               </div>
             </div>
           </div>
         </div>
         <div class="task-list px-3">
           <!-- Loader -->
-          <span class="loader-wrapper mt-4" id="loader-1" style="display: flex; justify-content: center" *ngIf="isLoading">
+          <span class="loader-wrapper mt-4" id="loader-1" style="display: flex; justify-content: center"
+            *ngIf="isLoading">
             <span class="multiple-circle-loader"></span>
           </span>
           <!-- if not task -->
-          <div class="call-to-action-txt" style="font-size: 1.4rem !important;" *ngIf="!isLoading && tasksList.length === 0">aucune tâche</div>
+          <div class="call-to-action-txt" style="font-size: 1.4rem !important;"
+            *ngIf="!isLoading && tasksList.length === 0">aucune tâche</div>
           <!-- task card -->
           <div *ngFor='let task of tasksList' class="col-sm-12  task" (click)="showDetailsTask(task)"
             [ngClass]="{'selected-task' : selectedTask?.idTache == task.idTache}">
@@ -59,8 +61,16 @@
                   <i class="fa fa-circle"
                     style="font-size: 6px; margin-top: -5px; margin: 0 2px; position: relative; top: -2px"></i>&nbsp;
                   ID Tâche:&nbsp;{{task.idTache}}&nbsp;
+
+                  <!-- <span *ngIf="task.delai !== '3'" [ngClass]="{'badge-danger': task.delai === '0','badge-warning': task.delai === '1',
+                    'badge-success': task.delai === '2'}" class="badge badge-pill" style="margin: 0 5px;"> <b>{{
+                      task.passDelai[0] }} h</b> 
+                      <span *ngIf="task.delai[1] !== 'null'">
+                      ({{ task.delai[1] }} restant)
+                    </span>
+                  </span> -->
                 </h6>
-                <h5 class="stepLabel">{{task.displayName}}</h5>
+                <h5 class="stepLabel">{{task.etape}}</h5>
               </div>
               <!-- begin dynamic data -->
               <div class="col-sm-9 pb-2 pl-0">
@@ -69,7 +79,8 @@
                     <div class="form-group only-display-form form-md-line-input">
                       <label class="variableLabel">{{param['label']}}</label>
                       <div class="form-control variableValue ">
-                        <span *ngIf="task.variables && task.variables[param['key']]">{{task.variables[param['key']]}}</span>
+                        <span
+                          *ngIf="task.variables && task.variables[param['key']]">{{task.variables[param['key']]}}</span>
                         <span *ngIf="!task.variables || !task.variables[param['key']]">-</span>
                       </div>
                     </div>
@@ -77,7 +88,8 @@
                 </div>
               </div>
               <div class="col-sm-3 pb-2 px-0 text-right">
-                <span class="type-pill" [ngClass]="{'blue': task.variables.typeCommande === 'portabilite', 'green' : task.variables.typeCommande === 'decouverte', 'purple' : (task.variables.typeCommande === 'activation' || task.variables.typeCommande === 'integration') }">{{task.variables.typeCommande}}</span>
+                <span class="type-pill"
+                  [ngClass]="{'blue': task.variables.typeCommande === 'portabilite', 'green' : task.variables.typeCommande === 'decouverte', 'purple' : (task.variables.typeCommande === 'activation' || task.variables.typeCommande === 'integration') }">{{task.variables.typeCommande}}</span>
               </div>
               <!-- end dynamic data -->
               <div class="col-sm-8 pl-0" align="left">
@@ -101,5 +113,3 @@
     </div>
   </div>
 </div>
-
-
