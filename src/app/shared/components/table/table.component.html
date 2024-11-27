@@ -35,7 +35,9 @@
           </th>
           <th style="text-align: center" *ngIf="tableDefinition.selectedItem">#</th>
           <!-- dynamic column -->
-          <th *ngFor="let column of tableDefinition.columnsDef" class="text-center">{{column.libelle}}</th>
+          <th *ngFor="let column of tableDefinition.columnsDef" class="text-center">{{column.libelle}}
+            
+          </th>
           <!-- action column -->
           <th style="text-align: center" *ngIf="tableDefinition.actionZone && !tableDefinition.actionZoneFloat">
             Actions

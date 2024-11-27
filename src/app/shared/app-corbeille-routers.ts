@@ -1,3 +1,5 @@
+import { ParametrageAdresseIpMessagerieComponent } from "../corbeille/parametrage-adresse-ip-messagerie/parametrage-adresse-ip-messagerie.component";
+
 /**********************************************
  * Definir les routes des différentes corbeilles
  * // "stepName" : "corbeille router"
@@ -28,6 +30,7 @@ export const CORBEILLE_ROUTER = {
   'TMC Application' : 'tmc-application',
   'TMC Facturation' : 'tmc-facturation',
   'SIS' : 'sis',
+  'Parametrage adresse IP / messagerie':'parametrage-adresse-ip-messagerie',
   
 
 

@@ -90,11 +90,13 @@
               <button button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
               aria-expanded="false"(click)="dropdowAction()" >Action<i class="fa fa-angle-up"></i>
               </button>
-              <ng-container  *ngIf="btnAction" class="dropup-menu" role="menu">
-                <li *ngFor="let qualif of qualif1; let i = index">
+              <ng-container  *ngIf="btnAction" role="menu">
+                <div class="dropdown-menu btn-action">
+                <li *ngFor="let qualif of qualif1; let i = index" class="action">
                   <a href="#" (click)="doClick(qualif)">{{qualif.libelle}}</a>
                 </li>
                 <li class="divider"></li>
+              </div>
               </ng-container>
             </div>
           </td>
@@ -113,6 +115,7 @@
           <tr>
             <th class="text-uppercase text-secondary text-sm text-center opacity-8">ID Dossier</th>
             <th class="text-uppercase text-secondary text-sm text-center opacity-8">Date création</th>
+            <th class="text-uppercase text-secondary text-sm text-center opacity-8">Date fin</th>
             <th class="text-uppercase text-secondary text-sm text-center opacity-8">Etat</th>
             <th class="text-uppercase text-secondary text-sm text-center opacity-8">Qualificatif N1</th>
             <th class="text-uppercase text-secondary text-sm text-center opacity-8">Qualificatif N2</th>

@@ -36,7 +36,12 @@ export const VARIABLES_TO_SHOW = [
 ];
 
 export const ROLE_ACCESS_FCT = [
-  "Role_ME_Initiateur"
+  "Role_SAV_AFL_Initiateur",
+        "Role_SAV_AFL_Responsable_Zone",
+        "Role_SAV_AFL_Corner",
+        "Role_SAV_AFL_ServiceConsommateur",
+        "Role_SAV_AFL_OSS",
+        "Role_SAV_AFL_Responsable_Zone_BL"
 ]
 
 /** */

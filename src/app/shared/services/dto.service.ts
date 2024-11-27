@@ -243,6 +243,14 @@ session: any;
     return keys[step] ? tasks[keys[step]] : "Tâche non trouvée";
   }
   
+
+  TaskIntervention  () {
+    return [
+        {
+            name: "Technicien",
+            value: "Technicien intervention"
+        }];
+};
   }
 
  

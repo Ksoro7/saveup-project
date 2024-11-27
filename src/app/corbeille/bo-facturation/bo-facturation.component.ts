@@ -21,8 +21,9 @@ import Swal from 'sweetalert2';
 })
 export class BoFacturationComponent implements OnInit {
  //
- 
-  @Output() isSubmit= new EventEmitter<any>();
+ isCreatingWorkcase: boolean = false;
+
+  @Output() isSubmit= new EventEmitter<void>();
  documents: Document[] = [];
  $item: any = {};
  private detailsTaskSubject = new Subject<any>();
@@ -77,17 +78,20 @@ export class BoFacturationComponent implements OnInit {
        params.commentaire = new this.dto.Commentaire();
        params.commentaire.title = this.$getTaskLabel($item.etape);
        params.commentaire.content = $item.commentaire;
- 
+       
+       this.isCreatingWorkcase = true;
        this.apiEngine.submitTask({
          'taskItem':params.taskItem, 
          'commentaire':params.commentaire}).subscribe(
          (response: any) => {
            if (!response.hasError && !response.hasCustomError) {
+            this.isSubmit.emit();
              this._router.navigate([`mytasks`]);
            }
            this._toastr.success('Tâche validée avec succès !');
          },
          (error: any) => {
+          this.isCreatingWorkcase = true;
            console.error('Erreur lors de la soumission', error);
          }
        );

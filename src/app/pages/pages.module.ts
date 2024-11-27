@@ -8,11 +8,11 @@ import { SharedModule } from '../shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbActiveModal, NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterModule } from '@angular/router';
-import { SupervisionComponent } from './supervision/supervision.component';
+import { PlusComponent} from './Plus/plus.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
-  declarations: [MyTasksComponent, TaskGroupComponent, TaskOfferComponent, SearchWorkcaseComponent, SupervisionComponent],
+  declarations: [MyTasksComponent, TaskGroupComponent, TaskOfferComponent, SearchWorkcaseComponent, PlusComponent],
   imports: [
     CommonModule,
     SharedModule,

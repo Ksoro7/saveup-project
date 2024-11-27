@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbDateStruct, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -19,7 +19,9 @@ import { DtoServicesService } from 'src/app/shared/services/dto.service';
 })
 export class CorrectionRadiusComponent implements OnInit {
  //
-  
+ isCreatingWorkcase: boolean = false;
+
+  @Output() isSubmit= new EventEmitter<void>();
  documents: Document[] = [];
  $item: any = {};
  private detailsTaskSubject = new Subject<any>();
@@ -74,17 +76,20 @@ export class CorrectionRadiusComponent implements OnInit {
        params.commentaire = new this.dto.Commentaire();
        params.commentaire.title = this.$getTaskLabel($item.etape);
        params.commentaire.content = $item.commentaire;
- 
+       
+       this.isCreatingWorkcase = true;
        this.apiEngine.submitTask({
          'taskItem':params.taskItem, 
          'commentaire':params.commentaire}).subscribe(
          (response: any) => {
            if (!response.hasError && !response.hasCustomError) {
+            this.isSubmit.emit();
              this._router.navigate([`mytasks`]);
            }
            this._toastr.success('Tâche validée avec succès !');
          },
          (error: any) => {
+          this.isCreatingWorkcase = true;
            console.error('Erreur lors de la soumission', error);
          }
        );
@@ -149,13 +154,14 @@ export class CorrectionRadiusComponent implements OnInit {
    );
  }
  
+
  ngOnInit(): void {
    // const itemParam = this.route.snapshot.paramMap.get('item');
    // console.log('ITEM',itemParam)
    // if (itemParam) {
    //   this.$item = JSON.parse(itemParam);
    //   this.$item.variables.cndService = null;
-    this.$item.listeResolu = this.commonUtilities.statutResolu();
+   this.$item.listeResolu = this.commonUtilities.statutResolu();
    // }
  }
 }

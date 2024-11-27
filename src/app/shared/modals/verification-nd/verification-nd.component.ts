@@ -23,15 +23,15 @@ export class verificationNdComponent implements OnInit {
   @Input() title!: string;
   @Input() idDossier!: any;
   @Input() idTache!: any;
-   btnAction=false;
+  btnAction = false;
   isLoading = false;
   showHistory = false;
-  dlg : any;
+  dlg: any;
   qt: any;
   qt1: any;
   qtKeys: any;
   qualif1: any = [];
-  $historyData : any = [];
+  $historyData: any = [];
   $item = {
     nd: '',
     loginClient: ''
@@ -81,7 +81,7 @@ export class verificationNdComponent implements OnInit {
 
   constructor(
     public _activeModal: NgbActiveModal,
-    public modalService : NgbModal,
+    public modalService: NgbModal,
     public _util: Utilities,
     private _toastr: ToastrService,
     private _apiEngine: ApiEngineServices,
@@ -92,18 +92,18 @@ export class verificationNdComponent implements OnInit {
   ) {
     this.currentActorLogin =
       this._storageService.getCurrentActor()?.actor.login;
-      this.step1Form = this.fb.group({
-        statutClient: ['ancien', [Validators.required]],
-        compteClient: ['', [Validators.required]],
-        raisonSociale: ['', [Validators.required]],
-        nomCorrespondant: [''],
-        nd: [''],
-        login: [''],
-        contact: ['', [Validators.minLength(10),Validators.maxLength(10)]],
-        email: ['', [Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]],
-        commercial: ['', [Validators.required]],
-        priorite: ['Normal', [Validators.required]],
-      });
+    this.step1Form = this.fb.group({
+      statutClient: ['ancien', [Validators.required]],
+      compteClient: ['', [Validators.required]],
+      raisonSociale: ['', [Validators.required]],
+      nomCorrespondant: [''],
+      nd: [''],
+      login: [''],
+      contact: ['', [Validators.minLength(10), Validators.maxLength(10)]],
+      email: ['', [Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')]],
+      commercial: ['', [Validators.required]],
+      priorite: ['Normal', [Validators.required]],
+    });
     // this.step1Form = new FormGroup({
     //   statutClient: new FormControl('ancien', [Validators.required]),
     //   compteClient: new FormControl('', [Validators.required]),
@@ -206,31 +206,31 @@ export class verificationNdComponent implements OnInit {
   }
 
 
-//rechercher
-    loadInfoClient() {
+  //rechercher
+  loadInfoClient() {
     this.showHistory = false;
     // const params = this._commonUtilities.RequestSw(0, 0, false, null, null, false, null, null, true);
-    let params : any = {};
+    let params: any = {};
     params.token = "vlXIODPQRtiHN1MOM8OR/eMdSrSJ4nm7+vkU2QNhjd/g2fn17GovGlxwT0kcWkawKn4D5M93J/QMAVY8v9sSG31FGsKkhhjk9bZDM3oKWCk=";
     params.tag = "generic";
     params.operation = "searchBscs";
 
     if (this._commonUtilities.isNullOrEmptyValue(this.$item.nd)) {
-      params.nd = this.$item.nd ;
-      console.log('Submit 2',this.$item)
+      params.nd = this.$item.nd;
+      console.log('Submit 2', this.$item)
     } else {
-      params.nd = this.$item.loginClient ;
+      params.nd = this.$item.loginClient;
     }
     params.nd = this.step1Form.controls['nd'].value;
     //console.log('ND:',this.step1Form.value)
     //params.nd = this.step1Form.get('nd');
     //console.log('Submit 3 ',params.nd)
     this._apiMflow.getInfoClient({
-      token :params.token,
+      token: params.token,
       nd: params.nd,
-      tag :params.tag ,
-      operation :params.operation,
-       }).subscribe(
+      tag: params.tag,
+      operation: params.operation,
+    }).subscribe(
       (response: any) => {
         if (response.hasError && response.status.code === "800" && response.status.message === "") {
           this.isLoading = false;
@@ -284,16 +284,15 @@ export class verificationNdComponent implements OnInit {
     );
   }
 
-   getInfoClientInBDRessource(nd: string): any {
+  getInfoClientInBDRessource(nd: string): any {
     const params = {
       data: { nd },
       takeAll: true
     };
-  this._apiMflow.getInfoTechniqueFTTH({ data : { nd : params.data.nd}}).subscribe(
-    (response:any) => {
-    if (!response.hasError && this._commonUtilities.transResponse(response))
-       {
-            if(response.status.code === "800") this.qt = Object.assign({}, response, this.qt);
+    this._apiMflow.getInfoTechniqueFTTH({ data: { nd: params.data.nd } }).subscribe(
+      (response: any) => {
+        if (!response.hasError && this._commonUtilities.transResponse(response)) {
+          if (response.status.code === "800") this.qt = Object.assign({}, response, this.qt);
           //resolve(this.qt);
           // return this.qt
           this.isLoading = false;
@@ -309,26 +308,27 @@ export class verificationNdComponent implements OnInit {
             cancelButtonText: 'Non',
             allowOutsideClick: false,
           })
-           } },
+        }
+      },
       function (error) {
       }
     )
-      }
+  }
 
 
-//fonction submit
+  //fonction submit
 
-submit(): void {
-  // Initialiser les valeurs avant de faire la recherche
-  this.isLoading = true;
-  this.qt = null;
-  this.listDercoEnCours = [];
-  this.listEquipementImp = [];
-  this.respOne = [];
-  this.resp2 = [];
-  this.resp3 = [];
-  console.log('Submit 1')
-  this.loadInfoClient();
+  submit(): void {
+    // Initialiser les valeurs avant de faire la recherche
+    this.isLoading = true;
+    this.qt = null;
+    this.listDercoEnCours = [];
+    this.listEquipementImp = [];
+    this.respOne = [];
+    this.resp2 = [];
+    this.resp3 = [];
+    console.log('Submit 1')
+    this.loadInfoClient();
   }
 
   /** load formule by rate plan */
@@ -380,7 +380,7 @@ submit(): void {
       (response) => {
         if (response && !response.hasError && !response.hasCustomError) {
           // concat prenom et nom
-          this.commercialList = response.items.map((item : any) => {
+          this.commercialList = response.items.map((item: any) => {
             item.nom = item.prenom ? item.prenom + ' ' + item.nom : item.nom;
             return item;
           });
@@ -452,7 +452,7 @@ submit(): void {
 
 
   /** Document dropzone definition */
-  addDocument(event : any): void {
+  addDocument(event: any): void {
     this.documents = event;
   }
 
@@ -580,16 +580,16 @@ submit(): void {
     let lastIndex = 5;
     let startIndex = 1;
     let takeAll = false;
-     let orderBy = 'DESC';
+    let orderBy = 'DESC';
     // Création de l'objet params avec les propriétés spécifiées
-let params : any ={};
+    let params: any = {};
     // params = this._commonUtilities.RequestSw(startIndex, lastIndex, takeAll, '', '', false, '', '', true);
     params.taskItem = {};
     params.taskItem.variables = {};
     params.lastIndex = lastIndex;
     params.startIndex = startIndex;
-    params.takeAll= takeAll;
-    params.orderBy=orderBy;
+    params.takeAll = takeAll;
+    params.orderBy = orderBy;
     params.showLoader = false;
     params.taskItem.etatWorkcase = '';
     params.taskItem.nombreItem = 10;
@@ -597,11 +597,10 @@ let params : any ={};
     // Calcul des dates de début et de fin
     const beginDate = new Date();
     const endDate = new Date(beginDate.getFullYear() + 1, beginDate.getMonth() - 11, beginDate.getDate());
-
-    // Utilisation de la méthode `toLocaleDateString` pour formater la date en 'DD/MM/YYYY'
-    params.taskItem.dateDebut = beginDate.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    params.taskItem.dateFin = endDate.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-
+    // params.taskItem.dateDebut = beginDate.format('DD/MM/YYYY');
+    // params.taskItem.dateFin = endDate.format('DD/MM/YYYY');
+    params.taskItem.dateDebut = "DD/28/YYYY";
+    params.taskItem.dateFin = "DD/00/YYYY";
     params.taskItem.variables.nd = value;
 
     // Appel du service pour récupérer les données
@@ -623,6 +622,7 @@ let params : any ={};
       }
     );
   }
+
   loadInfoQualificatif(): void {
     const params = null;
     this._apiMflow.getparamQualificatif({ request: params }).subscribe(
@@ -690,109 +690,115 @@ let params : any ={};
   }
 
 
-// Get info Technique ADSL
-loadInfoTechniqueAdsl(): void {
-  const gaiaParams: any = {};
-  gaiaParams.nd = this.$item.nd;
+  // Get info Technique ADSL
+  loadInfoTechniqueAdsl(): void {
+    const gaiaParams: any = {};
+    gaiaParams.nd = this.$item.nd;
 
-  this._apiMflow.getInfoTechniqueGAIA({ request: gaiaParams })
-    .subscribe(
-      (response: any) => {
-        if (response) {
-          if (this._commonUtilities.transResponse(response)) {
-            this.qt = { ...response, ...this.qt };
-          } else {
-            Swal.fire({
-              title: 'Information',
-              text: "Echec information technique ADSL!",
-              icon: 'info',
-              allowOutsideClick: false
-            });
+    this._apiMflow.getInfoTechniqueGAIA({ request: gaiaParams })
+      .subscribe(
+        (response: any) => {
+          if (response) {
+            if (this._commonUtilities.transResponse(response)) {
+              this.qt = { ...response, ...this.qt };
+            } else {
+              Swal.fire({
+                title: 'Information',
+                text: "Echec information technique ADSL!",
+                icon: 'info',
+                allowOutsideClick: false
+              });
+            }
           }
+        },
+        (error: any) => {
+        }
+      );
+  }
+  doClick(value: any) {
+    // Save QualificatifN1
+    this.qt.qualificatifN1 = value.libelle;
+
+    // Load qualificatif niveau 2
+    if (value) {
+      this.loadInfoQualificatif2(value.id);
+    }
+  }
+
+  loadInfoQualificatif2(value: any) {
+    const infoQualifParams2: any = {};
+    infoQualifParams2.q1 = value;
+
+    // Sélection du workflow selon la technologie
+    switch (this.qt?.technologie) {
+      case 'ADSL':
+        infoQualifParams2.workflow = 'sav-adsl';
+        break;
+      case 'FTTH':
+        infoQualifParams2.workflow = 'sav-ftth';
+        break;
+      case 'LTE':
+        infoQualifParams2.workflow = 'sav-wimax';
+        break;
+      default:
+        break;
+    }
+    const data = {
+      'q1': infoQualifParams2.q1,
+      'workflow': infoQualifParams2.workflow,
+    }
+    this._apiMflow.getlistQualificatif2ByTechno({
+      'q1': infoQualifParams2.q1,
+      'workflow': infoQualifParams2.workflow,
+    }).subscribe(
+      (response: any) => {
+        if (response && this._commonUtilities.transResponse(response)) {
+          // Récupération du qualificatif
+          this.qt.qualifications2 = JSON.parse(JSON.stringify(response));
+
+          // Ouverture de la modal de création de réclamation
+          this.CreateReclamation();
+        } else {
+          Swal.fire({
+            title: 'Information',
+            text: 'Échec de la récupération du Qualificatif N2',
+            icon: 'info',
+            allowOutsideClick: false,
+          });
         }
       },
       (error: any) => {
+        console.error('Erreur lors de la récupération du qualificatif N2', error);
       }
     );
-}
-doClick(value: any) {
-  // Save QualificatifN1
-  this.qt.qualificatifN1 = value.libelle;
-
-  // Load qualificatif niveau 2
-  if (value) {
-    this.loadInfoQualificatif2(value.id);
-  }
-}
-
-loadInfoQualificatif2(value: any) {
-  const infoQualifParams2: any = {};
-  infoQualifParams2.q1 = value;
-
-  // Sélection du workflow selon la technologie
-  switch (this.qt?.technologie) {
-    case 'ADSL':
-      infoQualifParams2.workflow = 'sav-adsl';
-      break;
-    case 'FTTH':
-      infoQualifParams2.workflow = 'sav-ftth';
-      break;
-    case 'LTE':
-      infoQualifParams2.workflow = 'sav-wimax';
-      break;
-    default:
-      break;
   }
 
-  this._apiMflow.getlistQualificatif2ByTechno({ request: infoQualifParams2 }).subscribe(
-    (response: any) => {
-      if (response && this._commonUtilities.transResponse(response)) {
-        // Récupération du qualificatif
-        this.qt.qualifications2 = JSON.parse(JSON.stringify(response));
+  // Méthode pour ouvrir la modal de création de réclamation
+  CreateReclamation(): void {
+    const modalRef = this.modalService.open(CreateReclamationComponent,
+      {
+        centered: true,
+        backdrop: 'static',
+        size: 'lg',
+        scrollable: false,
+      });
 
-        // Ouverture de la modal de création de réclamation
-        this.CreateReclamation();
-      } else {
-        Swal.fire({
-          title: 'Information',
-          text: 'Échec de la récupération du Qualificatif N2',
-          icon: 'info',
-          allowOutsideClick: false,
-        });
+    modalRef.componentInstance.qt = this.qt;
+
+    modalRef.result.then(
+      () => {
+        // Marquer comme lue
+        modalRef.close();
+      },
+      () => {
+        // Ne rien faire en cas de fermeture sans action
       }
-    },
-    (error: any) => {
-      console.error('Erreur lors de la récupération du qualificatif N2', error);
-    }
-  );
-}
+    );
+  }
 
-// Méthode pour ouvrir la modal de création de réclamation
-CreateReclamation(): void {
-  const modalRef = this.modalService.open(CreateReclamationComponent,
-    {
-    centered: true,
-    backdrop: 'static',
-    size: 'lg',
-    scrollable: false,
-  });
-
-  modalRef.componentInstance.qt = this.qt;
-
-  modalRef.result.then(
-    () => {
-      // Marquer comme lue
-      modalRef.close();
-    },
-    () => {
-      // Ne rien faire en cas de fermeture sans action
-    }
-  );
-}
-
-dropdowAction(){
-  console.log("dropdown")
-  this.btnAction =!this.btnAction;
-}
+  dropdowAction() {
+    console.log("dropdown")
+    this.btnAction = !this.btnAction;
+  }
 
 }

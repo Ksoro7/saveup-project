@@ -25,7 +25,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   username: string = '';
   isInitiator: boolean = false;
   nbreNumero: any = 'n/a';
-
+  _reassignTask:boolean=false;
   countMyTask: number = 0;
   countTaskOffer: number = 0;
 
@@ -46,7 +46,9 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   ) {
     const currentActor = this._storageService.getCurrentActor();
     this.username = this._util.splitName(currentActor?.actor?.nom);
-    this.isInitiator = currentActor?.accessFct['Role_ME_Initiateur'];
+    console.log('pooky',currentActor);
+    this.isInitiator = currentActor?.accessFct['Role_SAV_AFL_Initiateur'];
+    this._reassignTask = currentActor?.accessFct["Role_SAV_AFL_Responsable_Zone"];
   }
 
   ngOnInit(): void {

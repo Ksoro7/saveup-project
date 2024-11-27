@@ -110,7 +110,7 @@
       </div>
       <div id="corbeille-z" class="corbeille-zone  col-md-8" [ngClass]="{'corbeille-zone-active': selectedTask}">
         <div class="call-to-action-txt" *ngIf="!selectedTask">Selectionner une tâche pour la traiter</div>
-        <router-outlet></router-outlet>
+        <router-outlet (isSubmit)="goToCorbeille()"></router-outlet>
       </div>
     </div>
   </div>

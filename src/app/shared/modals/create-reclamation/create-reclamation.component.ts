@@ -9,6 +9,7 @@ import { DtoServicesService } from '../../services/dto.service';
 import Swal from 'sweetalert2';
 import { ApiMFlowService } from '../../services/rest-api.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { CreateWorkcaseComponent } from '../create-workcase/create-workcase.component';
 
 @Component({
   selector: 'app-create-reclamation',
@@ -31,7 +32,7 @@ export class CreateReclamationComponent implements OnInit {
     private dto: DtoServicesService,
     private security: SecurityService,
     private apiMFlow : ApiMFlowService,
-    public dialogRef: MatDialogRef<CreateReclamationComponent>,
+    // public dialogRef: MatDialogRef<CreateReclamationComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.$item = data;
@@ -299,7 +300,7 @@ export class CreateReclamationComponent implements OnInit {
   }
 
   close(): void {
-    this.dialogRef.close();
+    this.activeModal.close();
   }
   
   createWorkcase(params: any): void {

@@ -19,7 +19,6 @@ import Swal from 'sweetalert2';
 })
 export class MyTasksComponent implements OnInit {
   viewModeClassic: any;
-  isSubmit : any;
   selectedTask: TaskItem | null = null;
   modalRef: any;
   tasksList: TaskItem[] = [] as any;
@@ -400,7 +399,9 @@ export class MyTasksComponent implements OnInit {
     );
   }
   goToCorbeille(){
-    this.isSubmit.emit()
+    console.log('TEST')
+    this.getCountTaskOffer();
+    this.taskTableDefinition.loadItem();
     }
 
   /** NOT USED : Open corbeille in modal */

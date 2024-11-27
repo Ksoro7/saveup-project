@@ -7,7 +7,9 @@ import { TaskOfferComponent } from './pages/task-offer/task-offer.component';
 import { SearchWorkcaseComponent } from './pages/search-workcase/search-workcase.component';
 import { TaskGroupComponent } from './pages/task-group/task-group.component';
 import { AuthGuardService as AuthGuard } from './auth/auth-guard.service.ts.service';
-import { SupervisionComponent } from './pages/supervision/supervision.component';
+import { PlusComponent} from './pages/Plus/plus.component';
+import { ReassignTaskComponent } from './shared/modals/reassign-task/reassign-task.component';
+import { ReassignTaskBlComponent } from './shared/modals/reassign-task-bl/reassign-task-bl.component';
 
 const appRoutes: Routes = [
   {
@@ -51,8 +53,18 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard]
       },
       {
-        path: "supervision",
-        component : SupervisionComponent,
+        path: "plus",
+        component : PlusComponent,
+        canActivate: [AuthGuard]
+      },
+      {
+        path: "reassign-task",
+        component : ReassignTaskComponent,
+        canActivate: [AuthGuard]
+      },
+      {
+        path: "reassign-task-bl",
+        component : ReassignTaskBlComponent,
         canActivate: [AuthGuard]
       }
     ]
