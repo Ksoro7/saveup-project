@@ -153,16 +153,18 @@
           </a>
         </li>
 
-        <li [ngbNavItem]="'supervision'">
+        <!--<li [ngbNavItem]="'supervision'">
           <a ngbNavLink routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Plus</a>
-        </li>
-        <!-- <li class="nav-item"  ngbDropdown >
+        </li>-->
+        <li class="nav-item"  ngbDropdown >
           <a class="nav-link"  ngbDropdownToggle id="navbarDropdown2" role="button">Plus</a>
           <div ngbDropdownMenu class="dropdown-menu dropdown-menu-right">
             <a ngbDropdownItem  href="#" routerLink="group-tasks">Tâches de mon groupe</a>
-            <a ngbDropdownItem  href="#" routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Supervision</a>
+            <a ngbDropdownItem  href="#" routerLink="group-tasks">Réassignation de tâche</a>
+            <a ngbDropdownItem  href="#" routerLink="group-tasks">Réassignation de tâche BL</a>
+            <!--<a ngbDropdownItem  href="#" routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Supervision</a>-->
           </div>
-        </li> -->
+        </li>
       </ul>
     </div>
     <!-- button actions -->
