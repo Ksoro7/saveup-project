@@ -82,14 +82,14 @@ export class ReassignTaskBlComponent implements OnInit {
         isHref: true,
       },
 
-      {
-        libelle: 'Date création dossier',
-        key: 'dateCreateDossier',
-        type: 'date',
-        depth: 0,
-        isHref: false,
-        customClass : 'text-center'
-      },
+      // {
+      //   libelle: 'Date création dossier',
+      //   key: 'dateCreateDossier',
+      //   type: 'date',
+      //   depth: 0,
+      //   isHref: false,
+      //   customClass : 'text-center'
+      // },
 
       {
         libelle: 'Date création tâche',
@@ -99,21 +99,28 @@ export class ReassignTaskBlComponent implements OnInit {
         isHref: false,
         customClass : 'text-center'
       },
+      // {
+      //   libelle: 'Qualificatif N1',
+      //   key: 'variables.qualificationN1',
+      //   type: 'object',
+      //   depth: 1,
+      //   isHref: false,
+      //   customClass : 'text-center'
+      // },
+      // {
+      //   libelle: 'Qualificatif N2',
+      //   key: 'variables.qualificationN2',
+      //   type: 'object',
+      //   depth: 1,
+      //   isHref: false,
+      //   customClass : 'text-center'
+      // },
       {
-        libelle: 'Qualificatif N1',
-        key: 'variables.qualificationN1',
-        type: 'object',
+        libelle: 'Login',
+        key: 'variables.loginClient',
+        type: 'text',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
-      },
-      {
-        libelle: 'Qualificatif N2',
-        key: 'variables.qualificationN2',
-        type: 'object',
-        depth: 1,
-        isHref: false,
-        customClass : 'text-center'
       },
       {
         libelle: 'ND',
@@ -123,7 +130,6 @@ export class ReassignTaskBlComponent implements OnInit {
         isHref: false,
         customClass : 'text-center'
       },
-     
       {
         libelle: 'Nom Client',
         key: 'variables.nomClient',
@@ -131,13 +137,35 @@ export class ReassignTaskBlComponent implements OnInit {
         depth: 1,
         isHref: false,
       },
+     
+      // {
+      //   libelle: 'Nom Client',
+      //   key: 'variables.nomClient',
+      //   type: 'text',
+      //   depth: 1,
+      //   isHref: false,
+      // },
       {
-        libelle: 'Delai',
-        key: 'variables.delai',
-        type: 'object',
+        libelle: 'Prestataire',
+        key: 'variables.prestataire',
+        type: 'text',
         depth: 1,
         isHref: false,
       },
+      {
+        libelle: 'TechnicienBL',
+        key: 'acteur',
+        type: 'text',
+        depth: 1,
+        isHref: false,
+      },
+      // {
+      //   libelle: 'Delai',
+      //   key: 'variables.delai',
+      //   type: 'object',
+      //   depth: 1,
+      //   isHref: false,
+      // },
       
     ],
     itemPerPageParam: [
