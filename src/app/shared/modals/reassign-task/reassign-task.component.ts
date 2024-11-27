@@ -4,233 +4,333 @@ import { CommonUtilitiesService } from '../../services/common-utilities.service'
 import { DtoServicesService } from '../../services/dto.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ApiEngineServices, ApiMFlowService } from '../../services/rest-api.service';
-import { Actor } from '../../app-models';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { FormBuilder } from '@angular/forms';
-import { SecurityService } from '../../services/security.service';
+import { Actor, TaskItem } from '../../app-models';
+import { CORBEILLE_DISPLAY_NAME } from '../../app-corbeille-routers';
+import { HeaderCounterService } from '../../services/header-counter.service';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { Utilities } from '../../services/utilities.service';
+import { TableDefinition } from '../../components/table/table.component';
 @Component({
   selector: 'app-reassign-task',
   templateUrl: './reassign-task.component.html',
   styleUrls: ['./reassign-task.component.scss']
 })
-export class ReassignTaskComponent {
-  dlg = null;
-  variablesSearch: any;
-  ItemsReassignTask: any;
-  $advancedTable: any = {
-    title: "",
-    columns: [],
-    dataSource: [],
-  };
+export class ReassignTaskComponent  implements OnInit{
+  tasksList: TaskItem[] = [] as any;
+  isLoading: boolean = false;
+  myObject:  { [key: string] : any} = CORBEILLE_DISPLAY_NAME;
   constructor(
-    public activeModal: NgbActiveModal,
-    private fb: FormBuilder,
-    private commonUtilities: CommonUtilitiesService,
-    private dto: DtoServicesService,
-    private security: SecurityService,
-    private apiMFlow : ApiMFlowService,
-    private apiEngine:ApiEngineServices
-    // public dialogRef: MatDialogRef<CreateReclamationComponent>,
-    // @Inject(MAT_DIALOG_DATA) public data: any
-  ){ 
-  this.variablesSearch = dto.VariablesSearch();
-  this.ItemsReassignTask = dto.ItemsReassignTask();
+    private _apiEngine: ApiEngineServices,
+    public _apiMFlow: ApiMFlowService,
+    private _toastr: ToastrService,
+    public _headerCounter: HeaderCounterService,
+    public _util: Utilities,
+    public _router: Router
+  ) {}
 
-  this.$advancedTable = {
-      title: "",
-      item: new dto.TaskItem(),
-      addItem: false,
-      delete: false,
-      search: true,
-      unlock: false,
-      modify: false,
-      showDetails: false,
-      detailsWorkcase: false,
-      checkedItem: false,
-      selectItem: false,
-      takeAll: true,
-      itemsPerPage: 10,
-      startIndex: 1,
-      lastIndex: 10,
-      count: 0,
-      info: null,
-      error: null,
-      dataSource: [],
-      data: [],
-      columns: [
-          {
-              value: 'idDossier',
-              isCriteria: true,
-              valueShow: 'ID Dossier',
-              showThisField: true,
-              type: 'text',
-              isHref: false
-          },
-          {
-              value: 'idTache',
-              isCriteria: true,
-              valueShow: 'ID Tâche',
-              showThisField: true,
-              type: 'text',
-              isHref: false
-          },
-          {
-              value: 'etape',
-              isCriteria: true,
-              valueShow: 'Etape',
-              showThisField: true,
-              type: 'select',
-              isHref: false,
-              required: true,
-              data: {
-                  items: dto.TaskIntervention(),
-                  simpleSelect: false,
-                  id: "name",
-                  showId: "value"
-              }
-          },
-          {
-              value: 'dateCreateTask',
-              isCriteria: true,
-              valueShow: 'Date création tâche',
-              showThisField: true,
-              type: 'datepicker',
-              isHref: false
-          }
-      ]
-          .concat(this.variablesSearch)
-          .concat([
-              {
-                  value: 'acteur',
-                  isCriteria: false,
-                  valueShow: 'Technicien',
-                  showThisField: true,
-                  type: 'text',
-                  isHref: true,
-                  style: {
-                      "color": "#ff7518"
-                  }
-              }
-          ]),
-      loadItems: function () {
-         let params:any={};
-          //var params = new commonUtilities.RequestSw(this.startIndex, this.lastIndex, this.takeAll, null, dto.MyOrder.ASC, false, null, null, true);
-          params.taskItem = this.item;
-          params.taskItem.role = "chefZone";//c'est une variable contenant le nom du rôle
-          params.taskItem.items = this.ItemsReassignTask;
-
-          if (!commonUtilities.isNullOrEmptyValue(params.taskItem.etape)) {
-             // moduleServiceWeb.getWorkcase(
-              apiEngine.reassignTask({ request: params }).subscribe((response) {
-                      if (!response.hasError && !response.hasCustomError) 
-                        { this.$advancedTable.count = response.count;
-                          Enumerable.From(response.listTaskItem).Select(function (x:any)
-                           {x.etape = JSON.parse(JSON.stringify(dto.GetLabelTask(x.etape)));
-                                  return x;
-                              }).ToArray();
-                          this.$advancedTable.data = JSON.parse (JSON.stringify(response.listTaskItem));
-                          this.$advancedTable.dataSource = JSON.parse(JSON.stringify(this.$advancedTable.data));
-                      }
-                  },
-                  function (error:any) {
-
-                  }
-              );
-          }
+  /** Definition table tâches offres */
+  taskTableDefinition: TableDefinition = {
+    hideId: false,
+    actionZone: false,
+    showFilterRow: true,
+    actionZoneLibelle: '',
+    actionZoneIcon: '',
+    actionZoneFloat: false,
+    callToActionText: '',
+    tableSize: 'sm',
+    refreshButton: true,
+    activePagination: false,
+    selectedItem: false,
+    itemsPerPage: 10,
+    startIndex: 0,
+    lastIndex: 10,
+    count: 0,
+    loading: false,
+    takeAll: true,
+    data: [] as any,
+    columnsDef: [
+      {
+        libelle: 'Technologie',
+        key: 'variables.technologie',
+        type: 'object',
+        displayFormat: 'pill',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center text-uppercase'
       },
-      showDetailsItem: function ($item :any) {
-         const dlg = ReassignTask.Show({ item: $item });
-
-         const dlg.result.then(function (response:any) {
-              // marquer comme lue
-              console.log(response);
-              this.$advancedTable.loadItems();
-
-          }, function () {
-              // ne rien faire;
-          });
+      {
+        libelle: 'ID dossier',
+        key: 'idDossier',
+        type: 'text',
+        isHref: false,
+        customClass : 'text-center'
       },
-      search: function (object:any) {
-          if (commonUtilities.objectIsNull(object)) {
-              if (this.data.length > 1) {
-                  for (var i in object) {
-                      if (typeof object[i] === "string") {
-                          this.dataSource = JSON.parse(JSON.stringify(Enumerable.From(this.data)).Where(function (x) {
-                              return x[i].contains(object[i]);
-                          }).Select(function (x:any) {
-                              return x;
-                          }).ToArray());
-                      } else {
-                          if (typeof object[i] === "object") {
-                              if (!(object[i] instanceof Array)) {
-                                  if (commonUtilities.objectIsNull(object[i])) {
-                                      for (var p in object[i]) {
-                                          this.dataSource = JSON.parse(JSON.stringify(Enumerable.From(this.data)).Where(function (x:any) {
-                                              return commonUtilities.isNullOrEmptyValue(x[i][p]) ? false : x[i][p].contains(object[i][p]);
-                                          }).Select(function (x:any) {
-                                              return x;
-                                          }).ToArray());
-                                      }
-                                  }
-                              }
-                          }
-                      }
-                  }
-              }
+      {
+        libelle: 'ID tâche',
+        key: 'idTache',
+        type: 'text',
+        depth: 0,
+        isHref: true,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'Etape',
+        key: 'etape',
+        type: 'text',
+        depth: 0,
+        isHref: true,
+      },
+
+      {
+        libelle: 'Date création dossier',
+        key: 'dateCreateDossier',
+        type: 'date',
+        depth: 0,
+        isHref: false,
+        customClass : 'text-center'
+      },
+
+      {
+        libelle: 'Date création tâche',
+        key: 'dateCreateTask',
+        type: 'date',
+        depth: 0,
+        isHref: false,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'Qualificatif N1',
+        key: 'variables.qualificationN1',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'Qualificatif N2',
+        key: 'variables.qualificationN2',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center'
+      },
+      {
+        libelle: 'ND',
+        key: 'variables.nd',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+        customClass : 'text-center'
+      },
+     
+      {
+        libelle: 'Nom Client',
+        key: 'variables.nomClient',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+      },
+      {
+        libelle: 'Delai',
+        key: 'variables.delai',
+        type: 'object',
+        depth: 1,
+        isHref: false,
+      },
+      
+    ],
+    itemPerPageParam: [
+      { libelle: '10 tâches par page', value: 10 },
+      { libelle: '20 tâches par page', value: 20 },
+      { libelle: '40 tâches par page', value: 40 },
+    ],
+    loadItem: () => {
+      const params = {
+        startIndex: this.taskTableDefinition.startIndex,
+        lastIndex: this.taskTableDefinition.lastIndex,
+        takeAll: true,
+        orderBy: 'ASC',
+      };
+      // call service
+      this.taskTableDefinition.loading = true;
+      this._apiEngine.getMyTaskOffer(params).subscribe(
+        (res) => {
+          this.isLoading = false;
+          if (res && !res.hasError && !res.hasCustomError) {
+            if (res.listTaskItem && res.listTaskItem.length > 0) {
+              this.tasksList = res.listTaskItem.map((_task : any) => {
+                _task.displayName = this.myObject[_task.etape]
+                  ? this.myObject[_task.etape]
+                  : '';
+                return _task;
+              });
+            }
+            this.taskTableDefinition.count = this.tasksList.length;
+            this._headerCounter.setCountTaskOffer(this.taskTableDefinition.count);
           } else {
-              this.dataSource = JSON.parse(JSON.stringify)(this.data);
+            this._toastr.error(
+              res.status ? res.status.message : '',
+              "Erreur, veuillez contacter l'administrateur"
+            );
           }
-      },
-      searchItem: function (criterias :any) {
-          this.item = new dto.TaskItem();
-          for (var i = 0; i < criterias.length; i++) {
-              var obj = criterias[i];
-              if (obj.type == 'object' || obj.type == 'objectdatepicker') {
-                  if (obj.type == 'objectdatepicker') {
-                      if (!commonUtilities.isNullOrEmptyValue(obj['valueSearch'])) {
-                          if (obj['valueSearch'].contains('/')) {
-                              obj['valueSearch'] = JSON.parse(JSON.stringify(obj['valueSearch'].replaceAll("/", "-")));
-                          }
-                      }
-                  }
-                  var $properties = JSON.parse(JSON.stringify(obj.value.split('.')));
-                  var $variable = JSON.parse(JSON.stringify($properties[0]));
-                  var $property = JSON.parse(JSON.stringify($properties[obj.depth]));
-                  for (var j in this.item) {
-                      if (j === $variable) {
-                          this.item[j] = {};
-                          this.item[j][$property] = JSON.parse(JSON.stringify(obj['valueSearch']));
-                      }
-                  }
-              } else {
-                  this.item[obj['value']] = JSON.parse(JSON.stringify(obj['valueSearch']));
-              }
-          }
-          if (!commonUtilities.isNullOrEmptyValue(this.item.etape)) {
-              this.loadItems(this.item);
+          this.taskTableDefinition.loading = false;
+        },
+        (err) => {
+          this.taskTableDefinition.loading = false;
+          this._toastr.error('Problême de communication', 'Erreur');
+        }
+      );
+    },
+    onShowDetails: (_item: TaskItem) => {
+      this.checkTaskAvailable(_item)
+        .then((locked) => {
+          if (locked) {
+            // this._router.navigate(['mytasks', _item.idTache]);
+            this._router.navigate(['mytasks', { taskFromTaskOffer: JSON.stringify(_item) }]);
           } else {
-              this.search(this.item);
+            this._toastr.info(
+              'Oops, tâche déjà prise par un autre utilisateur',
+              "Echec d'assignation !"
+            );
           }
-      }
+        })
+        .catch((_err) => {});
+    },
   };
 
-   loadFirstStep = function () {
-      Enumerable.From(this.$advancedTable.columns).Where(function (x) {
-              return (x.value == "etape" && x.type == "select");
-          }).Select(function (x :any) {
-              if (commonUtilities.arrayContainItems(dto.TaskIntervention())) {
-                  x.valueSearch = dto.TaskIntervention()[0].name;
-              }
-              return x;
-          }).ToArray();
-      this.$advancedTable.searchItem(this.$advancedTable.columns);
-  };
-
-  var init = function () {
-      loadFirstStep();
+  ngOnInit() {
+    this.taskTableDefinition.loadItem();
+    this.getCountMyTaskLock();
+    this.countNumeroDisponible();
   }
 
-  init();
-}
+  /** get le count des tâches de l'utilisateur */
+  getCountMyTaskLock() {
+    // call service
+    this.isLoading = true;
 
-   }
+    this._apiEngine.getCountMyTaskLock({}).subscribe(
+      (res) => {
+        if (res && !res.hasError && !res.hasCustomError) {
+          // send task count
+          this._headerCounter.setCountMyTask(res.count);
+        } else {
+          this._toastr.error((res.status) ? res.status.message : "",
+            "Erreur, veuillez contacter l'administrateur"
+          );
+        }
+      },
+      (err) => {
+        this.isLoading = false;
+        this._toastr.error('Problême de communication', 'Erreur');
+      }
+    );
+  }
+
+  /** Get nombre de numero disponible */
+  countNumeroDisponible(): void {
+    const params = {
+      user: '1',
+      isSimpleLoading: true,
+      data: {
+        status: '1',
+      },
+    };
+
+    this._apiMFlow.countNumero(params).subscribe(
+      (response) => {
+        if (response && !response.hasError && !response.hasCustomError) {
+          this._headerCounter.setCountNumeroDisponible(response.count);
+        } else {
+          this._toastr.error(
+            response.message ? response.message : '',
+            'Erreur de récupération de la disponibilité des numéros !'
+          );
+        }
+      },
+      (error) => {
+        this._toastr.error(error + 'Problême de communication');
+      }
+    );
+  }
+
+  /** check if task is already assign and lock */
+  checkTaskAvailable(_taskItem: TaskItem) {
+    return new Promise((resolve, reject) => {
+      const params = {
+        startIndex: 0,
+        lastIndex: 10,
+        takeAll: true,
+        orderBy: 'ASC',
+        taskItem: _taskItem,
+      };
+
+      this._apiEngine.checkTaskStatus(params).subscribe(
+        (res) => {
+          this.isLoading = false;
+          if (res && !res.hasError && !res.hasCustomError) {
+            resolve(res.locked);
+          } else {
+            this._toastr.error(
+              res.status ? res.status.message : '',
+              "Erreur, veuillez contacter l'administrateur"
+            );
+            reject('error');
+          }
+          this.taskTableDefinition.loading = false;
+        },
+        (err) => {
+          this.taskTableDefinition.loading = false;
+          this._toastr.error('Problême de communication', 'Erreur');
+          reject(err);
+        }
+      );
+    });
+  }
+
+  /** Load task variable and workcase task list for historique */
+  getWorkcaseVariable(_taskItem: TaskItem) {
+    return new Promise((result, reject) => {
+      const params = {
+        startIndex: 0,
+        lastIndex: 10,
+        takeAll: true,
+        orderBy: 'ASC',
+        taskItem: _taskItem,
+      };
+
+      this._apiEngine.getWorkcaseDetails(params).subscribe(
+        (res) => {
+          this.isLoading = false;
+          if (res && !res.hasError && !res.hasCustomError) {
+            const task = res.listTaskItem.find(
+              (task : any) => task.idTache === _taskItem.idTache
+            );
+
+            // define displayName name for historique
+            const workcaseTaskList = res.listTaskItem.map((_task : any) => {
+              _task.displayName = this.myObject[_task.etape]
+                ?this.myObject[_task.etape]
+                : '';
+              return _task;
+            });
+            result({ task, workcaseTaskList });
+          } else {
+            reject('error');
+            this._toastr.error(
+              res.status ? res.status.message : '',
+              "Erreur, veuillez contacter l'administrateur"
+            );
+          }
+          this.taskTableDefinition.loading = false;
+        },
+        (err) => {
+          this.taskTableDefinition.loading = false;
+          this._toastr.error('Problême de communication', 'Erreur');
+          reject(err);
+        }
+      );
+    });
+  }
+}

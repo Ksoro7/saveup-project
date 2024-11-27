@@ -1,53 +1,17 @@
-<div class="modal-header">
-    <h4 class="modal-title">&nbsp;<i class="icon-user"></i>&nbsp;Réassignation BL</h4>
+<div class="pg-container">
+  <!-- title -->
+  <div class="row">
+    <div class="col-md-12">
+      <h3 class="pg-title">
+        <span><i class="fas fa-inbox"></i>&nbsp;Liste des tâches offres</span>
+      </h3>
+    </div>
   </div>
-  <div class="modal-body">
-    <form name="frmListTaskActor" ng-submit="reassign(item)">
-      <div class="row">
-        <section class="panel" style="padding: 0; margin: 0;">
-          <div class="panel-body" style="padding: 0; margin: 0;">
-            <div class="row">
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label class="control-label">Nom client</label>
-                  <input type="text" ng-model="item.variables.nomClient" class="form-control input-sm" readonly ng-change="item.variables.nomClient = item.variables.nomClient.toUpperCase()">
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label class="control-label">Login </label>
-                  <input type="text" ng-model="item.variables.loginClient" class="form-control input-sm" readonly ng-change="item.variables.loginClient = item.variables.loginClient.toUpperCase()">
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label class="control-label">nd </label>
-                  <input type="text" ng-model="item.variables.nd" class="form-control input-sm" readonly ng-change="item.variables.nd = item.variables.nd.toUpperCase()">
-                </div>
-              </div>
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label class="control-label">Technicien actuel</label>
-                  <input type="text" ng-model="item.acteur" class="form-control input-sm" readonly ng-change="item.acteur = item.acteur.toUpperCase()">
-                </div>
-              </div>
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label class="control-label">Nouveau technicien&nbsp;<i class="fa fa-asterisk" style="color:#e9573f"></i></label>
-                  <select class="bs-select form-control input-sm" ng-model="item.loginTechnicien" required>
-                    <option value="">Sélectionnez un technicien</option>
-                    <option *ngFor="let a of $listActor" [value]="a.login"> <span>{{a.nom}} " | " {{a.login}}</span></option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-default pull-left" ng-click="cancel()">Annuler</button>
-        <button type="submit" class="btn btn-dark" ng-disabled="frmListTaskActor.$invalid">Assigner</button>
-      </div>
-    </form>
+  <!-- table table-component -->
+  <div class="row">
+    <div class="col-md-12">
+
+      <table-component [tableDefinition]="taskTableDefinition" [dataSource]="tasksList"></table-component>
+    </div>
   </div>
-  
+</div>

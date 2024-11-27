@@ -1,34 +1,16 @@
-<!-- BEGIN PAGE HEADER-->
-<div class="page-bar">
-  <div class="page-toolbar" style="color:#000;font-size:25px;font-weight:bold">
-    <div class="pull-right tooltips btn btn-sm">
-      <i class="icon-logout"></i>&nbsp;
-      <span class="uppercase hidden-xs">Liste des procédures</span>
+<div class="pg-container">
+  <!-- title -->
+  <div class="row">
+    <div class="col-md-12">
+      <h3 class="pg-title">
+        <span><i class="fas fa-inbox"></i>&nbsp;Liste des tâches offertes</span>
+      </h3>
+    </div>
+  </div>
+  <!-- table table-component -->
+  <div class="row">
+    <div class="col-md-12">
+      <table-component [tableDefinition]="taskTableDefinition" [dataSource]="tasksList"></table-component>
     </div>
   </div>
 </div>
-<h3 class="page-title">
-  <i class="icon-list"></i>&nbsp;Liste des tâches en intervention
-  <small></small>
-</h3>
-<!-- END PAGE HEADER-->
-<!-- BEGIN MAIN CONTENT -->
-<div class="row">
-  <div class="col-md-12" >
-    <t-advanced titre="$advancedTable.title" search="$advancedTable.search" 
-    items-per-page="$advancedTable.itemsPerPage" count="$advancedTable.count" 
-    datasource="$advancedTable.dataSource" columns="$advancedTable.columns" 
-    take-all="$advancedTable.takeAll" show-details="$advancedTable.showDetails" 
-    refresh="$advancedTable.loadItems()" search-item="$advancedTable.searchItem(valueSearch)" 
-    show-details-item="$advancedTable.showDetailsItem(item)" details-workcase="$advancedTable.detailsWorkcase"
-     show-details-workcase="$advancedTable.showDetailsWorkcase(item)" delete="$advancedTable.delete" 
-     delete-item="$advancedTable.deleteItem(item)" modify="$advancedTable.modify" 
-     modify-item="$advancedTable.modifyItem(item)" reassign="$advancedTable.reassign" 
-     reassign-item="$advancedTable.reassignItem(item)" unlock="$advancedTable.unlock"
-      unlock-item="$advancedTable.unlockItem(item)" change-page="$advancedTable.changePage(startIndex, lastIndex)" 
-      select-item="$advancedTable.selectItem"></t-advanced>
-  </div>
-</div>
-<!-- END MAIN CONTENT -->
-<!-- BEGIN MAIN JS & CSS -->
-<!-- BEGIN MAIN JS & CSS -->
