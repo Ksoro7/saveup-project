@@ -153,38 +153,18 @@
           </a>
         </li>
 
-        <li [ngbNavItem]="'plus'" class="classic-menu-dropdown">
-          <a href="javascript:;" data-hover="megamenu-dropdown" data-close-others="true">
-            <i class="fa fa-angle-down"> 
-          </i>&nbsp;Plus</a>
-          <ul class="dropdown-menu pull-left ul-btn">
-            <li>
-              <a href="#/group-tasks">
-                <i class="icon-users" ></i>
-                <span class="title">Tâches de mon groupe</span>
-              </a>
-            </li>
-            <li *ngIf="_reassignTask">
-              <a href="#/reassign-task">
-                <i class="icon-action-redo"></i>
-                <span class="title">Réassignation de tâche</span>
-              </a>
-
-            <li *ngif="_reassignTaskBl">
-              <a href="#/reassign-task-bl">
-                <i class="icon-action-redo"></i>
-                <span class="title">Réassignation de tâche BL</span>
-              </a>
-            </li>
-          </ul>
-        </li>
-        <!-- <li class="nav-item"  ngbDropdown >
+        <!--<li [ngbNavItem]="'supervision'">
+          <a ngbNavLink routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Plus</a>
+        </li>-->
+        <li class="nav-item"  ngbDropdown >
           <a class="nav-link"  ngbDropdownToggle id="navbarDropdown2" role="button">Plus</a>
           <div ngbDropdownMenu class="dropdown-menu dropdown-menu-right">
             <a ngbDropdownItem  href="#" routerLink="group-tasks">Tâches de mon groupe</a>
-            <a ngbDropdownItem  href="#" routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Supervision</a>
+            <a ngbDropdownItem  href="#" routerLink="group-tasks">Réassignation de tâche</a>
+            <a ngbDropdownItem  href="#" routerLink="group-tasks">Réassignation de tâche BL</a>
+            <!--<a ngbDropdownItem  href="#" routerLink="supervision"><i class="fas fa-chart-area"></i>&nbsp;Supervision</a>-->
           </div>
-        </li> -->
+        </li>
       </ul>
     </div>
     <!-- button actions -->
