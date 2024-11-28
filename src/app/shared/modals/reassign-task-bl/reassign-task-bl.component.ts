@@ -178,11 +178,13 @@ export class ReassignTaskBlComponent implements OnInit {
         startIndex: this.taskTableDefinition.startIndex,
         lastIndex: this.taskTableDefinition.lastIndex,
         takeAll: true,
+        operatorToUse:"NONE",
         orderBy: 'ASC',
+
       };
       // call service
       this.taskTableDefinition.loading = true;
-      this._apiEngine.getMyTaskOffer(params).subscribe(
+      this._apiEngine.getReassingTaskItem(params).subscribe(
         (res) => {
           this.isLoading = false;
           if (res && !res.hasError && !res.hasCustomError) {

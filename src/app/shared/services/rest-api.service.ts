@@ -299,7 +299,12 @@ export class ApiEngineServices {
     );
     // .pipe(catchError(handleError));
   }
-
+  public getReassingTaskItem(data: any): Observable<any> {
+    return this._http.post(
+      this.urlApiEngine + '/workflowBackend/getReassingTaskItem',
+      data
+    );
+  }
   /** Get step */
   public getStep(data: any): Observable<any> {
     return this._http.post(
