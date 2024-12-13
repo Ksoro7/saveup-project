@@ -4,10 +4,7 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import Swal from 'sweetalert2';
 import { PRIORITE_LIST, TypeCommande } from '../../app-config';
-import {
-  ApiEngineServices,
-  ApiMFlowService,
-} from '../../services/rest-api.service';
+import {ApiEngineServices,ApiMFlowService,} from '../../services/rest-api.service';
 import { Utilities } from '../../services/utilities.service';
 import { StorageService } from '../../services/storage.service';
 import { DocumentW4 } from '../../app-models';
@@ -20,6 +17,7 @@ import { CreateReclamationComponent } from '../create-reclamation/create-reclama
   styleUrls: ['./verification-nd.component.scss'],
 })
 export class verificationNdComponent implements OnInit {
+   isCreatingWorkcase: boolean = false;
   @Input() title!: string;
   @Input() idDossier!: any;
   @Input() idTache!: any;
@@ -28,11 +26,14 @@ export class verificationNdComponent implements OnInit {
   showHistory = false;
   dlg: any;
   qt: any;
+  modalRef:any;
   qt1: any;
   qtKeys: any;
   qualif1: any = [];
   $historyData: any = [];
   $item = {
+    nomClient :'',
+    contactClient:'',
     nd: '',
     loginClient: ''
   };
@@ -368,86 +369,6 @@ export class verificationNdComponent implements OnInit {
     );
   }
 
-  /** Get commercial list */
-  getCommercial(): void {
-    const params = {
-      user: '1',
-      isSimpleLoading: true,
-      data: {},
-    };
-    //
-    this._apiMflow.getCommercialList(params).subscribe(
-      (response) => {
-        if (response && !response.hasError && !response.hasCustomError) {
-          // concat prenom et nom
-          this.commercialList = response.items.map((item: any) => {
-            item.nom = item.prenom ? item.prenom + ' ' + item.nom : item.nom;
-            return item;
-          });
-        } else {
-          this._toastr.error(
-            response.status ? response.status.message : '',
-            "Erreur, veuillez contacter l'administrateur"
-          );
-        }
-      },
-      (error) => {
-        this._toastr.error('Problême de communication', 'Erreur');
-      }
-    );
-  }
-
-  /** get Info client */
-  getClient(): void {
-    if (this.step1Form.value.statutClient == 'ancien') {
-      const compte = this.step1Form.value.compteClient;
-      if (!this._util.isNullOrEmpty(compte)) {
-        this.isCheckClient = true;
-        const params = {
-          user: '1',
-          data: {
-            compteClient: compte,
-            compteClientParam: {
-              operator: '=',
-            },
-          },
-        };
-        this._apiMflow.getClient(params).subscribe(
-          (response) => {
-            if (response && !response.hasError) {
-              if (response.items && response.items.length > 0) {
-                const client = response.items[0];
-                this.step1Form.controls['raisonSociale'].setValue(client.nom);
-                this.step1Form.controls['nomCorrespondant'].setValue(
-                  client.prenom
-                );
-                this.step1Form.controls['contact'].setValue(client.mobile);
-                this.step1Form.controls['email'].setValue(client.email);
-              } else {
-                Swal.fire({
-                  title: 'Oops !',
-                  text: 'Numéro compte client introuvable',
-                  icon: 'warning',
-                  confirmButtonText: 'OK',
-                });
-              }
-            } else {
-              this._toastr.error(
-                response.status ? response.status.message : '',
-                "Erreur, veuillez contacter l'administrateur"
-              );
-            }
-
-            this.isCheckClient = false;
-          },
-          (error) => {
-            this.isCheckClient = false;
-            this._toastr.error('Problême de communication', 'Erreur');
-          }
-        );
-      }
-    }
-  }
 
 
 
@@ -754,8 +675,8 @@ export class verificationNdComponent implements OnInit {
       (response: any) => {
         if (response && this._commonUtilities.transResponse(response)) {
           // Récupération du qualificatif
-          this.qt.qualifications2 = JSON.parse(JSON.stringify(response));
-
+          this.qt.qualifications2= JSON.parse(JSON.stringify(response));
+          console.log('qt',this.qt)
           // Ouverture de la modal de création de réclamation
           this.CreateReclamation();
         } else {
@@ -774,30 +695,27 @@ export class verificationNdComponent implements OnInit {
   }
 
   // Méthode pour ouvrir la modal de création de réclamation
-  CreateReclamation(): void {
-    const modalRef = this.modalService.open(CreateReclamationComponent,
+  CreateReclamation() {
+    console.log('bebeb',this.qt)
+    this.modalRef = this.modalService.open(CreateReclamationComponent,
       {
         centered: true,
         backdrop: 'static',
         size: 'lg',
         scrollable: false,
       });
-
-    modalRef.componentInstance.qt = this.qt;
-
-    modalRef.result.then(
+    this.modalRef.componentInstance.qt = this.qt;
+    this.modalRef.result.then(
       () => {
-        // Marquer comme lue
-        modalRef.close();
+        this.modalRef.close();
       },
       () => {
-        // Ne rien faire en cas de fermeture sans action
       }
     );
   }
 
   dropdowAction() {
-    console.log("dropdown")
+    // console.log("dropdown")
     this.btnAction = !this.btnAction;
   }
 

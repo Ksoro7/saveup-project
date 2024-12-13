@@ -3,9 +3,9 @@ import { Injectable } from '@angular/core';
 @Injectable({
   providedIn: 'root',
 })
+
 export class CommonUtilitiesService { 
   constructor() {}
-
   startIndex = 1;
   lastIndex = 8;
   takeAll = false;
@@ -15,14 +15,12 @@ export class CommonUtilitiesService {
   titleNotificationToShow = "";
   notificationToShow = "";
   showLoader : boolean = true; 
-
   // Fonction pour convertir une chaîne en Date
   toDate(value: string): Date {
     const dateRegExp = /^\/Date\((.*?)\)\/$/;
     const date = dateRegExp.exec(value);
     return new Date(parseInt(date![1]));
   }
-
   // Formater un nombre avec des séparateurs de milliers
   formatMillier(nombre: string): string {
     let sep = ' ';
@@ -33,13 +31,11 @@ export class CommonUtilitiesService {
     }
     return nombre;
   }
-
   // Supprimer les espaces de formatage
   formatMillierRec(nombre: string): string {
     let reg = new RegExp('\\ ', 'g');
     return nombre.trim().replace(reg, '');
   }
-
   // Formatage d'un numéro en ajoutant des espaces après chaque 2 chiffres
   formatContact(nombre: string): string {
     let sep = ' ';
@@ -50,7 +46,6 @@ export class CommonUtilitiesService {
     }
     return nombre;
   }
-
   // Formatage avancé de numéro (exemple : numéro de téléphone)
   formatContact2(nombre: string): string {
     if (!this.isNullOrEmptyValue(nombre) && nombre.length <= 14) {
@@ -70,33 +65,27 @@ export class CommonUtilitiesService {
     }
     return nombre;
   }
-
   // Vérifier si une valeur est vide ou null
   isNullOrEmptyValue(value: any): boolean {
     return value === null || value === undefined || value === '';
   }
-
   // Calculer la différence entre deux dates
   dateDiff(date1: Date, date2: Date) {
     let diff: any = {}; // Initialisation du retour
     let tmp = Math.floor((date2.getTime() - date1.getTime()) / 1000);
-
     diff.sec = tmp % 60;
     tmp = Math.floor((tmp - diff.sec) / 60);
     diff.min = tmp % 60;
     tmp = Math.floor((tmp - diff.min) / 60);
     diff.hour = tmp % 24;
     diff.day = Math.floor((tmp - diff.hour) / 24);
-
     return diff;
   }
-
   // Formatage d'une date en JSON
   dateJsonFormat(date: Date): string | null {
     if (this.isNullOrEmptyValue(date)) return null;
     return `/Date(${date.getTime()})/`;
   }
-
   // Calculer l'âge basé sur une date de naissance
   getAge(birthDate: Date, now: Date): string {
     let days = now.getDate() - birthDate.getDate();
@@ -104,17 +93,14 @@ export class CommonUtilitiesService {
       now.setMonth(now.getMonth() - 1);
       days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
     }
-
     let months = now.getMonth() - birthDate.getMonth();
     if (months < 0) {
       now.setFullYear(now.getFullYear() - 1);
       months += 12;
     }
-
     let years = now.getFullYear() - birthDate.getFullYear();
     return years + ' ans';
   }
-
   // Fonction pour formatter une date UTC
   formatUTCDate(date: Date): number | null {
     if (this.isNullOrEmptyValue(date)) return null;
@@ -127,12 +113,10 @@ export class CommonUtilitiesService {
       date.getSeconds()
     );
   }
-
   // Vérifier si un tableau contient des éléments
   arrayContainItems(array: any[]): boolean {
     return !this.isNullOrEmptyValue(array) && array.length > 0;
   }
-
   // Supprimer un élément d'un tableau
   removeItem(array: any[], key: string, value: any): void {
     let index = array.findIndex((item) => item[key] === value);
@@ -140,12 +124,10 @@ export class CommonUtilitiesService {
       array.splice(index, 1);
     }
   }
-
   // Ajouter du texte dans la console
   writeInConsole(text: string): void {
     console.log(text);
   }
-
 
   RequestSw(
     startIndex?: number,
@@ -211,7 +193,6 @@ statutResolu() {
 IsUndefinedOrNull(object: any): boolean {
   return object === null || typeof object === "undefined";
 }
-
 
 listEntreprisePrestataire() {
   const value = [
@@ -280,22 +261,22 @@ objectIsNull(object: any): boolean {
 }
 
 
-matchPriorite = function () { 
-var value = [
-      { "offre": "OBox Plus", "debit": "100M", "tarif": "47000", "delai": "48h" },
-      { "offre": "Ofibre Plus", "debit": "100M", "tarif": "", "delai": "48h" },
-      { "offre": "OBox Premium", "debit": "200M", "tarif": "75000", "delai": "24h" },
-      { "offre": "Ofibre Premium", "debit": "200M", "tarif": "75000", "delai": "24h" },
-      { "offre": "OBox Must", "debit": "300M", "tarif": "45000", "delai": "12h" },
-
-      { "offre": "Fibre Pro  Plus 100M", "debit": "100M", "tarif": "", "delai": "48h" },
-      { "offre": "Ofibre Pro 100M", "debit": "100M", "tarif": "", "delai": "48h" },
-      { "offre": "Fibre Pro Premium 200M", "debit": "200M", "tarif": "", "delai": "24h" },
-      { "offre": "Ofibre Pro 200M", "debit": "200M", "tarif": "", "delai": "24h" },
-      { "offre": "Fibre Pro Must 300M", "debit": "300M", "tarif": "", "delai": "12h" },
-      { "offre": "OFibre Pro 300M", "debit": "300M", "tarif": "", "delai": "12h" }
+matchPriorite() { 
+return  [
+  { "offre": "OBox Plus", "debit": "100M", "tarif": "47000", "delai": "48h" },
+  { "offre": "Ofibre Plus", "debit": "100M", "tarif": "", "delai": "48h" },
+  { "offre": "OBox Premium", "debit": "200M", "tarif": "75000", "delai": "24h" },
+  { "offre": "Ofibre Premium", "debit": "200M", "tarif": "75000", "delai": "24h" },
+  { "offre": "OBox Must", "debit": "300M", "tarif": "45000", "delai": "12h" },
+  { "offre": "Fibre Pro  Plus 100M", "debit": "100M", "tarif": "", "delai": "48h" },
+  { "offre": "Ofibre Pro 100M", "debit": "100M", "tarif": "", "delai": "48h" },
+  { "offre": "Fibre Pro Premium 200M", "debit": "200M", "tarif": "", "delai": "24h" },
+  { "offre": "Ofibre Pro 200M", "debit": "200M", "tarif": "", "delai": "24h" },
+  { "offre": "Fibre Pro Must 300M", "debit": "300M", "tarif": "", "delai": "12h" },
+  { "offre": "OFibre Pro 300M", "debit": "300M", "tarif": "", "delai": "12h" },
+  { "offre": "OFIBRE Intense 400M", "debit": "400M", "tarif": "", "delai": "48h" },
+{ "offre": "Ofibre Zen MAX 250M","debit":"400","tarif":"","delai":"48h"}
   ];
 
-  return value;
 };
 }

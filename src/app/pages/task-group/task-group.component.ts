@@ -54,29 +54,29 @@ export class TaskGroupComponent implements OnInit {
         displayFormat: 'pill',
         depth: 1,
         isHref: false,
-        customClass : 'text-center text-uppercase'
+        customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'ID dossier',
         key: 'idDossier',
         type: 'text',
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'ID tâche',
         key: 'idTache',
         type: 'text',
         depth: 0,
-        isHref: true,
-        customClass : 'text-center'
+        isHref: false,
+        customClass: 'text-center'
       },
       {
         libelle: 'Etape',
         key: 'etape',
         type: 'text',
         depth: 0,
-        isHref: true,
+        isHref: false,
       },
 
       {
@@ -85,7 +85,7 @@ export class TaskGroupComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
 
       {
@@ -94,7 +94,7 @@ export class TaskGroupComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Qualificatif N1',
@@ -102,7 +102,7 @@ export class TaskGroupComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Qualificatif N2',
@@ -110,7 +110,7 @@ export class TaskGroupComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'ND',
@@ -118,7 +118,7 @@ export class TaskGroupComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
 
       {
@@ -129,20 +129,20 @@ export class TaskGroupComponent implements OnInit {
         isHref: false,
       },
       {
-        libelle: 'Acteur',
-        key: 'acteur',
-        type: 'text',
-        depth: 1,
-        isHref: false,
-      },
-      {
         libelle: 'Etat',
         key: 'etat',
         type: 'text',
         depth: 1,
         isHref: false,
       },
-
+      {
+        libelle: 'Acteur',
+        key: 'acteur',
+        type: 'text',
+        depth: 1,
+        isHref: false,
+      },
+     
     ],
     itemPerPageParam: [
       { libelle: '10 tâches par page', value: 10 },
@@ -158,12 +158,12 @@ export class TaskGroupComponent implements OnInit {
       };
       // call service
       this.taskTableDefinition.loading = true;
-      this._apiEngine.getMyTaskOffer(params).subscribe(
+      this._apiEngine.getTaskMyGoupLock(params).subscribe(
         (res) => {
           this.isLoading = false;
           if (res && !res.hasError && !res.hasCustomError) {
             if (res.listTaskItem && res.listTaskItem.length > 0) {
-              this.tasksList = res.listTaskItem.map((_task : any) => {
+              this.tasksList = res.listTaskItem.map((_task: any) => {
                 _task.displayName = this.myObject[_task.etape]
                   ? this.myObject[_task.etape]
                   : '';
@@ -199,14 +199,14 @@ export class TaskGroupComponent implements OnInit {
             );
           }
         })
-        .catch((_err) => {});
+        .catch((_err) => { });
     },
+    searchItem: undefined
   };
 
   ngOnInit() {
     this.taskTableDefinition.loadItem();
-    this.getCountMyTaskLock();
-    this.countNumeroDisponible();
+    
   }
 
   /** get le count des tâches de l'utilisateur */

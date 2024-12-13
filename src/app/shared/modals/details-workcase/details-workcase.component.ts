@@ -39,107 +39,108 @@ myObject:  { [key: string] : any} = CORBEILLE_DISPLAY_NAME;
   documentsTotalCount: number = 0;
 
   /** Table historique */
-  historiqueTableDefinition: TableDefinition = {
-    hideId: false,
-    actionZone: false,
-    actionZoneLibelle: '',
-    actionZoneIcon: '',
-    actionZoneFloat: false,
-    callToActionText: '',
-    tableSize: 'sm',
-    refreshButton: true,
-    activePagination: false,
-    selectedItem: false,
-    itemsPerPage: 10,
-    startIndex: 0,
-    lastIndex: 10,
-    count: 0,
-    loading: false,
-    takeAll: true,
-    data: [] as any,
-    columnsDef: [
-      {
-        libelle: 'Etape',
-        key: 'displayName',
-        type: 'text',
-        isHref: false,
-        depth: 1,
-      },
-      {
-        libelle: 'Acteur',
-        key: 'acteur',
-        type: 'text',
-        isHref: false,
-        depth: 1,
-      },
-      {
-        libelle: 'Date de création',
-        key: 'dateCreateTask',
-        type: 'text',
-        isHref: false,
-        depth: 1,
-      },
-      {
-        libelle: 'Date de fin',
-        key: 'dateEndTache',
-        type: 'text',
-        isHref: false,
-        depth: 1,
-      },
-      {
-        libelle: 'Etat',
-        key: 'etat',
-        type: 'text',
-        isHref: false,
-        depth: 1,
-        pipe: 'titlecase',
-      },
-    ],
-    itemPerPageParam: [
-      { libelle: '10 elements par page', value: 10 },
-      { libelle: '15 elements par page', value: 15 },
-      { libelle: '20 elements par page', value: 20 },
-    ],
-    loadItem: () => {
-      this.historiqueTableDefinition.loading = true;
-      // build datat
-      const params = {
-        takeAll: true,
-        orderBy: 'DESC',
-        taskItem: {
-          idDossier: this.workcase.idDossier,
-        },
-      };
-      // call service
-      this._apiEngine.getWorkcaseDetails(params).subscribe(
-        (res) => {
-          if (res && !res.hasError && !res.hasCustomError) {
-            this.historique = res.listTaskItem.map((_task : any, index : any) => {
-              _task.displayName = this.myObject[_task.etape]
-                ?this.myObject[_task.etape]
-                : '';
-              return _task;
-            });
-            this.historiqueTableDefinition.count = this.historique.length;
-          } else {
-            this._toastr.error(
-              res.status ? res.status.message : '',
-              "Erreur de chargement de l'historique"
-            );
-          }
-          this.historiqueTableDefinition.loading = false;
-        },
-        (err) => {
-          this.historiqueTableDefinition.loading = false;
-          this._toastr.error(err + 'Problême de communication');
-        }
-      );
+historiqueTableDefinition: TableDefinition = {
+  hideId: false,
+  actionZone: false,
+  actionZoneLibelle: '',
+  actionZoneIcon: '',
+  actionZoneFloat: false,
+  callToActionText: '',
+  tableSize: 'sm',
+  refreshButton: true,
+  activePagination: false,
+  selectedItem: false,
+  itemsPerPage: 10,
+  startIndex: 0,
+  lastIndex: 10,
+  count: 0,
+  loading: false,
+  takeAll: true,
+  data: [] as any,
+  columnsDef: [
+    {
+      libelle: 'Etape',
+      key: 'displayName',
+      type: 'text',
+      isHref: false,
+      depth: 1,
     },
-    onShowDetails: () => {},
-  };
+    {
+      libelle: 'Acteur',
+      key: 'acteur',
+      type: 'text',
+      isHref: false,
+      depth: 1,
+    },
+    {
+      libelle: 'Date de création',
+      key: 'dateCreateTask',
+      type: 'text',
+      isHref: false,
+      depth: 1,
+    },
+    {
+      libelle: 'Date de fin',
+      key: 'dateEndTache',
+      type: 'text',
+      isHref: false,
+      depth: 1,
+    },
+    {
+      libelle: 'Etat',
+      key: 'etat',
+      type: 'text',
+      isHref: false,
+      depth: 1,
+      pipe: 'titlecase',
+    },
+  ],
+  itemPerPageParam: [
+    { libelle: '10 elements par page', value: 10 },
+    { libelle: '15 elements par page', value: 15 },
+    { libelle: '20 elements par page', value: 20 },
+  ],
+  loadItem: () => {
+    this.historiqueTableDefinition.loading = true;
+    // build datat
+    const params = {
+      takeAll: true,
+      orderBy: 'DESC',
+      taskItem: {
+        idDossier: this.workcase.idDossier,
+      },
+    };
+    // call service
+    this._apiEngine.getWorkcaseDetails(params).subscribe(
+      (res) => {
+        if (res && !res.hasError && !res.hasCustomError) {
+          this.historique = res.listTaskItem.map((_task: any, index: any) => {
+            _task.displayName = this.myObject[_task.etape]
+              ? this.myObject[_task.etape]
+              : '';
+            return _task;
+          });
+          this.historiqueTableDefinition.count = this.historique.length;
+        } else {
+          this._toastr.error(
+            res.status ? res.status.message : '',
+            "Erreur de chargement de l'historique"
+          );
+        }
+        this.historiqueTableDefinition.loading = false;
+      },
+      (err) => {
+        this.historiqueTableDefinition.loading = false;
+        this._toastr.error(err + 'Problême de communication');
+      }
+    );
+  },
+  onShowDetails: () => { },
+  searchItem: undefined
+};
 
   /** Table historique */
-  variablesTableDefinition = {
+  variablesTableDefinition:TableDefinition = {
     actionZone: false,
     actionZoneLibelle: '',
     actionZoneIcon: '',
@@ -177,8 +178,9 @@ myObject:  { [key: string] : any} = CORBEILLE_DISPLAY_NAME;
       { libelle: '20 elements par page', value: 20 },
       { libelle: '30 elements par page', value: 30 },
     ],
-    loadItem: () => {},
-    onShowDetails: function (item : any) {},
+    loadItem: () => { },
+    onShowDetails: function (item: any) { },
+    searchItem: undefined
   };
 
   constructor(

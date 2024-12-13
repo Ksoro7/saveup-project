@@ -40,7 +40,9 @@ import { TechnicienBlFibreComponent } from './technicien-bl-fibre/technicien-bl-
 import { TmcApplicationComponent } from './tmc-application/tmc-application.component';
 import { TmcFacturationComponent } from './tmc-facturation/tmc-facturation.component';
 import { ToastrModule } from 'ngx-toastr';
-import {MatExpansionModule} from '@angular/material/expansion'
+import {MatExpansionModule} from '@angular/material/expansion';
+import { FrmReassignTaskComponent } from './frm-reassign-task/frm-reassign-task.component';
+import { FrmReassignTaskBlComponent } from './frm-reassign-task-bl/frm-reassign-task-bl.component'
 
 
 @NgModule({
@@ -76,6 +78,8 @@ import {MatExpansionModule} from '@angular/material/expansion'
     TechnicienBlFibreComponent,
     TmcApplicationComponent,
     TmcFacturationComponent,
+    FrmReassignTaskComponent,
+    FrmReassignTaskBlComponent,
   ],
   imports: [
     NgbModule,

@@ -20,6 +20,7 @@ type TableColumn = {
   arrayElementKey?: string;
   filterValue?: string;
   customClass?: string;
+  data?:any;
 };
 
 /** table definition interface */
@@ -58,7 +59,23 @@ export interface TableDefinition {
   onDeleteItem?: Function;
   onEditItem?: Function;
   onExportData?: Function;
-}
+  item?:any;
+  addItem?:boolean,
+  delete?: boolean,
+    search?: boolean,
+    unlock?: boolean,
+    modify?: boolean,
+    showDetails?: boolean,
+    detailsWorkcase?: boolean,
+    checkedItem?: boolean,
+    selectItem?: boolean,
+    info?: null,
+    error?: null,
+    dataSource?: [],
+    searchItem?:any;
+      
+    }
+
 
 @Component({
   selector: 'table-component',
@@ -85,12 +102,16 @@ export class TableComponent implements OnInit, OnChanges {
     this.rawData = [...this.dataSource];
     if (this.tableDefinition.activePagination) {
       this.itemToDisplay = this.rawData;
+
     } else {
       const begin =
         this.tableDefinition.startIndex * this.tableDefinition.itemsPerPage;
       const end = begin + this.tableDefinition.itemsPerPage;
       this.itemToDisplay = this.rawData.slice(begin, end);
     }
+    // console.log('itemtodisplay',this.itemToDisplay)
+    // console.log('rawdata',this.rawData)
+    // console.log('datasource',this.dataSource)
   }
 
   /** handle page change */
@@ -230,4 +251,15 @@ export class TableComponent implements OnInit, OnChanges {
   //     return data.name.toLowerCase().includes(term) || pipe.transform(country.area).includes(term) || pipe.transform(country.population).includes(term);
   //   });
   // }
+
+  onEtapeChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    if (selectedValue === 'Technicien Intervention') {
+      this.rawData.filter((task:any) => task.etape === selectedValue);
+      this.changePage(this.page)
+    } 
+    else{
+      this.itemToDisplay= [];
+    }
+  }
 }

@@ -1,0 +1,79 @@
+<div class="modal-header">
+    <h4 class="modal-title">&nbsp;<i class="icon-user"></i>&nbsp;Réassignation</h4>
+  </div>
+  <div class="modal-body">
+      <div class="row">
+        <section class="panel" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+          <div class="panel-body" style="padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;">
+            <!-- corps de votre formulaire -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Nom client</label>
+                  <input type="text" [(ngModel)]="item.variables.nomClient" class="form-control input-sm" readonly
+                    upper-case>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Login</label>
+                  <input type="text" [(ngModel)]="item.variables.loginClient" class="form-control input-sm" readonly
+                    upper-case>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">ND </label>
+                  <input type="text" [(ngModel)]="item.variables.nd" class="form-control input-sm" readonly upper-case>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label class="control-label">Technicien actuel</label>
+                  <input type="text" [(ngModel)]="item.acteur" class="form-control input-sm" readonly upper-case>
+                </div>
+              </div>
+              <!-- -->
+              <div class="col-sm-6">
+                <label>Entrez le nom de l'intervenant</label>
+                <input type="text" name="actor" id="actor" [(ngModel)]="item.loginTechnicien"
+                  (keyup)="autocomplete(item.loginTechnicien)" class="form-control input-sm"
+                  [value]="actor?.nom + ' | ' + actor?.login" />
+                <ul class="list-group" *ngIf="!hidethis && filterActor?.length">
+                  <li class="list-group-item" *ngFor="let actor of filterActor" (click)="fillAutoTextbox(actor)">
+                    {{ actor?.nom + ' | ' + actor?.login }}
+                  </li>
+                </ul>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="control-label">Nouveau technicien&nbsp;<i class="fa fa-asterisk" style="color:#e9573f"></i></label>
+                  <select class="bs-select form-control input-sm" [(ngModel)]="item.loginTechnicien" required>
+                    <option value="" disabled>Sélectionnez un technicien</option>
+                    <option *ngFor="let a of $listActor" [value]="a.login">
+                      {{ a.nom + ' | ' + a.login }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              
+            </div>
+            <!-- fin corps de votre formulaire -->
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default default pull-left" (click)="close()">Annuler</button>
+        <button type="button" (click)="reassign(item)"[disabled]="!item?.loginTechnicien" class="btn btn-dark dark">Assigner
+        </button>
+      </div>
+  </div>
+  <div class="global-loader-blur" [hidden]="!isCreatingWorkcase" >
+    <div class="global-loader-wrapper">
+      <span class="multiple-circle-loader"></span>
+      <p>Veuillez patientez..</p>
+    </div>
+  </div>
+  
+  

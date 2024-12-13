@@ -46,7 +46,7 @@ export class HeaderComponent implements OnInit, AfterViewInit {
   ) {
     const currentActor = this._storageService.getCurrentActor();
     this.username = this._util.splitName(currentActor?.actor?.nom);
-    console.log('pooky',currentActor);
+    // console.log('pooky',currentActor);
     this.isInitiator = currentActor?.accessFct['Role_SAV_AFL_Initiateur'];
     this._reassignTask = currentActor?.accessFct["Role_SAV_AFL_Responsable_Zone"];
   }

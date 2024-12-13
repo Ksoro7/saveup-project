@@ -54,14 +54,14 @@ export class TaskOfferComponent implements OnInit {
         displayFormat: 'pill',
         depth: 1,
         isHref: false,
-        customClass : 'text-center text-uppercase'
+        customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'ID dossier',
         key: 'idDossier',
         type: 'text',
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'ID tâche',
@@ -69,7 +69,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'text',
         depth: 0,
         isHref: true,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Etape',
@@ -85,7 +85,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
 
       {
@@ -94,7 +94,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Qualificatif N1',
@@ -102,7 +102,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Qualificatif N2',
@@ -110,7 +110,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'ND',
@@ -118,9 +118,9 @@ export class TaskOfferComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
-     
+
       {
         libelle: 'Nom Client',
         key: 'variables.nomClient',
@@ -135,7 +135,6 @@ export class TaskOfferComponent implements OnInit {
         depth: 1,
         isHref: false,
       },
-      
     ],
     itemPerPageParam: [
       { libelle: '10 tâches par page', value: 10 },
@@ -156,7 +155,7 @@ export class TaskOfferComponent implements OnInit {
           this.isLoading = false;
           if (res && !res.hasError && !res.hasCustomError) {
             if (res.listTaskItem && res.listTaskItem.length > 0) {
-              this.tasksList = res.listTaskItem.map((_task : any) => {
+              this.tasksList = res.listTaskItem.map((_task: any) => {
                 _task.displayName = this.myObject[_task.etape]
                   ? this.myObject[_task.etape]
                   : '';
@@ -192,8 +191,9 @@ export class TaskOfferComponent implements OnInit {
             );
           }
         })
-        .catch((_err) => {});
+        .catch((_err) => { });
     },
+    searchItem: undefined
   };
 
   ngOnInit() {

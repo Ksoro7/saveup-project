@@ -11,125 +11,105 @@ import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Utilities } from '../../services/utilities.service';
 import { TableDefinition } from '../../components/table/table.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { FrmReassignTaskComponent } from 'src/app/corbeille/frm-reassign-task/frm-reassign-task.component';
 @Component({
   selector: 'app-reassign-task',
   templateUrl: './reassign-task.component.html',
   styleUrls: ['./reassign-task.component.scss']
 })
 export class ReassignTaskComponent  implements OnInit{
+  variablesSearch: any;
+  itemsReassignTask: any;
+  item:any;
+  data:any;
+  dataSource:any;
+  modalRef: any;
   tasksList: TaskItem[] = [] as any;
   isLoading: boolean = false;
   myObject:  { [key: string] : any} = CORBEILLE_DISPLAY_NAME;
   constructor(
     private _apiEngine: ApiEngineServices,
+    private _modalService: NgbModal,
     public _apiMFlow: ApiMFlowService,
     private _toastr: ToastrService,
     public _headerCounter: HeaderCounterService,
     public _util: Utilities,
-    public _router: Router
+    public _router: Router,
+    private dto : DtoServicesService,
+    private CommonUtilities :CommonUtilitiesService
   ) {}
-
   /** Definition table tâches offres */
   taskTableDefinition: TableDefinition = {
-    hideId: false,
-    actionZone: false,
+    title: "",
     showFilterRow: true,
-    actionZoneLibelle: '',
-    actionZoneIcon: '',
-    actionZoneFloat: false,
-    callToActionText: '',
-    tableSize: 'sm',
-    refreshButton: true,
-    activePagination: false,
-    selectedItem: false,
+    item: new this.dto.TaskItem(),
+    addItem: false,
+    delete: false,
+    search: true,
+    unlock: false,
+    modify: false,
+    showDetails: false,
+    detailsWorkcase: false,
+    checkedItem: false,
+    selectItem: false,
+    takeAll: true,
     itemsPerPage: 10,
     startIndex: 0,
     lastIndex: 10,
     count: 0,
-    loading: false,
-    takeAll: true,
-    data: [] as any,
+    info: null,
+    
+    error: null,
+    dataSource: [],
+    data: [],
     columnsDef: [
       // {
-      //   libelle: 'Technologie',
-      //   key: 'variables.technologie',
-      //   type: 'object',
-      //   displayFormat: 'pill',
-      //   depth: 1,
-      //   isHref: false,
-      //   customClass : 'text-center text-uppercase'
-      // },
       {
         libelle: 'ID dossier',
         key: 'idDossier',
         type: 'text',
+        depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'ID tâche',
         key: 'idTache',
         type: 'text',
-        depth: 0,
-        isHref: true,
-        customClass : 'text-center'
+        depth: 1,
+        isHref: false,
+        customClass: 'text-center'
       },
       {
         libelle: 'Etape',
         key: 'etape',
         type: 'text',
-        depth: 0,
-        isHref: true,
+        depth: 1,
+        isHref: false,
+        customClass: 'text-center',
+        data: {
+          items: this.dto.TaskIntervention(),
+          simpleSelect: false,
+          id: 'name',
+          showId: 'value',
+        },
       },
-
-      // {
-      //   libelle: 'Date création dossier',
-      //   key: 'dateCreateDossier',
-      //   type: 'date',
-      //   depth: 0,
-      //   isHref: false,
-      //   customClass : 'text-center'
-      // },
-
       {
         libelle: 'Date création tâche',
         key: 'dateCreateTask',
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
-      // {
-      //   libelle: 'Qualificatif N1',
-      //   key: 'variables.qualificationN1',
-      //   type: 'object',
-      //   depth: 1,
-      //   isHref: false,
-      //   customClass : 'text-center'
-      // },
-      // {
-      //   libelle: 'Qualificatif N2',
-      //   key: 'variables.qualificationN2',
-      //   type: 'object',
-      //   depth: 1,
-      //   isHref: false,
-      //   customClass : 'text-center'
-      // },
-      
-      // {
-      //   libelle: 'Login',
-      //   key: 'variables.loginClient',
-      //   type: 'text',
-      //   depth: 1,
-      //   isHref: false,
-      // },
       {
         libelle: 'Login',
         key: 'variables.loginClient',
-        type: 'object',
+        type: 'text',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'ND',
@@ -137,7 +117,7 @@ export class ReassignTaskComponent  implements OnInit{
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Nom Client',
@@ -145,23 +125,17 @@ export class ReassignTaskComponent  implements OnInit{
         type: 'object',
         depth: 1,
         isHref: false,
+        customClass: 'text-center'
       },
-     
-      // {
-      //   libelle: 'Nom Client',
-      //   key: 'variables.nomClient',
-      //   type: 'text',
-      //   depth: 1,
-      //   isHref: false,
-      // },
+
       {
         libelle: 'TechnicienBL',
         key: 'acteur',
         type: 'text',
-        depth: 1,
-        isHref: false,
+        depth: 0,
+        isHref: true,
+        customClass: 'text-center'
       },
-      
     ],
     itemPerPageParam: [
       { libelle: '10 tâches par page', value: 10 },
@@ -174,58 +148,106 @@ export class ReassignTaskComponent  implements OnInit{
         lastIndex: this.taskTableDefinition.lastIndex,
         takeAll: true,
         orderBy: 'ASC',
-      };
-      // call service
-      this.taskTableDefinition.loading = true;
-      this._apiEngine.getMyTaskOffer(params).subscribe(
-        (res) => {
-          this.isLoading = false;
-          if (res && !res.hasError && !res.hasCustomError) {
-            if (res.listTaskItem && res.listTaskItem.length > 0) {
-              this.tasksList = res.listTaskItem.map((_task : any) => {
-                _task.displayName = this.myObject[_task.etape]
-                  ? this.myObject[_task.etape]
-                  : '';
-                return _task;
-              });
-            }
-            this.taskTableDefinition.count = this.tasksList.length;
-            this._headerCounter.setCountTaskOffer(this.taskTableDefinition.count);
-          } else {
-            this._toastr.error(
-              res.status ? res.status.message : '',
-              "Erreur, veuillez contacter l'administrateur"
-            );
-          }
-          this.taskTableDefinition.loading = false;
-        },
-        (err) => {
-          this.taskTableDefinition.loading = false;
-          this._toastr.error('Problême de communication', 'Erreur');
+        // role: "chefZone",
+        taskItem:{
+      'documents':[],
+      'etape':'Technicien',
+      'items': this.itemsReassignTask,
+      'role':'chefZone',
+      'variables':{},
+
+
         }
-      );
-    },
-    onShowDetails: (_item: TaskItem) => {
-      this.checkTaskAvailable(_item)
-        .then((locked) => {
-          if (locked) {
-            // this._router.navigate(['mytasks', _item.idTache]);
-            this._router.navigate(['mytasks', { taskFromTaskOffer: JSON.stringify(_item) }]);
-          } else {
-            this._toastr.info(
-              'Oops, tâche déjà prise par un autre utilisateur',
-              "Echec d'assignation !"
-            );
+
+      };
+      // console.log('ITEM',this.item)
+      // call service
+
+      this.taskTableDefinition.loading = true;
+      if (!this.CommonUtilities.isNullOrEmptyValue(params.taskItem.etape)) {
+        this._apiEngine.getReassingTaskItem(params).subscribe(
+          (res) => {
+            this.isLoading = false;
+            if (res && !res.hasError && !res.hasCustomError) {
+              if (res.listTaskItem && res.listTaskItem.length > 0) {
+                this.tasksList = res.listTaskItem.map((_task: any) => {
+                  _task.displayName = this.myObject[_task.etape]
+                    ? this.myObject[_task.etape]
+                    : '';
+                  return _task;
+
+                });
+                console.log('TASKLIST:',this.tasksList)
+              }
+              this.taskTableDefinition.count = this.tasksList.length;
+              this.dto.GetLabelTask(this.taskTableDefinition.count);
+              // this.tasksList= JSON.parse(JSON.stringify(res.listTaskItem));
+              // this.taskTableDefinition.dataSource = JSON.parse(JSON.stringify(this.taskTableDefinition.data));
+   
+            //   this.taskTableDefinition.data = angular.copy(response.listTaskItem);
+            //  this.taskTableDefinition.dataSource = angular.copy(this.taskTableDefinition.data);
+
+            } else {
+              this._toastr.error(
+                res.status ? res.status.message : '',
+                "Erreur, veuillez contacter l'administrateur"
+              );
+            }
+            this.taskTableDefinition.loading = false;
+          },
+          (err) => {
+            this.taskTableDefinition.loading = false;
+            this._toastr.error('Problême de communication', 'Erreur');
           }
-        })
-        .catch((_err) => {});
+        );
+      }
+
     },
+    // onShowDetails: (_item: TaskItem) => {
+    //   this.checkTaskAvailable(_item)
+    //     .then((locked) => {
+    //       if (locked) {
+    //         // this._router.navigate(['mytasks', _item.idTache]);
+    //         this._router.navigate(['mytasks', { taskFromTaskOffer: JSON.stringify(_item) }]);
+    //       } else {
+    //         this._toastr.info(
+    //           'Oops, tâche déjà prise par un autre utilisateur',
+    //           "Echec d'assignation !"
+    //         );
+    //       }
+    //     })
+    //     .catch((_err) => { });
+    // },
+    onShowDetails: ($item :any) =>{   
+      this.modalRef = this._modalService.open(FrmReassignTaskComponent, {
+        centered: true,
+        backdrop: 'static',
+        size: 'lg',
+        windowClass: 'ping-box',
+        scrollable: false,
+      });
+      // console.log('itemitem',$item ) 
+        this.modalRef.componentInstance.item = $item;
+        
+        },
+    actionZone: false,
+    actionZoneLibelle: '',
+    actionZoneIcon: '',
+    actionZoneFloat: false,
+    callToActionText: '',
+    refreshButton: false,
+    selectedItem: false,
+    tableSize: '',
+    activePagination: false,
+    loading: false,
+    searchItem: undefined
   };
 
   ngOnInit() {
+    this.variablesSearch = this.dto.VariablesSearch();
+    this.itemsReassignTask = this.dto.ItemsReassignTask();
     this.taskTableDefinition.loadItem();
     this.getCountMyTaskLock();
-    this.countNumeroDisponible();
   }
 
   /** get le count des tâches de l'utilisateur */
@@ -251,32 +273,7 @@ export class ReassignTaskComponent  implements OnInit{
     );
   }
 
-  /** Get nombre de numero disponible */
-  countNumeroDisponible(): void {
-    const params = {
-      user: '1',
-      isSimpleLoading: true,
-      data: {
-        status: '1',
-      },
-    };
-
-    this._apiMFlow.countNumero(params).subscribe(
-      (response) => {
-        if (response && !response.hasError && !response.hasCustomError) {
-          this._headerCounter.setCountNumeroDisponible(response.count);
-        } else {
-          this._toastr.error(
-            response.message ? response.message : '',
-            'Erreur de récupération de la disponibilité des numéros !'
-          );
-        }
-      },
-      (error) => {
-        this._toastr.error(error + 'Problême de communication');
-      }
-    );
-  }
+  
 
   /** check if task is already assign and lock */
   checkTaskAvailable(_taskItem: TaskItem) {
@@ -355,5 +352,93 @@ export class ReassignTaskComponent  implements OnInit{
         }
       );
     });
+  }
+  search(object: any): void {
+    if (this.CommonUtilities.objectIsNull(object)) {
+      if (this.data.length > 1) {
+        for (const key in object) {
+          if (typeof object[key] === 'string') {
+            this.dataSource = this.data.filter((item:any) =>
+              item[key]?.includes(object[key])
+            );
+          } else if (typeof object[key] === 'object' && !Array.isArray(object[key])) {
+            if (this.CommonUtilities.objectIsNull(object[key])) {
+              for (const subKey in object[key]) {
+                this.dataSource = this.data.filter((item:any) =>
+                  item[key]?.[subKey]?.includes(object[key][subKey])
+                );
+              }
+            }
+          }
+        }
+      }
+    } else {
+      this.dataSource = [...this.data]; 
+    }
+  }
+  searchItem(criterias: any[]): void {
+    this.item = {}; // Réinitialise l'objet TaskItem
+
+    criterias.forEach((criteria) => {
+      const obj = criteria;
+
+      if (obj.type === 'object' || obj.type === 'objectdatepicker') {
+        if (obj.type === 'objectdatepicker') {
+          if (!this.CommonUtilities.isNullOrEmptyValue(obj['valueSearch'])) {
+            if (obj['valueSearch'].includes('/')) {
+              obj['valueSearch'] = obj['valueSearch'].replaceAll('/', '-');
+            }
+          }
+        }
+
+        const properties = obj.value.split('.');
+        const variable = properties[0];
+        const property = properties[obj.depth];
+
+        if (this.item[variable] === undefined) {
+          this.item[variable] = {};
+        }
+
+        this.item[variable][property] = obj['valueSearch'];
+      } else {
+        this.item[obj['value']] = obj['valueSearch'];
+      }
+    });
+
+    if (!this.CommonUtilities.isNullOrEmptyValue(this.item.etape)) {
+      this.taskTableDefinition.loadItem(this.item);
+    } else {
+      this.search(this.item);
+    }
+  }
+
+  loadFirstStep() {
+    this.taskTableDefinition.columnsDef
+      .filter((x:any) => x.value === 'etape' && x.type === 'select')
+      .forEach((x:any) => {
+        const taskInterventions = this.dto.TaskIntervention();
+        if (this.CommonUtilities.arrayContainItems(taskInterventions)) {
+          x.valueSearch = taskInterventions[0].name;
+        }
+      });
+
+    this.taskTableDefinition.searchItem(this.taskTableDefinition.columnsDef);
+  }
+  init() {
+    this.loadFirstStep();
+  }
+
+//selectionner une etape
+
+
+
+  onEtapeChange(event: Event): void {
+    const selectedValue = (event.target as HTMLSelectElement).value;
+    if (selectedValue === 'Technicien Intervention') {
+      this.tasksList.filter(task => task.etape === selectedValue);
+    } 
+    else{
+      this.tasksList = [];
+    }
   }
 }

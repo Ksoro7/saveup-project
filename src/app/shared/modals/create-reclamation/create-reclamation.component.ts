@@ -7,9 +7,14 @@ import { DtoServicesService } from '../../services/dto.service';
 
 
 import Swal from 'sweetalert2';
-import { ApiMFlowService } from '../../services/rest-api.service';
+import { ApiEngineServices, ApiMFlowService } from '../../services/rest-api.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { CreateWorkcaseComponent } from '../create-workcase/create-workcase.component';
+import { StorageService } from '../../services/storage.service';
+import { Utilities } from '../../services/utilities.service';
+import { DocumentW4 } from '../../app-models';
+import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-reclamation',
@@ -17,10 +22,20 @@ import { CreateWorkcaseComponent } from '../create-workcase/create-workcase.comp
   styleUrls: ['create-reclamation.component.scss']
 })
 export class CreateReclamationComponent implements OnInit {
-  CreateReclamation: FormGroup;
+  CreateReclamation!: FormGroup;
+  // data:any;
+  @Input()qt:any;
+  @Input() idDossier: any = null;
+
+  documents: any[] = [];
+  isLoadingAttachFile: boolean = false;
+  username: string = '';
+  _reassignTask:boolean=false;
+  isInitiator: boolean = false;
   $telephone2:any;
   adresseVille:any;
-  $item: any;
+  @Input()$item: any;
+  q2: string = '';
   _initiatorOSS: boolean = false;
   port: string = "";
   statusCreate: boolean = true;
@@ -32,21 +47,32 @@ export class CreateReclamationComponent implements OnInit {
     private dto: DtoServicesService,
     private security: SecurityService,
     private apiMFlow : ApiMFlowService,
+    private _storageService: StorageService,
+    public _util: Utilities,
+    private _toastr: ToastrService,
+    public _apiEngine: ApiEngineServices,
+    private _router: Router
     // public dialogRef: MatDialogRef<CreateReclamationComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
+    // @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    this.$item = data;
-    this.CreateReclamation = this.fb.group({
-      contactClient: [this.$item.contactClient.split('/')[0], Validators.required],
-      nd: [this.$item.nd, Validators.required],
-      login: [this.$item.login, Validators.required],
-      qualificatifOSS: [''],
-      canalInitiateur: [''],
-      qualificatifN2: ['', Validators.required]
-    });
+    
   }
 
   ngOnInit(): void {
+    this.$item = this.qt;
+    console.log('item', this.$item)
+    this.CreateReclamation = this.fb.group({
+      contactClient: [this.$item.contactClient?.split('/')[0], Validators.required],
+      nd: [this.$item.nd, Validators.required],
+      login: [this.$item.login, Validators.required],
+      qualificatifOSS: [this.$item.qualificatifOSS, Validators.required],
+      qualificatifN2: ['', Validators.required],
+      canalInitiateur: ['', Validators.required],
+      canalInteractionClient: ['', Validators.required],
+      commentaire: ['', Validators.required],
+      formule : [this.$item.formule, Validators.required] ,
+      nomClient:[this.$item.nomclient, Validators.required],
+    });
     this.checkOSSAccess();
     this.loadInfoNa();
   }
@@ -57,10 +83,11 @@ export class CreateReclamationComponent implements OnInit {
   
 
   checkOSSAccess() {
-    const actor = this.security.GetCurrentActor();
-    if (actor && actor.accessFct["Role_SAV_AFL_OSS"]) {
-      this._initiatorOSS = true;
-      this.$item.canalInitiateur = "OSS";
+      const currentActor = this._storageService.getCurrentActor();
+    if (currentActor && currentActor.accessFct["Role_SAV_AFL_OSS"]) {
+    this._initiatorOSS = true;
+     this.$item.canalInitiateur = "OSS";
+     console.log('initiateur',this._initiatorOSS)
     }
   }
 
@@ -80,6 +107,7 @@ export class CreateReclamationComponent implements OnInit {
     if (this.CreateReclamation.valid) {
       this.checkSubmit();
     }
+    this._router.navigate([`mytasks`], {});
   }
 
   checkSubmit() {
@@ -102,6 +130,8 @@ export class CreateReclamationComponent implements OnInit {
       }
     });
   }
+
+  
 
   setSignalisation(value: any, values: any) {
     const param = {
@@ -146,7 +176,7 @@ export class CreateReclamationComponent implements OnInit {
     // const params = {
     //   taskItem: { variables: { ...this.buildTaskVariables(item) } },
     //   commentaire: { title: "Création de dossier SAV " + item.technologie, content: item.commentaire },
-    //   documents: item.documents
+      documents: item.documents
     // };
     let params : any={};
   //params = new commonUtilities.RequestSw(0, 0, false, null, null, false, null, null, true);
@@ -220,14 +250,16 @@ export class CreateReclamationComponent implements OnInit {
         }
       }
       if (!this.commonUtilities.isNullOrEmptyValue(this.$item.formule)) {
-        const results = this.commonUtilities.matchPriorite()
-        .filter((x: any) => x.offre === this.$item.formule) 
-        .map((x: any) => x);
-        if (!this.commonUtilities.isNullOrEmptyValue(results)) {
-          params.taskItem.variables.delai = results[0].delai;
+        console.log('match',this.commonUtilities.matchPriorite());
+        let result : any;
+        let results : any = this.commonUtilities.matchPriorite()
+        result = results.filter((x: any) => x.offre === this.$item.formule)
+        if (!this.commonUtilities.isNullOrEmptyValue(result)) {
+          params.taskItem.variables.delai = result[0].delai;
         } else {
           params.taskItem.variables.delai = "48h";
         }
+       
       }
       break;
     case "LTE":
@@ -252,9 +284,10 @@ export class CreateReclamationComponent implements OnInit {
   params.taskItem.variables.canalInitiateur = this.$item.canalInitiateur;
 
   params.taskItem.variables.qualificationN1 = this.$item.qualificatifN1;
-  params.taskItem.variables.qualificationN2 = this.$item.qualificatifN2.q2;
+  // params.taskItem.variables.qualificationN2 = this.$item.qualificatifN2.q2;
+  params.taskItem.variables.qualificationN2 = this.CreateReclamation.value.qualificatifN2.q2;
   if (this.statusCreate) {
-    params.taskItem.variables.cndService = this.$item.qualificatifN2.assign;
+    params.taskItem.variables.cndService = this.CreateReclamation.value.qualificatifN2.assign;
     if (this.$item.qualificatifOSS) {
       params.taskItem.variables.cndService = "equipe-oss";
       params.taskItem.variables.qualificatifOSS = this.$item.qualificatifOSS;
@@ -275,10 +308,27 @@ export class CreateReclamationComponent implements OnInit {
         (response: any) => {
           if (response.message === null && !response.hasError) {
             resolve(response.item.key);
-            this.close();
+            Swal.fire({
+              title: 'ID DOSSIER',
+              html: `<div style="color:#e9573f; font-size:34px; font-weight:bold; letter-spacing: 2px;">
+           ${response.item.key}
+         </div>`,
+              showCancelButton: true,
+              allowOutsideClick: false,
+            }).then(() => {
+              this.activeModal.close();
+            });
           } else {
-            Swal.fire('DOSSIER DOUBLON', response.message, 'warning');
-            resolve(null);
+            Swal.fire({
+              title:'Dossier doublon',
+              html: `<div style="color:#e9573f; font-size:34px; font-weight:bold; letter-spacing: 2px;">
+           ${response.item.key}
+         </div>`,
+              showCancelButton: true,
+              allowOutsideClick: false,
+            }).then(() => {
+              this.activeModal.close();
+            });
           }
         },
         (error : any) => reject(error)
@@ -362,6 +412,54 @@ export class CreateReclamationComponent implements OnInit {
       }
     );
   };
+  /** creation dossier */
+  attachFile(): void {
+    Swal.fire({
+      title: 'Confirmation',
+      text: `Joindre ce(s) document(s) au dossier ?`,
+      icon: 'info',
+      showCancelButton: true,
+      confirmButtonColor: '#f16e00',
+      confirmButtonText: 'Oui',
+      cancelButtonText: 'Annuler',
+    }).then((choice : any) => {
+      if (choice.value) {
+
+        let data = {
+          taskItem: { idDossier: this.idDossier },
+          documents: this.documents
+        };
+
+        // call service
+        this.isLoadingAttachFile = true;
+        this._apiEngine.attachFile(data).subscribe(
+          (res) => {
+            this.isLoadingAttachFile = false;
+            if (res && !res.hasError && !res.hasCustomError) {
+              this._toastr.success('Document(s) joint(s) avec succès');
+              this.activeModal.close("done");
+            } else {
+              this._toastr.error(
+                (res.status) ? res.status.message : "",
+                "Erreur, veuillez contacter l'administrateur"
+              );
+            }
+          },
+          (err) => {
+            this.isLoadingAttachFile = false;
+            this._toastr.error('Problême de communication', 'Erreur');
+          }
+        );
+      } else if (choice.dismiss === Swal.DismissReason.cancel) {
+        // nothing
+      }
+    });
+  }
+
+  /** Document dropzone definition */
+  addDocument(event : any) {
+    this.documents = event;
+  }
   
 }
 

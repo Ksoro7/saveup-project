@@ -27,6 +27,7 @@ import { TechnicienBlFibreComponent } from './technicien-bl-fibre/technicien-bl-
 import { ResponsableDeZoneComponent } from './responsable-de-zone/responsable-de-zone.component';
 import { ParametrageAdresseIpMessagerieComponent } from './parametrage-adresse-ip-messagerie/parametrage-adresse-ip-messagerie.component';
 import { SisComponent } from './sis/sis.component';
+import { TechnicienComponent } from './technicien/technicien.component';
 
 
 
@@ -141,7 +142,7 @@ const routes: Routes = [
         component: ResponsableDeZoneComponent
       },
       {
-        path: 'responsable-ma-box-orange',
+        path: 'reception-ma-box-orange',
         component: ProvisionningEtProductionComponent
       },
       {
@@ -151,6 +152,10 @@ const routes: Routes = [
       {
         path: 'sis',
         component: SisComponent
+      },
+      {
+        path: 'technicien',
+        component: TechnicienComponent
       },
 
     ]

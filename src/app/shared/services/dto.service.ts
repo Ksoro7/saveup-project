@@ -251,6 +251,14 @@ session: any;
             value: "Technicien intervention"
         }];
 };
+
+TaskInterventionBl  () {
+  return [
+      {
+          name: "Technicien BL Fibre",
+          value: "Technicien intervention BL fibre"
+      }];
+};
   }
 
  

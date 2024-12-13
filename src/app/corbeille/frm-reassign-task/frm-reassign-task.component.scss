@@ -1,0 +1,34 @@
+
+    .modal-body {
+      height: auto !important;
+    }
+  
+    .modal-dialog.modal-sm {
+      max-width: 800px;
+    }
+  
+    .dropdown-header {
+      border-width: 0 0 1px 0;
+      text-transform: uppercase;
+    }
+  
+    .dropdown-header>span {
+      display: inline-block;
+      padding: 10px;
+    }
+  
+    .dropdown-header>span:first-child {
+      width: 50px;
+    }
+  
+    /* Effect 1: Fade in and scale up */
+    .effect-modal {
+      -webkit-transform: scale(0.7);
+      -moz-transform: scale(0.7);
+      -ms-transform: scale(0.7);
+      transform: scale(0.7);
+      opacity: 0;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+    }

@@ -32,7 +32,7 @@ export class AccueilDoComponent implements OnInit {
  ) {
    /** Get task from history or corbeille services  */
    this.$item = history.state.data ? history.state.data.task : [];
-   console.log('ITEM',this.$item)
+  //  console.log('ITEM',this.$item)
    // Recevoir les données de l'événement 'details-task'
    // this.detailsTaskSubject.subscribe((data:any) => {
    //   this.$item = data.task;

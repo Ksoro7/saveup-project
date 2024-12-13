@@ -47,8 +47,7 @@ export class MyTasksComponent implements OnInit {
     actionZoneLibelle: 'Traiter la tâche',
     actionZoneIcon: 'far fa-hand-paper',
     actionZoneFloat: false,
-    callToActionText:
-      "Cliquez sur l'ID tâche ou l'étape pour ouvrir la corbeille",
+    callToActionText: "Cliquez sur l'ID tâche ou l'étape pour ouvrir la corbeille",
     tableSize: 'md',
     refreshButton: true,
     showFilterRow: true,
@@ -69,14 +68,14 @@ export class MyTasksComponent implements OnInit {
         displayFormat: 'pill',
         depth: 1,
         isHref: false,
-        customClass : 'text-center text-uppercase'
+        customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'ID dossier',
         key: 'idDossier',
         type: 'text',
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'ID tâche',
@@ -84,7 +83,7 @@ export class MyTasksComponent implements OnInit {
         type: 'text',
         depth: 0,
         isHref: true,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Etape',
@@ -108,7 +107,7 @@ export class MyTasksComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
 
       {
@@ -117,7 +116,7 @@ export class MyTasksComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Qualificatif N1',
@@ -125,7 +124,7 @@ export class MyTasksComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'Qualificatif N2',
@@ -133,7 +132,7 @@ export class MyTasksComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
       {
         libelle: 'ND',
@@ -141,7 +140,7 @@ export class MyTasksComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass : 'text-center'
+        customClass: 'text-center'
       },
 
       {
@@ -169,8 +168,7 @@ export class MyTasksComponent implements OnInit {
       this.tasksList = [];
       this.rawTaskList = [];
       /** get task param in url from taskoffer */
-      const taskFromTaskOffer =
-        this._activeRoute.snapshot.paramMap.get('taskFromTaskOffer');
+      const taskFromTaskOffer = this._activeRoute.snapshot.paramMap.get('taskFromTaskOffer');
       this.selectedTask = taskFromTaskOffer
         ? JSON.parse(taskFromTaskOffer)
         : null;
@@ -190,26 +188,22 @@ export class MyTasksComponent implements OnInit {
           if (res && !res.hasError && !res.hasCustomError) {
             if (res.listTaskItem && res.listTaskItem.length > 0) {
               // build task list : add display label, move selectedTask (from task offer) to first position
-              this.rawTaskList = res.listTaskItem.map((_task : any, index : any) => {
+              this.rawTaskList = res.listTaskItem.map((_task: any, index: any) => {
                 _task.displayName = this.myObject[_task.etape]
-                  ?this.myObject[_task.etape]
+                  ? this.myObject[_task.etape]
                   : '';
                 // for selected task from taskOffer
-                if (
-                  this.selectedTask &&
-                  _task.idTache == this.selectedTask.idTache
-                ) {
+                if (this.selectedTask &&
+                  _task.idTache == this.selectedTask.idTache) {
                   indexOfSelectedTask = index;
                 }
                 return _task;
               });
 
               // for selected task from taskOffer
-              if (
-                this.selectedTask &&
+              if (this.selectedTask &&
                 indexOfSelectedTask &&
-                indexOfSelectedTask > 0
-              ) {
+                indexOfSelectedTask > 0) {
                 this.rawTaskList.splice(indexOfSelectedTask, 1);
                 this.rawTaskList.unshift(this.selectedTask);
               }
@@ -239,11 +233,11 @@ export class MyTasksComponent implements OnInit {
         }
       );
     },
-    onShowDetails: (_item : any, index? : any) => {
+    onShowDetails: (_item: any, index?: any) => {
       this.viewModeClassic = true;
       this.showDetailsTask(_item);
     },
-
+    searchItem: undefined
   };
 
   /** variable de corbeille */
