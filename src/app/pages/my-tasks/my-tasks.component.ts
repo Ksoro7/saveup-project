@@ -4,8 +4,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastrService } from 'ngx-toastr';
 import { CorrectionRadiusComponent} from 'src/app/corbeille/correction-radius/correction-radius.component';
 import { CORBEILLE_DISPLAY_NAME } from 'src/app/shared/app-corbeille-routers';
-import { TaskItem } from 'src/app/shared/app-models';
+import { INTERFACESLA, TaskItem } from 'src/app/shared/app-models';
 import { TableDefinition } from 'src/app/shared/components/table/table.component';
+import { CommonUtilitiesService } from 'src/app/shared/services/common-utilities.service';
 import { HeaderCounterService } from 'src/app/shared/services/header-counter.service';
 import { ApiEngineServices, ApiMFlowService } from 'src/app/shared/services/rest-api.service';
 import { StorageService } from 'src/app/shared/services/storage.service';
@@ -18,6 +19,7 @@ import Swal from 'sweetalert2';
   styleUrls: ['./my-tasks.component.scss'],
 })
 export class MyTasksComponent implements OnInit {
+
   viewModeClassic: any;
   selectedTask: TaskItem | null = null;
   modalRef: any;
@@ -36,7 +38,8 @@ export class MyTasksComponent implements OnInit {
     private _activeRoute: ActivatedRoute,
     private _storageService: StorageService,
     private _util: Utilities,
-    private _router: Router
+    private _router: Router,
+    private commonUtilities : CommonUtilitiesService
   ) {
     this.viewModeClassic = _storageService.getCurrentViewMode() == 'true' ? true : false;
   }
@@ -75,7 +78,7 @@ export class MyTasksComponent implements OnInit {
         key: 'idDossier',
         type: 'text',
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'ID tâche',
@@ -83,7 +86,7 @@ export class MyTasksComponent implements OnInit {
         type: 'text',
         depth: 0,
         isHref: true,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'Etape',
@@ -91,6 +94,7 @@ export class MyTasksComponent implements OnInit {
         type: 'text',
         depth: 0,
         isHref: true,
+          customClass: 'text-center text-uppercase'
       },
 
       {
@@ -99,6 +103,7 @@ export class MyTasksComponent implements OnInit {
         type: 'text',
         depth: 0,
         isHref: true,
+            customClass: 'text-center text-uppercase'
       },
 
       {
@@ -107,7 +112,7 @@ export class MyTasksComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
 
       {
@@ -116,7 +121,7 @@ export class MyTasksComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'Qualificatif N1',
@@ -124,7 +129,7 @@ export class MyTasksComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'Qualificatif N2',
@@ -132,7 +137,7 @@ export class MyTasksComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'ND',
@@ -140,7 +145,7 @@ export class MyTasksComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
 
       {
@@ -149,6 +154,7 @@ export class MyTasksComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'Delai',
@@ -156,6 +162,7 @@ export class MyTasksComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
+        customClass: 'text-center text-uppercase'
       },
     ],
     itemPerPageParam: [
@@ -420,4 +427,38 @@ export class MyTasksComponent implements OnInit {
      }
    );
   }*/
+
+//    getParamsSla(): void {
+//     const params = {
+//       "user":"1",
+//  "isSimpleLoading":false,
+//  "data":INTERFACESLA,
+//  };
+// this._apiMflowTest.paramSla(params).subscribe(
+// (res:any)=> {
+//   if (res && !res.hasError){
+//     let listSla = res.items?res.items:[];
+//     // Parcourir la liste des tâches
+//     this.tasksList.forEach(
+//       task =>{
+//         // Vérifier le type de dossier dans les variables de la tâche
+//         const typeDossier = task.variables?.typeCommande;
+//         // Chercher le SLA correspondant dans la liste
+//         const matchingSla = listSla.find((item :any)=> item.libelle === typeDossier);
+//          // Si on trouve une correspondance, on assigne le SLA
+//         if(matchingSla){
+//           task.variables.delai = matchingSla.sla;
+//           let delai = parseInt(task.variables.delai.substring(0, task.variables.delai.length - 1));
+//                                     task.passDelai = this.commonUtilities.checkDelai(task.dateCreateDossier, delai);
+//                                     task.passDelai = task.passDelai.split("/");
+//                                     task.delai = task.passDelai[0];
+//                                     task.passDelai[0] = delai;
+//                                     return task;
+//         }
+//       }
+//     )
+//   }
+// }
+//  )
+//   }
 }

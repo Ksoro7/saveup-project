@@ -155,6 +155,7 @@ export interface TaskItem {
   color: string;
   variables: any;
   displayName?: string;
+  passDelai: string
 }
 
 export const STATES_WORKCASE =  [
@@ -162,3 +163,9 @@ export const STATES_WORKCASE =  [
   { libelle: "Terminé", value: "501" },
   { libelle: "Annulé", value: "502" }
 ]
+
+export const INTERFACESLA = {
+  "id":"",
+  "code":"",
+  "sla":"",
+  }

@@ -82,7 +82,7 @@ const maskConfig: Partial<IConfig> = {
     LeafletModule,
     NgxDropzoneModule,
     SebNgWizardModule.forRoot(),
-    MatDialogModule
+    MatDialogModule,
     // NgxMaskModule.forRoot(maskConfig),
     // NgWizardModule.forRoot(ngWizardConfig)
   ],

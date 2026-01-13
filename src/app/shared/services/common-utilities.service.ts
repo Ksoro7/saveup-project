@@ -279,4 +279,77 @@ return  [
   ];
 
 };
+checkDelai (dateTime: any, delai:any) {
+  let passDelai = "3"; // par defaut sans priorité 
+  let remainDelai : string = '';
+
+  let dateValues = dateTime.split(" ");
+  let time = dateValues[1],
+      date = dateValues[0];
+  let d = date.split("/")[0],
+      m = date.split("/")[1],
+      y = date.split("/")[2];
+
+  let lastDateObj = new Date(m + "/" + d + "/" + y + " " + time);
+  let middleDateObj = new Date(m + "/" + d + "/" + y + " " + time);
+
+  lastDateObj.setHours(lastDateObj.getHours() + parseInt(delai));
+  middleDateObj.setHours(middleDateObj.getHours() + (parseInt(delai) / 2));
+
+  let dateNow = new Date();
+
+  // get total seconds between the times
+  let delta = (lastDateObj.getTime() - dateNow.getTime()) / 1000;
+  if (delta > 0) {
+      // calculate (and subtract) whole hours
+      var hours = Math.floor(delta / 3600);
+      delta -= hours * 3600;
+
+      // calculate (and subtract) whole minutes
+      var minutes = Math.floor(delta / 60) % 60;
+      delta -= minutes * 60;
+
+      // what's left is seconds
+      var seconds = Math.trunc(delta % 60);
+
+      remainDelai = hours + "h " + minutes + "mn " + seconds + "s";
+  } else {
+     remainDelai = "00h " + "00mn " + "00s";
+  }
+
+  if (dateNow <= middleDateObj) {
+      passDelai = "2"; // delai ok 
+  } else if (dateNow <= lastDateObj) {
+      passDelai = "1"; // delai middle 
+  } else {
+      passDelai = "0"; // delai depassé 
+  }
+  return passDelai + "/" + remainDelai;
+};
+
+sortElementByDelai = function (datas:any) {
+let compare = function (a:any, b:any) {
+    const delaiA = parseInt(a.variables.delai);
+    const delaiB = parseInt(b.variables.delai);
+    const passDelaiA = parseInt(a.delai);
+    const passDelaiB = parseInt(b.delai);
+
+    let comparison = 0;
+    if (passDelaiA > passDelaiB) {
+        comparison = 1; // B avant A 
+    } else if (passDelaiA < passDelaiB) {
+        comparison = -1; // A avant B 
+    } else if (passDelaiA == passDelaiB) {
+        if (delaiA > delaiB) {
+            comparison = 1; // B avant A 
+        } else if (delaiA < delaiB) {
+            comparison = -1; // A avant B 
+        }
+    }
+    return comparison;
+};
+
+datas.sort(compare);
+return datas;
+};
 }

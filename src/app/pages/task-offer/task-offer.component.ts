@@ -61,7 +61,7 @@ export class TaskOfferComponent implements OnInit {
         key: 'idDossier',
         type: 'text',
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'ID tâche',
@@ -69,7 +69,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'text',
         depth: 0,
         isHref: true,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'Etape',
@@ -77,6 +77,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'text',
         depth: 0,
         isHref: true,
+          customClass: 'text-center text-uppercase'
       },
 
       {
@@ -94,7 +95,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'date',
         depth: 0,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'Qualificatif N1',
@@ -102,7 +103,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'Qualificatif N2',
@@ -110,7 +111,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'ND',
@@ -118,7 +119,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
-        customClass: 'text-center'
+          customClass: 'text-center text-uppercase'
       },
 
       {
@@ -127,6 +128,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
+          customClass: 'text-center text-uppercase'
       },
       {
         libelle: 'Delai',
@@ -134,6 +136,7 @@ export class TaskOfferComponent implements OnInit {
         type: 'object',
         depth: 1,
         isHref: false,
+          customClass: 'text-center text-uppercase'
       },
     ],
     itemPerPageParam: [
