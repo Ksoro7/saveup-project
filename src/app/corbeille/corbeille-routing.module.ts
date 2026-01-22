@@ -28,6 +28,15 @@ import { ResponsableDeZoneComponent } from './responsable-de-zone/responsable-de
 import { ParametrageAdresseIpMessagerieComponent } from './parametrage-adresse-ip-messagerie/parametrage-adresse-ip-messagerie.component';
 import { SisComponent } from './sis/sis.component';
 import { TechnicienComponent } from './technicien/technicien.component';
+import { BbfChoixPartenaireTravauxComponent } from './bbf-choix-partenaire-travaux/bbf-choix-partenaire-travaux.component';
+import { PartenaireNegociationComponent } from './partenaire-negociation/partenaire-negociation.component';
+import { PartenaireEtudeComponent } from './partenaire-etude/partenaire-etude.component';
+import { PartenaireTravauxComponent } from './partenaire-travaux/partenaire-travaux.component';
+import { PartenaireCorrectionTravauxComponent } from './partenaire-correction-travaux/partenaire-correction-travaux.component';
+import { Path } from 'leaflet';
+import { ResponsableVtAffecterTechnicienComponent } from './responsable-vt-affecter-technicien/responsable-vt-affecter-technicien.component';
+import { TechnicienVtControleConformiteComponent } from './technicien-vt-controle-conformite/technicien-vt-controle-conformite.component';
+import { EquipeNumerisationNumerisationComponent } from './equipe-numerisation-numerisation/equipe-numerisation-numerisation.component';
 
 
 
@@ -157,6 +166,40 @@ const routes: Routes = [
         path: 'technicien',
         component: TechnicienComponent
       },
+      {
+        path: 'bbf-choix-partenaire-travaux',
+        component: BbfChoixPartenaireTravauxComponent
+
+      }, 
+      {
+        path:'partenaire-negociation', 
+        component:PartenaireNegociationComponent
+      },
+      {
+        path:'partenaire-etude',
+        component:PartenaireEtudeComponent
+      },
+      {
+        path:'partenaire-travaux',
+        component:PartenaireTravauxComponent
+      },
+      {
+        path:'partenaire-travaux-correction',
+        component:PartenaireCorrectionTravauxComponent,
+      },
+      {
+        path:'responsable-vt-affecter-technicien',
+        component:ResponsableVtAffecterTechnicienComponent
+
+      },
+      {
+        path:'technicien-vt-controle-conformite',
+        component:TechnicienVtControleConformiteComponent
+      },
+      {
+        path:'equipe-numerisation-numerisation',
+        component:EquipeNumerisationNumerisationComponent
+      }
 
     ]
   }

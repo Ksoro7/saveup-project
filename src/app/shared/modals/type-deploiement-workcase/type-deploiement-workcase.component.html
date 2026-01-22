@@ -1,0 +1,59 @@
+<div class="create-workcase-modal">
+  <!-- modal header -->
+  <div class="modal-header py-2">
+    <h4 class="modal-title">Création d'un dossier WF Réseau</h4>
+    <button type="button" class="modal-close-btn" (click)="close()">
+      <span><i class="fas fa-times"></i></span>
+    </button>
+  </div>
+
+  <div class="modal-body">
+    <div class="col-md-12 mt-3 mb-2 px-2">
+      <div class="form-group">
+        <label class="control-label">
+          Type de déploiement&nbsp;<i class="fas fa-asterisk required-icon"></i>
+        </label>
+        <select
+          class="form-control custom-select"
+          [(ngModel)]="selectedTypeDeploiement"
+        >
+          <option [ngValue]="null"></option>
+          <option *ngFor="let t of typeDeploiementList" [ngValue]="t">
+            {{ t }}
+          </option>
+        </select>
+        <small class="text-muted" *ngIf="isLoadingTypes">
+          Chargement des types de déploiement...
+        </small>
+      </div>
+    </div>
+
+    <!-- <div class="col-md-12 px-2">
+      <p class="small text-muted mb-0">
+        test
+      </p>
+    </div> -->
+  </div>
+
+  <div class="modal-footer py-2">
+    <button type="button" class="btn btn-outline-dark btn-md" (click)="close()">
+      Annuler
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary btn-md"
+      (click)="createWorkcase()"
+    >
+      Créer le dossier
+    </button>
+  </div>
+
+  <!-- loader -->
+  <div class="global-loader-blur" [hidden]="!isCreatingWorkcase">
+    <div class="global-loader-wrapper">
+      <span class="multiple-circle-loader"></span>
+      <p>Veuillez patientez..</p>
+    </div>
+  </div>
+</div>
+

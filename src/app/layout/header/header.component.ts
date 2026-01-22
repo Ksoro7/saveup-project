@@ -126,15 +126,13 @@ export class HeaderComponent implements OnInit, AfterViewInit {
 
   /** create workcase activation */
   createWorkcaseActivation(): void {
-        // create workcase
-            const modalRef = this._modalService.open(
-              verificationNdComponent,
-              {
-                centered: true,
-                backdrop: 'static',
-                size: 'lg',
-                scrollable: false,
-              }
-            );
-      }
+    // create workcase
+    this._modalService.open(verificationNdComponent, {
+      centered: true,
+      backdrop: 'static',
+      size: 'lg',
+      scrollable: false,
+    });
+  }
+
 }

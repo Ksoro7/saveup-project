@@ -34,6 +34,7 @@ import { SpeMessageriePasswordComponent } from './modals/spe-messagerie-password
 import { SpeMessagerieTestComponent } from './modals/spe-messagerie-test/spe-messagerie-test.component';
 import { SpeHeureNegativeComponent } from './modals/spe-heure-negative/spe-heure-negative.component';
 import { verificationNdComponent } from './modals/verification-nd/verification-nd.component';
+import { TypeDeploiementWorkcaseComponent } from './modals/type-deploiement-workcase/type-deploiement-workcase.component';
 
 const ngWizardConfig: NgWizardConfig = {
   theme: THEME.default,
@@ -70,7 +71,8 @@ const maskConfig: Partial<IConfig> = {
     SpeHeureNegativeComponent,
     SpeDeconnexionComponent,
     SpeAccountingComponent,
-    verificationNdComponent
+    verificationNdComponent,
+    TypeDeploiementWorkcaseComponent
   ],
   imports: [
     CommonModule,

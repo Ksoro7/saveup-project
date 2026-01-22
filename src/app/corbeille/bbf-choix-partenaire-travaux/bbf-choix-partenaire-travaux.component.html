@@ -1,0 +1,258 @@
+<div class="form-body">
+  <h4 class="mb-3">BBF : Choix du partenaire travaux</h4>
+
+  <!-- BEGIN ACCORDION PORTLET (infos client / compte / technique comme technicien-bl-fibre) -->
+  <ngb-accordion [closeOthers]="false">
+    <!-- Informations dossier / workflow (WF_RESEAU) -->
+    <ngb-panel id="tab-1" title="Informations dossier (WF Réseau)">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label"><b>ID Dossier (variable)</b></label>
+              <input type="text" [(ngModel)]="$item.variables.ID_DOSSIER" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label"><b>Type déploiement</b></label>
+              <input type="text" [(ngModel)]="$item.variables.typeDeploiement" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Projet</label>
+              <input type="text" [(ngModel)]="$item.variables.projet" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Nom</label>
+              <input type="text" [(ngModel)]="$item.variables.nom" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+
+    <!-- Informations réseau (WF_RESEAU) -->
+    <ngb-panel id="tab-2" title="Informations réseau">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Zone</label>
+              <input type="text" [(ngModel)]="$item.variables.zone" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Plaque</label>
+              <input type="text" [(ngModel)]="$item.variables.plaque" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Cluster</label>
+              <input type="text" [(ngModel)]="$item.variables.cluster" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">PB</label>
+              <input type="text" [(ngModel)]="$item.variables.pb" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+
+    <!-- Informations travaux (WF_RESEAU) -->
+    <ngb-panel id="tab-3" title="Informations travaux">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Transport</label>
+              <input type="text" [(ngModel)]="$item.variables.transport" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Immeuble</label>
+              <input type="text" [(ngModel)]="$item.variables.immeuble" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Volume prises</label>
+              <input type="text" [(ngModel)]="$item.variables.volumePrise" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Volume EL</label>
+              <input type="text" [(ngModel)]="$item.variables.volumeEL" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Taux d'avancement</label>
+              <input type="text" [(ngModel)]="$item.variables.tauxAvancement" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+
+    <!-- Informations partenaire / affectation (WF_RESEAU) -->
+    <ngb-panel id="tab-4" title="Informations partenaire / affectation">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Partenaire</label>
+              <input type="text" [(ngModel)]="$item.variables.partenaire" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Rôle partenaire (assign)</label>
+              <input type="text" [(ngModel)]="$item.variables.rolePartenaire" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Technicien VT</label>
+              <input type="text" [(ngModel)]="$item.variables.technicienVT" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+
+    <!-- Routage / CND services (WF_RESEAU) -->
+    <ngb-panel id="tab-5" title="Routage (CND services)">
+      <ng-template ngbPanelContent>
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">CND Service Contrôle</label>
+              <input type="text" [(ngModel)]="$item.variables.cndServiceControle" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">CND Service Négociation</label>
+              <input type="text" [(ngModel)]="$item.variables.cndServiceNegociation" class="form-control input-sm" upper-case readonly />
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-panel>
+  </ngb-accordion>
+  <!-- END ACCORDION PORTLET -->
+
+      <!--REQUIRED INFORMATION-->
+      <div class="row">
+        <fieldset>
+          <legend align="center">Tous les champs suivis du caractère astérisque&nbsp;
+            <i class="fa fa-asterisk" style="color:#e9573f"></i> sont obligatoires</legend>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">
+                Type de déploiement
+                <span class="required" aria-required="true">*</span>
+              </label>
+              <select
+                class="form-control input-sm"
+                [(ngModel)]="$item.variables.typeDeploiement"
+                (change)="onChangeTypeDeploiement()"
+                required
+              >
+                <option value="">-- Sélectionner un type --</option>
+                <option value="Cluster">Cluster</option>
+                <option value="Transport">Transport</option>
+                <option value="Immeuble">Immeuble</option>
+                <option value="Pose PB">Pose PB</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">
+                Partenaire travaux
+                <span class="required" aria-required="true">*</span>
+              </label>
+<select
+                class="form-control input-sm"
+  [(ngModel)]="partenaireSelectionne"
+  (change)="onChangePartenaire()"
+                [disabled]="!$item.variables.typeDeploiement"
+                required
+>
+  <option [ngValue]="null">-- Sélectionner un partenaire --</option>
+  <option *ngFor="let p of partenaires" [ngValue]="p">
+                  {{ p.nom || p.login }} ({{ p.login }})
+  </option>
+</select>
+              <small class="text-muted" *ngIf="isLoadingActors">Chargement des partenaires…</small>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Contrôle OK (lecture)</label>
+              <input
+                type="text"
+                [(ngModel)]="$item.variables.controleIsGood"
+                class="form-control input-sm"
+                upper-case
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="control-label">Négociation OK (lecture)</label>
+              <input
+                type="text"
+                [(ngModel)]="$item.variables.negociationIsGood"
+                class="form-control input-sm"
+                upper-case
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label class="control-label">Entrez votre commentaire
+                <span class="required" aria-required="true">*</span>
+              </label>
+              <textarea class="form-control input-sm" [(ngModel)]="$item.commentaire" rows="3" required></textarea>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+</div>
+
+<!-- END ACCORDION PORTLET-->
+<div class="form-button" align="right">
+  <div class="col-md-12">
+    <button type="button" (click)="$unlock($item)" class="btn btn-outline-dark mr-2 btn-md">
+      libérer la tâche
+    </button>
+    <button type="button" (click)="$save($item)" class="btn btn-dark mr-2 btn-md" >
+      Sauvegarder la tâche
+    </button>
+    <button type="button" (click)="$submit($item)" ng-disabled="ui.$invalid" class="btn btn-primary btn-md">
+      Valider la tâche
+    </button>
+  </div>
+</div>
+<!-- Globale loader for creation -->
+<div class="global-loader-blur" [hidden]="!isCreatingWorkcase" >
+  <div class="global-loader-wrapper">
+    <span class="multiple-circle-loader"></span>
+    <p>Veuillez patientez..</p>
+  </div>
+</div>

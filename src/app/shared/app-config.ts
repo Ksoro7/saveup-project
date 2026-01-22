@@ -6,7 +6,7 @@ const _util = new Utilities();
  * *******************************************************************************************/
 
 export const PROCESS_CONFIG = {
-  processName: 'OCI_SAV_ADSL_FTTH_LTE_2018',
+  processName: 'WF_Reseau',
   appname: 'Sav',
   projectYear: _util.getCopyrightYear('2024'),
   copyright: 'Orange CI'

@@ -42,7 +42,15 @@ import { TmcFacturationComponent } from './tmc-facturation/tmc-facturation.compo
 import { ToastrModule } from 'ngx-toastr';
 import {MatExpansionModule} from '@angular/material/expansion';
 import { FrmReassignTaskComponent } from './frm-reassign-task/frm-reassign-task.component';
-import { FrmReassignTaskBlComponent } from './frm-reassign-task-bl/frm-reassign-task-bl.component'
+import { FrmReassignTaskBlComponent } from './frm-reassign-task-bl/frm-reassign-task-bl.component';
+import { BbfChoixPartenaireTravauxComponent } from './bbf-choix-partenaire-travaux/bbf-choix-partenaire-travaux.component';
+import { PartenaireNegociationComponent } from './partenaire-negociation/partenaire-negociation.component';
+import { PartenaireEtudeComponent } from './partenaire-etude/partenaire-etude.component';
+import { PartenaireTravauxComponent } from './partenaire-travaux/partenaire-travaux.component';
+import { PartenaireCorrectionTravauxComponent } from './partenaire-correction-travaux/partenaire-correction-travaux.component';
+import { ResponsableVtAffecterTechnicienComponent } from './responsable-vt-affecter-technicien/responsable-vt-affecter-technicien.component';
+import { TechnicienVtControleConformiteComponent } from './technicien-vt-controle-conformite/technicien-vt-controle-conformite.component';
+import { EquipeNumerisationNumerisationComponent } from './equipe-numerisation-numerisation/equipe-numerisation-numerisation.component'
 
 
 @NgModule({
@@ -80,6 +88,14 @@ import { FrmReassignTaskBlComponent } from './frm-reassign-task-bl/frm-reassign-
     TmcFacturationComponent,
     FrmReassignTaskComponent,
     FrmReassignTaskBlComponent,
+    BbfChoixPartenaireTravauxComponent,
+    PartenaireNegociationComponent,
+    PartenaireEtudeComponent,
+    PartenaireTravauxComponent,
+    PartenaireCorrectionTravauxComponent,
+    ResponsableVtAffecterTechnicienComponent,
+    TechnicienVtControleConformiteComponent,
+    EquipeNumerisationNumerisationComponent,
   ],
   imports: [
     NgbModule,

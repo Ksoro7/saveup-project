@@ -165,19 +165,26 @@ export class CorbeilleComponent implements OnInit {
       this.getWorkcaseDocuments(this.selectedTask);
 
       // Go to corbeille
-      this._router.navigate(
-        [`./${this.objet[this.selectedTask.etape]}`],
-        {
-          skipLocationChange: false,
-          relativeTo: this._activeRoute,
-          state: {
-            data: {
-              task: this.selectedTask,
-              viewModeClassic: this.viewModeClassic,
-            }
-          }
-        }
-      );
+      const corbeilleRoute = this.objet[this.selectedTask.etape];
+      if (!corbeilleRoute) {
+        this._toastr.error(
+          `Etape non supportée: ${this.selectedTask.etape}`,
+          'Corbeille introuvable'
+        );
+        this._router.navigate(['/mytasks']);
+        return;
+      }
+
+      this._router.navigate([`./${corbeilleRoute}`], {
+        skipLocationChange: false,
+        relativeTo: this._activeRoute,
+        state: {
+          data: {
+            task: this.selectedTask,
+            viewModeClassic: this.viewModeClassic,
+          },
+        },
+      });
     } else {
       // redirect to parent if user actualize or goToUrl
       this._router.navigate(['/mytasks']);

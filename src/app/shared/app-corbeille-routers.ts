@@ -31,6 +31,14 @@ export const CORBEILLE_ROUTER = {
   'TMC Facturation' : 'tmc-facturation',
   'SIS' : 'sis',
   'Parametrage adresse IP / messagerie':'parametrage-adresse-ip-messagerie',
+  'BBF : Choix du partenaire travaux' : 'bbf-choix-partenaire-travaux',
+  'Partenaire : Negociation' : 'partenaire-negociation',
+  'Partenaire : Etude' : 'partenaire-etude',
+  'Partenaire : Travaux' : 'partenaire-travaux',
+  'Partenaire : Correction Travaux' : 'partenaire-travaux-correction',
+  'Responsable VT : Affecter Technicien' : 'responsable-vt-affecter-technicien',
+  'Technicien VT : Controle Conformite' : 'technicien-vt-controle-conformite',
+  'Equipe Numerisation : Numerisation' : 'equipe-numerisation-numerisation',
   
 
 
@@ -54,6 +62,7 @@ export const CORBEILLE_DISPLAY_NAME = {
   'Check Prerequis et Validation' : 'Check prérequis et validation',
   'Traitement ROBOT' : 'Traitement ROBOT',
   'BO: Verification Traitement Robot' : 'BO: Vérification Traitement ROBOT',
+ 
 
   // connecteurs
   'Validation Activation': 'Validation activation',
